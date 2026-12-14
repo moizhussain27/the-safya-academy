@@ -738,10 +738,35 @@
               <p class="err" id="payment-err" aria-live="polite"></p>
             </fieldset>
 
+            <section class="payment-details" aria-labelledby="easypaisaHeading">
+              <div class="payment-details-top">
+                <h3 id="easypaisaHeading">Easypaisa payment</h3>
+                <button type="button" class="copy-number" id="copyEasypaisaNumber">
+                  <svg class="btn-ico"><use href="#i-copy"/></svg> Copy number
+                </button>
+              </div>
+              <div class="account-details">
+                <div><span>Account title</span><b id="easypaisaTitle"></b></div>
+                <div><span>Account number</span><b id="easypaisaNumber"></b></div>
+              </div>
+              <p>Please transfer the course fee to the Easypaisa account above. You can upload your payment screenshot below; its link will be included in your WhatsApp enrollment message.</p>
+            </section>
+
+            <div class="field receipt-field">
+              <label for="paymentReceipt">Payment Screenshot <span>(Optional)</span></label>
+              <div class="receipt-upload">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5"/></svg>
+                <span><b>Upload payment screenshot</b><small id="receiptHelp">Tap to choose an image (JPG, PNG or WebP · max 5 MB)</small></span>
+                <input id="paymentReceipt" name="paymentReceipt" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Upload payment screenshot" aria-describedby="receiptHelp receiptStatus" />
+              </div>
+              <p class="receipt-status" id="receiptStatus" aria-live="polite"></p>
+              <button type="button" class="link-btn receipt-remove" id="removeReceipt" hidden>Remove screenshot</button>
+            </div>
+
             <button type="submit" class="btn btn-primary btn-lg btn-block" id="enrollSubmit">
               <svg class="btn-ico"><use href="#i-whatsapp"/></svg> Send Enrollment via WhatsApp
             </button>
-            <p class="form-foot">Submitting opens WhatsApp with your details ready to send. Your seat is confirmed once the academy replies.</p>
+            <p class="form-foot">Submitting opens WhatsApp with your enrollment summary ready to send. Our team will verify your payment and confirm your child’s seat.</p>
           </form>
 
           <!-- Result panel (shown after valid submission) -->

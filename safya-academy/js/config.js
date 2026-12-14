@@ -9,6 +9,14 @@
 window.SAFYA_CONFIG = {
   whatsappNumber: "923106534721",
   whatsappDisplay: "+92 310 6534721",
+  easypaisa: {
+    title: "MOIZ HUSSAIN",
+    accountNumber: "+92 310 6534721"
+  },
+  cloudinary: {
+    cloudName: "wvlcxg6w",
+    uploadPreset: "moiz hussain"
+  },
   email: "",                   // e.g. "hello@safyaacademy.com"
 
   // Social links — only add accounts that really exist.

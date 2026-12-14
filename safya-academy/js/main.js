@@ -7,6 +7,8 @@
 
   var CONFIG = window.SAFYA_CONFIG || {};
   var WA_NUMBER = String(CONFIG.whatsappNumber || "").replace(/\D/g, "");
+  var EASYPAISA = CONFIG.easypaisa || {};
+  var CLOUDINARY = CONFIG.cloudinary || {};
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
@@ -201,6 +203,126 @@
      ========================================================= */
   var form = $("#enrollForm");
   var result = $("#formResult");
+  var receiptInput = $("#paymentReceipt");
+  var receiptStatus = $("#receiptStatus");
+  var receiptRemove = $("#removeReceipt");
+  var receiptUrl = "";
+  var receiptUploadId = 0;
+  var easypaisaTitle = $("#easypaisaTitle");
+  var easypaisaNumber = $("#easypaisaNumber");
+
+  easypaisaTitle.textContent = EASYPAISA.title || "";
+  easypaisaNumber.textContent = EASYPAISA.accountNumber || "";
+
+  function setReceiptStatus(message, isError) {
+    receiptStatus.textContent = message;
+    receiptStatus.classList.toggle("error", !!isError);
+  }
+
+  function clearReceipt() {
+    receiptUploadId++;
+    receiptInput.value = "";
+    receiptUrl = "";
+    receiptRemove.hidden = true;
+    setReceiptStatus("", false);
+  }
+
+  receiptInput.addEventListener("change", function () {
+    var file = receiptInput.files && receiptInput.files[0];
+    var uploadId = ++receiptUploadId;
+    receiptUrl = "";
+    receiptRemove.hidden = !file;
+
+    if (!file) {
+      setReceiptStatus("", false);
+      return;
+    }
+
+    var allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    if (allowedTypes.indexOf(file.type) === -1) {
+      receiptInput.value = "";
+      receiptRemove.hidden = true;
+      setReceiptStatus("Choose a JPG, PNG or WebP image.", true);
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      receiptInput.value = "";
+      receiptRemove.hidden = true;
+      setReceiptStatus("The screenshot must be 5 MB or smaller.", true);
+      return;
+    }
+    if (!CLOUDINARY.cloudName || !CLOUDINARY.uploadPreset) {
+      setReceiptStatus("Receipt upload is not configured. You can remove the screenshot and continue without it.", true);
+      return;
+    }
+
+    setReceiptStatus("Uploading " + file.name + "…", false);
+    var body = new FormData();
+    body.append("file", file);
+    body.append("upload_preset", CLOUDINARY.uploadPreset);
+
+    fetch("https://api.cloudinary.com/v1_1/" + encodeURIComponent(CLOUDINARY.cloudName) + "/image/upload", {
+      method: "POST",
+      body: body
+    }).then(function (response) {
+      return response.json().then(function (payload) {
+        if (!response.ok) {
+          throw new Error(payload.error && payload.error.message ? payload.error.message : "Cloudinary rejected the upload.");
+        }
+        return payload;
+      });
+    }).then(function (payload) {
+      if (uploadId !== receiptUploadId) return;
+      var uploadedUrl;
+      try {
+        uploadedUrl = new URL(payload.secure_url);
+      } catch (error) {
+        throw new Error("Cloudinary returned an invalid receipt link.");
+      }
+      if (uploadedUrl.protocol !== "https:" || !uploadedUrl.hostname.endsWith(".cloudinary.com")) {
+        throw new Error("Cloudinary returned an invalid receipt link.");
+      }
+      receiptUrl = uploadedUrl.href;
+      setReceiptStatus("Screenshot uploaded: " + file.name, false);
+    }).catch(function (error) {
+      if (uploadId !== receiptUploadId) return;
+      receiptUrl = "";
+      setReceiptStatus("Upload failed: " + (error.message || "Please try again."), true);
+    });
+  });
+
+  receiptRemove.addEventListener("click", clearReceipt);
+
+  $("#copyEasypaisaNumber").addEventListener("click", function () {
+    var button = this;
+    var originalLabel = "Copy number";
+    function showResult(message) {
+      button.lastChild.textContent = " " + message;
+      window.setTimeout(function () { button.lastChild.textContent = " " + originalLabel; }, 2000);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(EASYPAISA.accountNumber || "").then(function () {
+        showResult("Copied!");
+      }, function () {
+        showResult("Copy failed");
+      });
+      return;
+    }
+    var input = document.createElement("textarea");
+    input.value = EASYPAISA.accountNumber || "";
+    input.setAttribute("readonly", "");
+    input.style.position = "fixed";
+    input.style.opacity = "0";
+    document.body.appendChild(input);
+    input.select();
+    try {
+      if (!document.execCommand("copy")) throw new Error("Copy command failed");
+      showResult("Copied!");
+    } catch (error) {
+      showResult("Copy failed");
+    }
+    input.remove();
+  });
 
   // Pre-select options from slot / pricing buttons elsewhere on the page
   function preselect(name, value) {
@@ -299,6 +421,9 @@
       "*Email:* " + d.email,
       "*Preferred Time Slot:* " + d.timeSlot + " (Sat & Sun)",
       "*Payment Preference:* " + d.payment + " (" + price + ")",
+      "*Easypaisa Account Title:* " + (EASYPAISA.title || ""),
+      "*Easypaisa Account Number:* " + (EASYPAISA.accountNumber || ""),
+      d.receiptUrl ? "*Payment Screenshot:* " + d.receiptUrl : "",
       "",
       "Please share the next steps. Thank you!"
     ].join("\n");
@@ -319,6 +444,11 @@
       if (target && target.focus) target.focus();
       return;
     }
+    if (receiptInput.files && receiptInput.files.length && !receiptUrl) {
+      setReceiptStatus("Please wait for the screenshot upload to finish, or remove it to continue without a screenshot.", true);
+      receiptInput.focus();
+      return;
+    }
 
     var data = {
       parentName: form.elements.parentName.value.trim().replace(/\s+/g, " "),
@@ -327,7 +457,8 @@
       whatsapp: form.elements.whatsapp.value.trim(),
       email: form.elements.email.value.trim(),
       timeSlot: form.querySelector('input[name="timeSlot"]:checked').value,
-      payment: form.querySelector('input[name="payment"]:checked').value
+      payment: form.querySelector('input[name="payment"]:checked').value,
+      receiptUrl: receiptUrl
     };
     lastMessage = buildMessage(data);
     $("#resultMsg").textContent = lastMessage;

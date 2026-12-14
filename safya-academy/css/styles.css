@@ -842,6 +842,47 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
 .choice input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
 .choice-group.invalid .choice span { border-color: #E9A3AB; }
 
+.payment-details {
+  margin: 18px 0 22px; padding: 18px; border: 1px solid #B9E8CF; border-radius: 18px;
+  background: #F1FBF5; color: var(--ink);
+}
+.payment-details-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.payment-details-top h3 {
+  margin: 0; padding: 8px 12px; border-radius: 999px; background: #149F55; color: #fff;
+  font-size: .78rem; line-height: 1.2; text-transform: uppercase;
+}
+.copy-number {
+  display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid #CFE8D9;
+  border-radius: 11px; background: #fff; color: var(--ink); font: inherit; font-size: .86rem; cursor: pointer;
+}
+.copy-number .btn-ico { width: 1em; height: 1em; color: #149F55; }
+.copy-number:focus-visible, .receipt-upload:focus-within { outline: 3px solid var(--orange); outline-offset: 2px; }
+.account-details {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 14px;
+  border: 1px solid #D5EDE0; border-radius: 14px; background: #fff;
+}
+.account-details div { min-width: 0; }
+.account-details span { display: block; margin-bottom: 5px; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+.account-details b { display: block; overflow-wrap: anywhere; font-weight: 700; }
+.payment-details > p { margin: 12px 0 0; font-size: .9rem; line-height: 1.5; }
+
+.receipt-field { margin-bottom: 8px; }
+.receipt-field label span { color: var(--muted); font-weight: 500; }
+.receipt-upload {
+  position: relative; display: flex; align-items: center; gap: 14px; min-height: 78px; padding: 14px 16px;
+  border: 1px dashed #AFC7FF; border-radius: 16px; background: #F6F9FF;
+}
+.receipt-upload > svg { flex: none; width: 42px; height: 42px; padding: 10px; border: 1px solid #D9E4FF; border-radius: 13px; background: #fff; color: var(--blue); }
+.receipt-upload > span { display: grid; gap: 3px; }
+.receipt-upload b { color: var(--ink); font-size: .95rem; }
+.receipt-upload small { color: var(--muted); font-size: .84rem; }
+.receipt-upload input {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+}
+.receipt-status { min-height: 1.35em; margin: 6px 0 0; color: var(--muted); font-size: .84rem; overflow-wrap: anywhere; }
+.receipt-status.error { color: #C42536; font-weight: 600; }
+.receipt-remove { margin: 0 0 6px; }
+
 #enrollSubmit { margin-top: 10px; }
 #enrollSubmit .btn-ico { width: 1.3em; height: 1.3em; }
 .form-foot { margin-top: 14px; font-size: .86rem; color: var(--muted); text-align: center; }
@@ -969,6 +1010,7 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
   .tagline li span { width: 30px; height: 30px; font-size: .74rem; }
   .final-inner { border-radius: 28px; }
   .field-row, .choices { grid-template-columns: 1fr; }
+  .account-details { grid-template-columns: 1fr; gap: 10px; }
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
   .result-actions .btn { width: 100%; }
 }
