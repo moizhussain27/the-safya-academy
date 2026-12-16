@@ -1,0 +1,93 @@
+"use client";
+
+/* =========================================================
+   Shared page behaviours, ported from the original js/site.js:
+   reveal-on-scroll, Early Bird toggles, countdown text, declarative
+   price tokens (data-price-*) and contextual WhatsApp links.
+   Re-runs on every client-side route change.
+   ========================================================= */
+import { usePathname } from "next/navigation";
+import { useEffect } from "react";
+import { SAFYA_CONFIG, waLink, WA_NUMBER } from "@/lib/config";
+import {
+  EARLY_BIRD_LABEL, formatPKR, getEarlyBirdDaysRemaining, getPlanPricing, isEarlyBirdActive,
+} from "@/lib/courses";
+
+export default function SiteEffects() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const $$ = <T extends Element = HTMLElement>(sel: string) => Array.from(document.querySelectorAll<T>(sel) as NodeListOf<T>);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- Reveal on scroll ---------- */
+    let observer: IntersectionObserver | null = null;
+    const revealEls = $$(".reveal:not(.in)");
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            observer?.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.06 });
+      revealEls.forEach((el) => {
+        const sibIndex = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+        el.style.transitionDelay = Math.min(Math.max(sibIndex, 0), 5) * 60 + "ms";
+        observer!.observe(el);
+      });
+    } else {
+      revealEls.forEach((el) => el.classList.add("in"));
+    }
+
+    /* ---------- Early Bird & pricing hydration ---------- */
+    const now = new Date();
+    const earlyBird = isEarlyBirdActive(now);
+    const daysLeft = getEarlyBirdDaysRemaining(now);
+    document.documentElement.classList.toggle("is-early-bird", earlyBird);
+    document.documentElement.classList.toggle("is-regular-pricing", !earlyBird);
+
+    $$("[data-early-bird-only]").forEach((el) => { el.hidden = !earlyBird; });
+    $$("[data-regular-only]").forEach((el) => { el.hidden = earlyBird; });
+
+    $$("[data-eb-countdown]").forEach((el) => {
+      if (!earlyBird) el.textContent = "Early Bird offer ended";
+      else if (daysLeft === 0) el.textContent = "Ends tonight at 11:59 PM PKT";
+      else if (daysLeft === 1) el.textContent = "Ends tomorrow · " + EARLY_BIRD_LABEL;
+      else el.textContent = daysLeft + " days left · Ends " + EARLY_BIRD_LABEL;
+    });
+
+    $$("[data-price-course]").forEach((el) => {
+      const p = getPlanPricing(el.dataset.priceCourse || "", el.dataset.pricePlan || "monthly", now);
+      if (!p) return;
+      const part = el.dataset.pricePart || "active";
+      if (part === "active") el.textContent = p.formattedActive;
+      else if (part === "active-number") el.textContent = Number(p.activeAmount).toLocaleString("en-PK");
+      else if (part === "regular") el.textContent = p.formattedRegular;
+      else if (part === "savings") el.textContent = formatPKR(p.savingsFromEarlyBird);
+      else if (part === "bundle-savings") el.textContent = formatPKR(p.bundleSavings);
+      else if (part === "course-total") el.textContent = formatPKR(p.courseTotal);
+      else if (part === "per-month") el.textContent = formatPKR(Math.round(p.courseTotal / p.courseMonths));
+      else if (part === "regular-course-total") el.textContent = formatPKR(p.planId === "monthly" ? p.regularAmount * p.courseMonths : p.regularAmount);
+      else if (part === "tier") el.textContent = p.pricingTier;
+    });
+
+    /* ---------- Contextual WhatsApp links ---------- */
+    if (WA_NUMBER) {
+      $$<HTMLAnchorElement>("a[data-wa-link]").forEach((link) => {
+        const msg = link.getAttribute("data-wa-link") || "Hello The Safya Academy! I would like to learn more about your courses.";
+        link.href = waLink(msg);
+        link.target = "_blank";
+        link.rel = "noopener";
+      });
+    }
+    if (SAFYA_CONFIG.whatsappDisplay) {
+      $$("[data-wa-display]").forEach((el) => { el.textContent = SAFYA_CONFIG.whatsappDisplay; });
+    }
+
+    return () => observer?.disconnect();
+  }, [pathname]);
+
+  return null;
+}
