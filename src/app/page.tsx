@@ -49,12 +49,12 @@ export default function HomePage() {
       {/* ============ ACADEMY HERO ============ */}
       <section className="home-hero" aria-labelledby="heroTitle">
         <picture className="home-hero-media">
-          <source media="(max-width: 900px)" srcSet="/assets/home/hero-boy-mobile-900.webp 900w, /assets/home/hero-boy-mobile-1400.webp 1400w" sizes="100vw" />
+          <source media="(max-width: 900px)" srcSet="/assets/home/hero-laptop-mobile-900.webp 900w, /assets/home/hero-laptop-mobile-1400.webp 1400w" sizes="100vw" />
           <img
-            src="/assets/home/hero-boy-1920.webp"
-            srcSet="/assets/home/hero-boy-1280.webp 1280w, /assets/home/hero-boy-1920.webp 1920w, /assets/home/hero-boy-2560.webp 2560w, /assets/home/hero-boy-3840.webp 3840w"
+            src="/assets/home/hero-laptop-1600.webp"
+            srcSet="/assets/home/hero-laptop-1280.webp 1280w, /assets/home/hero-laptop-1600.webp 1600w, /assets/home/hero-laptop-2000.webp 2000w"
             sizes="max(100vw, 1400px)"
-            alt="A young boy wearing an orange headset listens to his teacher during a live online class at home"
+            alt="A young boy wearing an orange headset smiles while working on a laptop during a live online class at home"
             fetchPriority="high"
             decoding="async"
           />
