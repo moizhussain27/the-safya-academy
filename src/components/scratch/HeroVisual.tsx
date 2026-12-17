@@ -1,46 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-
-// three.js is only downloaded on capable desktop screens, after the page is interactive.
-const HeroBlocks3D = dynamic(() => import("./HeroBlocks3D"), { ssr: false });
-
-function canUse3D(): boolean {
-  if (typeof window === "undefined") return false;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  if (!window.matchMedia("(min-width: 921px) and (hover: hover) and (pointer: fine)").matches) return false;
-  try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
 
 export default function HeroVisual() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const editorRef = useRef<HTMLDivElement>(null);
-  const [show3D, setShow3D] = useState(false);
-  const [inView, setInView] = useState(true);
   const [score, setScore] = useState(0);
-
-  // Decide on 3D once the browser is idle, so it never competes with the CTAs.
-  useEffect(() => {
-    if (!canUse3D()) return;
-    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number; cancelIdleCallback?: (id: number) => void };
-    const id = w.requestIdleCallback ? w.requestIdleCallback(() => setShow3D(true)) : window.setTimeout(() => setShow3D(true), 900);
-    return () => { if (w.cancelIdleCallback) w.cancelIdleCallback(id); else window.clearTimeout(id); };
-  }, []);
-
-  // Pause the 3D render loop when the hero scrolls out of view.
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (!el || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
 
   // Subtle editor tilt on fine pointers (ported from scratch-page.js).
   useEffect(() => {
@@ -72,7 +37,6 @@ export default function HeroVisual() {
 
   return (
     <div className="hero-visual sx-hero-visual" ref={wrapRef} aria-hidden="true">
-      <div className="sx-hero-3d">{show3D ? <HeroBlocks3D active={inView} /> : null}</div>
 
       <div className="editor tilt" ref={editorRef}>
         <div className="editor-bar">

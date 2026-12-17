@@ -39,9 +39,7 @@
 .sx-hero-price { margin-top: 14px; color: var(--muted); font-size: .95rem; font-weight: 500; }
 .sx-hero-price b { color: var(--ink); }
 
-/* 3D layer behind the editor */
 .sx-hero-visual { isolation: isolate; }
-.sx-hero-3d { position: absolute; inset: -18% -14% -14% -14%; z-index: -1; pointer-events: none; }
 .sx-hero-canvas { width: 100% !important; height: 100% !important; }
 .sx-live-card { padding: 12px 16px; }
 .sx-live-card .sx-live-dot { margin: 0 6px 0 4px; }
