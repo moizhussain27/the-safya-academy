@@ -6,7 +6,9 @@
 .home-hero {
   position: relative; isolation: isolate; overflow: hidden;
   display: grid; align-items: center;
-  min-height: clamp(560px, 80vh, 780px);
+  /* Fill the first screen under the header, so the next section starts below the fold. */
+  min-height: max(560px, calc(100vh - var(--header-h)));
+  min-height: max(560px, calc(100svh - var(--header-h)));
   padding: clamp(48px, 6vw, 88px) 0;
   background: #EAF1FB;
 }
@@ -46,6 +48,25 @@
   color: #fff;
   background: linear-gradient(160deg, #0B1F5C 0%, #123A9E 58%, #1749C7 100%);
 }
+/* As it scrolls into view, the blue section opens from a rounded card to full width. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home-flagship {
+      animation: hfOpen linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+    .home-flagship.anim-paused, .home-flagship.anim-paused .hf-grid { animation-play-state: running !important; }
+    .home-flagship .hf-grid {
+      animation: hfRise linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+  }
+}
+@keyframes hfOpen { from { clip-path: inset(0 5% 0 5% round 56px); } to { clip-path: inset(0 0 0 0 round 0); } }
+@keyframes hfRise { from { opacity: .2; transform: translateY(60px) scale(.97); } to { opacity: 1; transform: none; } }
+
 .hf-bg {
   position: absolute; inset: 0; z-index: -1; opacity: .55;
   background:

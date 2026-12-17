@@ -88,7 +88,7 @@ export default function HomePage() {
             {/* COURSE 01: SCRATCH PROGRAMMING */}
             <article className="cc-card reveal" style={{ "--d": "0ms" } as React.CSSProperties}>
               <Link href="/courses/scratch" className="cc-media" tabIndex={-1} aria-hidden="true">
-                <img src="/assets/home/course-scratch-1200.webp" srcSet="/assets/home/course-scratch-700.webp 700w, /assets/home/course-scratch-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 600px" alt="" loading="lazy" decoding="async" />
+                <img src="/assets/home/course-scratch-photo-1200.webp" srcSet="/assets/home/course-scratch-photo-700.webp 700w, /assets/home/course-scratch-photo-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 600px" alt="" loading="lazy" decoding="async" />
                 <span className="cc-badge">Flagship</span>
               </Link>
               <div className="cc-body">
@@ -115,7 +115,7 @@ export default function HomePage() {
             {/* COURSE 02: COMPUTER BASICS */}
             <article className="cc-card is-cb reveal" style={{ "--d": "180ms" } as React.CSSProperties}>
               <Link href="/courses/computer-basics" className="cc-media" tabIndex={-1} aria-hidden="true">
-                <img src="/assets/home/course-computer-basics-1200.webp" srcSet="/assets/home/course-computer-basics-700.webp 700w, /assets/home/course-computer-basics-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 600px" alt="" loading="lazy" decoding="async" />
+                <img src="/assets/home/course-computer-basics-photo-1200.webp" srcSet="/assets/home/course-computer-basics-photo-700.webp 700w, /assets/home/course-computer-basics-photo-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 600px" alt="" loading="lazy" decoding="async" />
               </Link>
               <div className="cc-body">
                 <p className="cc-eyebrow"><span>Course 02 · Practical Skills</span><span>2 Months · All Beginners</span></p>
