@@ -6,7 +6,7 @@ import EnrollForm from "@/components/enroll/EnrollForm";
 export const metadata: Metadata = {
   title: "Enroll Now | The Safya Academy",
   description:
-    "Enroll in Scratch Programming (8 months) or Computer Basics (2 months) at The Safya Academy. Choose your course, preferred batch, and payment plan.",
+    "Enroll in Scratch Programming (4 months) or Computer Basics (2 months) at The Safya Academy. Choose your course, preferred batch, and payment plan.",
 };
 
 export default function EnrollPage() {

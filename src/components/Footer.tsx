@@ -25,7 +25,7 @@ export default function Footer() {
         <div className="f-col">
           <h3>Our Courses</h3>
           <ul>
-            <li><Link href="/courses/scratch">Scratch Programming (8 Months)</Link></li>
+            <li><Link href="/courses/scratch">Scratch Programming (4 Months)</Link></li>
             <li><Link href="/courses/computer-basics">Computer Basics (2 Months)</Link></li>
             <li><Link href="/#compare">Compare Courses</Link></li>
             <li><Link href="/enroll">Enroll Now</Link></li>

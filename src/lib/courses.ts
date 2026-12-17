@@ -9,6 +9,7 @@
 export const TIMEZONE = "Asia/Karachi";
 export const EARLY_BIRD_DEADLINE = "2026-12-19"; // Inclusive: valid through 19 Dec 2026 23:59:59 PKT
 export const EARLY_BIRD_LABEL = "19 December 2026";
+export const SCRATCH_BATCH_START_LABEL = "19 December 2026"; // first class of the new Scratch batch
 
 export type PlanId = "monthly" | "onetime";
 
@@ -72,8 +73,8 @@ export const COURSES: Record<string, Course> = {
     shortName: "Scratch Programming",
     category: "Programming & Logic",
     tagline: "Turn screen time into creative time by building games, animations & interactive projects.",
-    duration: "8 Months",
-    durationMonths: 8,
+    duration: "4 Months",
+    durationMonths: 4,
     format: "Live Online Classes",
     classDuration: "1 Hour",
     classesPerWeek: 2,
@@ -98,8 +99,8 @@ export const COURSES: Record<string, Course> = {
       parentRequiredUnderAge: 16,
     },
     pricing: {
-      monthly: { id: "monthly", name: "Monthly Plan", shortName: "Monthly", regular: 5000, earlyBird: 4200, periodLabel: "/ month", description: "Pay month by month across the 8-month program" },
-      onetime: { id: "onetime", name: "One-Time Payment Plan", shortName: "One-Time", regular: 25000, earlyBird: 25000, periodLabel: "/ 8 months", description: "Complete 8-month program paid upfront" },
+      monthly: { id: "monthly", name: "Monthly Plan", shortName: "Monthly", regular: 5000, earlyBird: 4200, periodLabel: "/ month", description: "Pay month by month across the 4-month course" },
+      onetime: { id: "onetime", name: "One-Time Payment Plan", shortName: "One-Time", regular: 15000, earlyBird: 10000, periodLabel: "/ 4 months", description: "Complete 4-month course paid upfront" },
     },
     highlights: [
       "Scratch visual block programming",
