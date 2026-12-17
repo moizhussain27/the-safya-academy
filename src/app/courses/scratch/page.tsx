@@ -11,15 +11,16 @@ import Certification from "@/components/scratch/Certification";
 import StickyRegister from "@/components/scratch/StickyRegister";
 import MotionRoot from "@/components/scratch/MotionRoot";
 import { PROJECT_RANGE } from "@/lib/scratchProgram";
+import { SAFYA_CONFIG, waLink } from "@/lib/config";
 import "./scratch.css";
 
 export const metadata: Metadata = {
   title: "Scratch Coding Classes for Kids (Ages 7–15) | Live Online | The Safya Academy",
   description:
-    "Live online Scratch coding classes for kids aged 7–15. An 8-month program in two stages with 50–70 practical projects, and a final exam certificate.",
+    "Live online Scratch coding classes for kids aged 7–15. A 4-month course with 50–70 practical projects, and a final exam certificate.",
   openGraph: {
     title: "Scratch Coding Classes for Kids | The Safya Academy",
-    description: "100% live, interactive online Scratch classes for ages 7–15. Build games, animations and interactive apps in an 8-month program.",
+    description: "100% live, interactive online Scratch classes for ages 7–15. Build games, animations and interactive apps in a 4-month course.",
     images: ["/assets/og-image.jpg"],
   },
 };
@@ -29,7 +30,7 @@ const jsonLd = {
   "@type": "Course",
   name: "Scratch Programming",
   description:
-    "An 8-month live online Scratch programming course for children aged 7–15. Students learn programming fundamentals by creating games, animations and interactive projects.",
+    "A 4-month live online Scratch programming course for children aged 7–15. Students learn programming fundamentals by creating games, animations and interactive projects.",
   provider: { "@type": "EducationalOrganization", name: "The Safya Academy" },
   educationalLevel: "Beginner",
   typicalAgeRange: "7-15",
@@ -56,11 +57,11 @@ const FAQS = [
   },
   {
     q: "How long is the course, and how do payments work?",
-    a: <>The program runs for <b>8 months</b> in two stages: <b>Scratch Fundamentals</b> (months 1–4) and <b>Advanced Scratch Development</b> (months 5–8). You can pay monthly, or pay once for all 8 months and save compared with paying month by month.</>,
+    a: <>The course runs for <b>4 months</b> and the new batch starts on <b>19 December 2026</b>. You can pay monthly, or pay once for all 4 months and save compared with paying month by month.</>,
   },
   {
     q: "How does Early Bird pricing work?",
-    a: <>Registrations completed by <b>19 December 2026</b> (Pakistan time) qualify for the Early Bird monthly fee of <b>Rs. 4,200/month</b>. After 19 December 2026, the regular monthly fee (Rs. 5,000/month) applies automatically. The one-time fee for all 8 months stays <b>Rs. 25,000</b>.</>,
+    a: <>Registrations completed by <b>19 December 2026</b> (Pakistan time) qualify for Early Bird fees: <b>Rs. 10,000</b> one-time for all 4 months, or <b>Rs. 4,200/month</b>. After 19 December 2026, regular fees apply automatically: Rs. 15,000 one-time, or Rs. 5,000/month.</>,
   },
   {
     q: "Is support available outside class hours?",
@@ -77,7 +78,7 @@ export default function ScratchCoursePage() {
       ebBar={
         <>
           <span className="eb-tag">Early Bird Offer</span>
-          <span>Scratch starts at <strong>Rs. 4,200/mo</strong> or <strong>Rs. 25,000 for all 8 months</strong> until <strong>19 December 2026</strong> (<span data-eb-countdown="">Limited-time offer</span>).</span>
+          <span>Early Bird: <strong>Rs. 10,000 for the full 4-month course</strong> <s>Rs. 15,000</s> until <strong>19 December 2026</strong> (<span data-eb-countdown="">Limited-time offer</span>). New batch starts <strong>19 December 2026</strong>.</span>
           <Link className="eb-bar-link" href="/enroll?course=scratch">Register Now →</Link>
         </>
       }
@@ -102,7 +103,7 @@ export default function ScratchCoursePage() {
 
               {/* Key facts, kept to one quiet list. The duration detail lives in the roadmap. */}
               <ul className="sx-hero-points" aria-label="Course highlights">
-                <li><svg><use href="#i-check" /></svg><span><b>8-month program</b> · 2 stages</span></li>
+                <li><svg><use href="#i-check" /></svg><span><b>4-month course</b> · new batch starts <b>19 Dec 2026</b></span></li>
                 <li><svg><use href="#i-check" /></svg><span><b>{PROJECT_RANGE}</b> practical projects</span></li>
                 <li><svg><use href="#i-check" /></svg><span><b>100% live</b> online classes · Sat &amp; Sun</span></li>
               </ul>
@@ -173,7 +174,7 @@ export default function ScratchCoursePage() {
             <div className="sx-mid-inner reveal">
               <div>
                 <h2 id="midCtaTitle">Ready to start coding?</h2>
-                <p>8 months · live online · Sat &amp; Sun · ages 7–15. Registration is quick and simple.</p>
+                <p>4 months · live online · Sat &amp; Sun · ages 7–15 · new batch starts 19 December 2026.</p>
               </div>
               <div className="sx-mid-actions">
                 <Link href="/enroll?course=scratch" className="btn btn-accent btn-lg">Register Now <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
@@ -190,8 +191,8 @@ export default function ScratchCoursePage() {
           <div className="container">
             <div className="section-head reveal">
               <p className="kicker">Fees</p>
-              <h2 id="priceTitle">One 8-month program, two ways to pay</h2>
-              <p className="section-sub">Both options cover the complete program, Stage 1 and Stage 2. Paying for all 8 months upfront simply costs less.</p>
+              <h2 id="priceTitle">One 4-month course, two ways to pay</h2>
+              <p className="section-sub">Both options cover the complete course. Paying for all 4 months upfront simply costs less.</p>
             </div>
 
             <div className="eb-notice reveal" data-early-bird-only="">
@@ -213,12 +214,12 @@ export default function ScratchCoursePage() {
                   <span className="eb-save-chip">Early Bird · Save <span data-price-course="scratch" data-price-plan="monthly" data-price-part="savings">Rs. 800</span>/mo</span>
                 </p>
                 <div className="sx-plan-total">
-                  <span>8 monthly payments</span>
-                  <b><span data-price-course="scratch" data-price-plan="monthly" data-price-part="course-total">Rs. 33,600</span> <small>total</small></b>
+                  <span>4 monthly payments</span>
+                  <b><span data-price-course="scratch" data-price-plan="monthly" data-price-part="course-total">Rs. 16,800</span> <small>total</small></b>
                 </div>
                 <ul className="price-list">
-                  <li><svg><use href="#i-check" /></svg>Spread the fee across the 8 months</li>
-                  <li><svg><use href="#i-check" /></svg>Same complete program: Stage 1 + Stage 2</li>
+                  <li><svg><use href="#i-check" /></svg>Spread the fee across the 4 months</li>
+                  <li><svg><use href="#i-check" /></svg>Same complete 4-month course</li>
                   <li><svg><use href="#i-check" /></svg>Live weekend classes (Sat &amp; Sun) + 24/7 support</li>
                 </ul>
                 <Link href="/enroll?course=scratch&plan=monthly" className="btn btn-outline btn-block">Register · Pay monthly</Link>
@@ -227,19 +228,23 @@ export default function ScratchCoursePage() {
               <article className="price-card sx-plan featured reveal" aria-labelledby="planOnetime">
                 <span className="ribbon">Recommended</span>
                 <p className="sx-plan-kicker">Best value</p>
-                <h3 id="planOnetime">Pay once for all 8 months</h3>
+                <h3 id="planOnetime">Pay once for all 4 months</h3>
                 <p className="price">
                   <span className="cur">Rs.</span>{" "}
-                  <span data-price-course="scratch" data-price-plan="onetime" data-price-part="active-number">25,000</span>{" "}
-                  <span className="per">/ 8 months</span>
+                  <span data-price-course="scratch" data-price-plan="onetime" data-price-part="active-number">10,000</span>{" "}
+                  <span className="per">/ 4 months</span>
+                </p>
+                <p className="price-compare" data-early-bird-only="">
+                  <s data-price-course="scratch" data-price-plan="onetime" data-price-part="regular">Rs. 15,000</s>
+                  <span className="eb-save-chip">Early Bird · Save <span data-price-course="scratch" data-price-plan="onetime" data-price-part="savings">Rs. 5,000</span></span>
                 </p>
                 <div className="sx-plan-total is-save">
-                  <span>Works out to <span data-price-course="scratch" data-price-plan="onetime" data-price-part="per-month">Rs. 3,125</span> / month</span>
-                  <b>You save <span data-price-course="scratch" data-price-plan="onetime" data-price-part="bundle-savings">Rs. 8,600</span></b>
+                  <span>Works out to <span data-price-course="scratch" data-price-plan="onetime" data-price-part="per-month">Rs. 2,500</span> / month</span>
+                  <b>You save <span data-price-course="scratch" data-price-plan="onetime" data-price-part="bundle-savings">Rs. 6,800</span></b>
                 </div>
                 <ul className="price-list">
-                  <li><svg><use href="#i-check" /></svg>Lowest total cost for the full program</li>
-                  <li><svg><use href="#i-check" /></svg>Same complete program: Stage 1 + Stage 2</li>
+                  <li><svg><use href="#i-check" /></svg>Lowest total cost for the full course</li>
+                  <li><svg><use href="#i-check" /></svg>Same complete 4-month course</li>
                   <li><svg><use href="#i-check" /></svg>One payment, nothing to remember each month</li>
                 </ul>
                 <Link href="/enroll?course=scratch&plan=onetime" className="btn btn-accent btn-block">Register · Pay once</Link>
@@ -247,17 +252,16 @@ export default function ScratchCoursePage() {
             </div>
 
             {/* Side-by-side totals so parents can see the difference at a glance */}
-            <div className="sx-price-compare reveal" role="group" aria-label="Total cost for the full 8 months">
-              <div><span>Monthly × 8</span><b><span data-price-course="scratch" data-price-plan="monthly" data-price-part="course-total">Rs. 33,600</span></b></div>
-              <div className="is-best"><span>One-time, all 8 months</span><b><span data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 25,000</span></b></div>
-              <div className="is-save"><span>Saving when you pay upfront</span><b><span data-price-course="scratch" data-price-plan="onetime" data-price-part="bundle-savings">Rs. 8,600</span></b></div>
+            <div className="sx-price-compare reveal" role="group" aria-label="Total cost for the full 4 months">
+              <div><span>Monthly × 4</span><b><span data-price-course="scratch" data-price-plan="monthly" data-price-part="course-total">Rs. 16,800</span></b></div>
+              <div className="is-best"><span>One-time, all 4 months</span><b><span data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 10,000</span></b></div>
+              <div className="is-save"><span>Saving when you pay upfront</span><b><span data-price-course="scratch" data-price-plan="onetime" data-price-part="bundle-savings">Rs. 6,800</span></b></div>
             </div>
 
             <div className="sx-included reveal" aria-labelledby="includedTitle">
-              <h3 id="includedTitle">Included in the 8-month program</h3>
-              <div className="sx-included-stages">
-                <div><span className="sx-inc-tag">Months 1–4</span><b>Stage 1 · Scratch Fundamentals</b><small>From the first block to their own 2D adventure game.</small></div>
-                <div><span className="sx-inc-tag is-2">Months 5–8</span><b>Stage 2 · Advanced Scratch Development</b><small>Bigger games, multiple levels and smarter logic.</small></div>
+              <h3 id="includedTitle">Included in the 4-month course</h3>
+              <div className="sx-included-stages" style={{ gridTemplateColumns: "1fr" }}>
+                <div><span className="sx-inc-tag">Months 1–4 · starts 19 Dec 2026</span><b>Scratch Fundamentals</b><small>From the first block to their own 2D adventure game.</small></div>
               </div>
               <ul className="sx-included-list">
                 <li><svg><use href="#i-video" /></svg>2 live classes a week, 1 hour each (Sat &amp; Sun)</li>
@@ -277,7 +281,7 @@ export default function ScratchCoursePage() {
               <p className="kicker">FAQs</p>
               <h2 id="faqTitle">A few more questions</h2>
               <p className="section-sub">Course length, projects, live classes and the certificate are explained above. Here are the other questions parents often ask.</p>
-              <Link href="/contact" className="btn btn-ghost" data-wa-link="Hello The Safya Academy! I have a question about the Scratch Programming course.">Ask on WhatsApp <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
+              <a href={waLink("Hello The Safya Academy! I have a question about the Scratch Programming course.")} target="_blank" rel="noopener" className="btn btn-ghost" data-wa-link="Hello The Safya Academy! I have a question about the Scratch Programming course."><svg className="btn-ico"><use href="#i-whatsapp" /></svg> Ask on WhatsApp: {SAFYA_CONFIG.whatsappDisplay}</a>
             </div>
             <div className="faq-list reveal">
               {FAQS.map((f) => (

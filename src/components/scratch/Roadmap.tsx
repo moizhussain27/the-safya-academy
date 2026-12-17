@@ -4,18 +4,19 @@ import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { STAGES, type Stage } from "@/lib/scratchProgram";
+import { SCRATCH_BATCH_START_LABEL } from "@/lib/courses";
 import ModulePreview from "./ModulePreview";
 
 const ease = [0.22, 0.8, 0.24, 1] as const;
 
-/** 8-month duration bar: Stage 1 in months 1–4, Stage 2 in months 5–8. */
+/** 4-month duration bar for the Scratch Fundamentals course. */
 function DurationBar() {
   const reduce = useReducedMotion();
   return (
-    <div className="sx-duration" role="img" aria-label="Course timeline: 8 months. Months 1 to 4 are Stage 1, Scratch Fundamentals. Months 5 to 8 are Stage 2, Advanced Scratch Development.">
+    <div className="sx-duration" role="img" aria-label="Course timeline: 4 months of Scratch Fundamentals. The new batch starts on 19 December 2026.">
       <div className="sx-duration-track">
-        {Array.from({ length: 8 }, (_, i) => {
-          const optional = i >= 4;
+        {Array.from({ length: 4 }, (_, i) => {
+          const optional = false;
           return (
             <motion.span
               key={i}
@@ -33,11 +34,7 @@ function DurationBar() {
       <div className="sx-duration-legend">
         <div className="sx-dl sx-dl-1">
           <span className="sx-dl-swatch" />
-          <span><b>Months 1–4 · Stage 1</b><small>Scratch Fundamentals</small></span>
-        </div>
-        <div className="sx-dl sx-dl-2">
-          <span className="sx-dl-swatch" />
-          <span><b>Months 5–8 · Stage 2</b><small>Advanced Scratch Development</small></span>
+          <span><b>Months 1–4 · Scratch Fundamentals</b><small>New batch starts {SCRATCH_BATCH_START_LABEL}</small></span>
         </div>
       </div>
     </div>
@@ -81,7 +78,7 @@ function StagePanel({ stage }: { stage: Stage }) {
     >
       <header className="sx-stage-head">
         <div className="sx-stage-tags">
-          <span className="sx-stage-badge">Stage {stage.number}</span>
+          <span className="sx-stage-badge">Full course</span>
           <span className={`sx-stage-status${stage.optional ? " is-optional" : ""}`}>
             {stage.optional ? <svg><use href="#i-lock-open" /></svg> : <svg><use href="#i-check" /></svg>}
             {stage.status}
@@ -124,7 +121,7 @@ function StagePanel({ stage }: { stage: Stage }) {
                   <span className="sx-node-card">
                     <span className="sx-node-ico" aria-hidden="true"><svg><use href={`#${m.icon}`} /></svg></span>
                     <span className="sx-node-text">
-                      {m.isFinal ? <small>Final project · Stage {stage.number}</small> : <small>Module {i + 1}</small>}
+                      {m.isFinal ? <small>Final project</small> : <small>Module {i + 1}</small>}
                       <b>{m.isFinal ? m.title.replace(/^Final Project:\s*/, "") : m.title}</b>
                       <span className="sx-node-detail">{m.detail}</span>
                     </span>
@@ -140,14 +137,14 @@ function StagePanel({ stage }: { stage: Stage }) {
 }
 
 export default function Roadmap() {
-  const [s1, s2] = STAGES;
+  const [s1] = STAGES;
   return (
     <section className="section sx-curriculum" id="curriculum" aria-labelledby="curriculumTitle">
       <div className="container">
         <div className="section-head reveal">
           <p className="kicker">Curriculum &amp; Learning Roadmap</p>
-          <h2 id="curriculumTitle">An 8-month journey in two stages</h2>
-          <p className="section-sub">Four months of <b>Scratch Fundamentals</b>, then four months of <b>Advanced Scratch Development</b>, all in one program.</p>
+          <h2 id="curriculumTitle">A 4-month journey, from first block to their own game</h2>
+          <p className="section-sub">Four months of <b>Scratch Fundamentals</b>. The new batch starts on <b>{SCRATCH_BATCH_START_LABEL}</b>.</p>
         </div>
 
         <DurationBar />
@@ -155,29 +152,10 @@ export default function Roadmap() {
         <div className="sx-stages">
           <StagePanel stage={s1} />
 
-          <div className="sx-fork" role="note" aria-label="Halfway milestone">
-            <div className="sx-fork-line" aria-hidden="true" />
-            <div className="sx-fork-card">
-              <p className="sx-fork-title">End of month 4: <b>halfway milestone</b></p>
-              <div className="sx-fork-options">
-                <div className="sx-fork-opt is-done">
-                  <svg aria-hidden="true"><use href="#i-check" /></svg>
-                  <span><b>Stage 1 complete</b><small>Your child has built and presented their own 2D adventure game.</small></span>
-                </div>
-                <div className="sx-fork-or" aria-hidden="true">then</div>
-                <div className="sx-fork-opt is-more">
-                  <svg aria-hidden="true"><use href="#i-arrow" /></svg>
-                  <span><b>Stage 2 begins</b><small>Bigger games, multiple levels and smarter logic.</small></span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <StagePanel stage={s2} />
         </div>
 
         <div className="sx-curriculum-cta reveal">
-          <p>One registration covers the <b>full 8-month program</b>. Pay monthly or once for all 8 months.</p>
+          <p>One registration covers the <b>full 4-month course</b>. Pay monthly or once for all 4 months.</p>
           <Link href="/enroll?course=scratch" className="btn btn-primary">Register Now <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
         </div>
       </div>

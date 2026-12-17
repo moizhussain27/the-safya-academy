@@ -22,7 +22,7 @@ const jsonLd = {
       {
         "@type": "Course",
         "name": "Scratch Programming",
-        "description": "8-month live online Scratch programming course for kids aged 7–15 covering game development, animations, and logical thinking."
+        "description": "4-month live online Scratch programming course for kids aged 7–15 covering game development, animations, and logical thinking."
       },
       {
         "@type": "Course",
@@ -99,7 +99,7 @@ export default function HomePage() {
                 <span className="cc-badge">Flagship</span>
               </Link>
               <div className="cc-body">
-                <p className="cc-eyebrow"><span>Course 01 · Programming</span><span>8 Months · Ages 7–15</span></p>
+                <p className="cc-eyebrow"><span>Course 01 · Programming</span><span>4 Months · Ages 7–15</span></p>
                 <h3><Link href="/courses/scratch">Scratch Programming</Link></h3>
                 <p className="cc-desc">A fun, structured introduction to real programming fundamentals where kids build games, animations and interactive projects.</p>
                 <ul className="cc-meta">
@@ -114,7 +114,7 @@ export default function HomePage() {
                 </ul>
                 <div className="cc-pricing">
                   <div><small>Monthly Fee</small> <strong><s data-early-bird-only="" data-price-course="scratch" data-price-plan="monthly" data-price-part="regular">Rs. 5,000</s> <span data-price-course="scratch" data-price-plan="monthly" data-price-part="active">Rs. 4,200</span></strong></div>
-                  <div><small>One-Time (All 8 Months)</small> <strong><span data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 25,000</span></strong></div>
+                  <div><small>One-Time (All 4 Months)</small> <strong><s data-early-bird-only="" data-price-course="scratch" data-price-plan="onetime" data-price-part="regular">Rs. 15,000</s> <span data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 10,000</span></strong></div>
                 </div>
                 <div className="cc-actions"><Link href="/courses/scratch" className="btn btn-ghost">Course Details</Link> <Link href="/enroll?course=scratch" className="btn btn-primary">Enroll Now <svg className="btn-ico"><use href="#i-arrow"></use></svg></Link></div>
               </div>
@@ -173,7 +173,7 @@ export default function HomePage() {
                 </tr>
                 <tr>
                   <th scope="row">Duration</th>
-                  <td><b>8 Months</b> (two 4-month stages)</td>
+                  <td><b>4 Months</b> (new batch starts 19 Dec 2026)</td>
                   <td><b>2 Months</b></td>
                 </tr>
                 <tr>
@@ -198,7 +198,7 @@ export default function HomePage() {
                 </tr>
                 <tr>
                   <th scope="row">One-Time Fee</th>
-                  <td><b data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 25,000</b> (all 8 months)</td>
+                  <td><s data-early-bird-only="" data-price-course="scratch" data-price-plan="onetime" data-price-part="regular">Rs. 15,000</s> <b data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 10,000</b> (all 4 months)</td>
                   <td><s data-early-bird-only="" data-price-course="computer-basics" data-price-plan="onetime" data-price-part="regular">Rs. 6,000</s> <b data-price-course="computer-basics" data-price-plan="onetime" data-price-part="active">Rs. 5,500</b> (2 months)</td>
                 </tr>
               </tbody>
@@ -242,7 +242,7 @@ export default function HomePage() {
           </div>
           <div className="outcomes-grid">
             <article className="outcome-card reveal">
-              <h3>After Scratch Programming (8 Months)</h3>
+              <h3>After Scratch Programming (4 Months)</h3>
               <p>Students gain a strong foundation in programming logic and creative problem-solving.</p>
               <ul className="outcome-list">
                 <li><svg><use href="#i-check"></use></svg>Build interactive games with controls, scores, levels and sound</li>

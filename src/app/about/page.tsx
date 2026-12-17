@@ -74,7 +74,7 @@ export default function AboutPage() {
       <section className="final-cta" style={{ paddingTop: "48px" } as React.CSSProperties}>
         <div className="container final-inner reveal">
           <h2>Explore Our Two Live Courses</h2>
-          <p>Start with Scratch Programming (8 months) or Computer Basics (2 months) — both with live teaching and dedicated support.</p>
+          <p>Start with Scratch Programming (4 months) or Computer Basics (2 months) — both with live teaching and dedicated support.</p>
           <div className="hero-ctas" style={{ justifyContent: "center", marginTop: "0" } as React.CSSProperties}><Link href="/courses/scratch" className="btn btn-accent btn-lg">Scratch Programming</Link> <Link href="/courses/computer-basics" className="btn btn-ghost btn-lg">Computer Basics</Link></div>
         </div>
       </section>
