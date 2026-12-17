@@ -18,7 +18,7 @@ export default function Footer() {
             </span>
             <span className="brand-text"><b>THE SAFYA</b><small>ACADEMY</small></span>
           </Link>
-          <p>An online educational academy teaching practical digital skills through live, hands-on classes in Scratch Programming and Computer Basics.</p>
+          <p>Live online classes in Scratch Programming (ages 7–15) and Computer Basics.</p>
           <p className="f-tagline">Learn it. Understand it. Prepare it. Present it.</p>
         </div>
 

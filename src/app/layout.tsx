@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import IconSprite from "@/components/IconSprite";
 import SiteEffects from "@/components/SiteEffects";
+import EarlyBirdPopup from "@/components/EarlyBirdPopup";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -19,6 +20,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://the-safya-academy.vercel.app"),
   title: "The Safya Academy | Live Online Courses in Scratch Programming & Computer Basics",
   description:
     "The Safya Academy is an online educational institution offering practical, live interactive courses in Scratch Programming and Computer Basics (Typing, MS Office & Canva).",
@@ -49,6 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
         <SiteEffects />
+        <EarlyBirdPopup />
       </body>
     </html>
   );

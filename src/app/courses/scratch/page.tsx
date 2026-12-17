@@ -75,13 +75,6 @@ export default function ScratchCoursePage() {
       active="courses"
       cta={{ label: "Register Now", href: "/enroll?course=scratch" }}
       waText="Hello The Safya Academy! I have a question about the Scratch Programming course."
-      ebBar={
-        <>
-          <span className="eb-tag">Early Bird Offer</span>
-          <span>Early Bird: <strong>Rs. 10,000 for the full 4-month course</strong> <s>Rs. 15,000</s> until <strong>19 December 2026</strong> (<span data-eb-countdown="">Limited-time offer</span>). New batch starts <strong>19 December 2026</strong>.</span>
-          <Link className="eb-bar-link" href="/enroll?course=scratch">Register Now →</Link>
-        </>
-      }
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <MotionRoot>
@@ -240,7 +233,7 @@ export default function ScratchCoursePage() {
                 </p>
                 <div className="sx-plan-total is-save">
                   <span>Works out to <span data-price-course="scratch" data-price-plan="onetime" data-price-part="per-month">Rs. 2,500</span> / month</span>
-                  <b>You save <span data-price-course="scratch" data-price-plan="onetime" data-price-part="bundle-savings">Rs. 6,800</span></b>
+                  <b><span data-price-course="scratch" data-price-plan="onetime" data-price-part="bundle-savings">Rs. 6,800</span> less than monthly</b>
                 </div>
                 <ul className="price-list">
                   <li><svg><use href="#i-check" /></svg>Lowest total cost for the full course</li>
@@ -261,7 +254,7 @@ export default function ScratchCoursePage() {
             <div className="sx-included reveal" aria-labelledby="includedTitle">
               <h3 id="includedTitle">Included in the 4-month course</h3>
               <div className="sx-included-stages" style={{ gridTemplateColumns: "1fr" }}>
-                <div><span className="sx-inc-tag">Months 1–4 · starts 19 Dec 2026</span><b>Scratch Fundamentals</b><small>From the first block to their own 2D adventure game.</small></div>
+                <div><span className="sx-inc-tag">Months 1–4 · starts 19 Dec 2026</span><b>Scratch Fundamentals</b><small>8 modules, from the first block to their own 2D platformer game.</small></div>
               </div>
               <ul className="sx-included-list">
                 <li><svg><use href="#i-video" /></svg>2 live classes a week, 1 hour each (Sat &amp; Sun)</li>
@@ -301,8 +294,8 @@ export default function ScratchCoursePage() {
               <div className="blk hat events">when <svg className="flag-ico"><use href="#i-flag" /></svg> clicked</div>
               <div className="blk looks">say <span className="pill">I made this!</span></div>
             </div>
-            <h2 id="ctaTitle">Your Child’s Coding Journey Starts Here.</h2>
-            <p>Give your child the opportunity to explore, create and build something of their own, live with an instructor, from home.</p>
+            <h2 id="ctaTitle">Join the batch starting 19 December</h2>
+            <p>Register now and pick the afternoon or evening slot. Have a question first? Message us on WhatsApp.</p>
             <Link href="/enroll?course=scratch" className="btn btn-accent btn-lg">Register for Scratch Coding <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
           </div>
         </section>

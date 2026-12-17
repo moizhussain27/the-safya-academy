@@ -45,7 +45,7 @@ export default function Confidence() {
       <div className="container">
         <div className="section-head reveal">
           <p className="kicker">Beyond coding</p>
-          <h2 id="confTitle">Building confident communicators, not just coders</h2>
+          <h2 id="confTitle">Speaking up and presenting, in every class</h2>
           <p className="section-sub">In every class, children are encouraged to speak up, explain their thinking and share their work.</p>
         </div>
 

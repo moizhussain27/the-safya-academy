@@ -37,13 +37,6 @@ export default function HomePage() {
   return (
     <PageShell
       active="home"
-      ebBar={
-      <>
-        <span className="eb-tag">Early Bird Open</span>
-        <span>Save on both courses when you register by <strong>19 December 2026</strong> (<span data-eb-countdown="">Limited-time offer</span>).</span>
-        <Link className="eb-bar-link" href="/enroll">Claim Early Bird Fee →</Link>
-      </>
-    }
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* ============ ACADEMY HERO ============ */}
@@ -67,7 +60,7 @@ export default function HomePage() {
               <h1 id="heroTitle">Practical Digital Skills, <span className="hl">Taught With Care.</span></h1>
             </div>
             <div className="home-hero-rest">
-              <p className="lead">An online educational academy helping students build real-world confidence through live, project-based classes in <strong>Scratch Programming</strong> and <strong>Computer Basics</strong>.</p>
+              <p className="lead">Live online classes in <strong>Scratch Programming</strong> for ages 7–15 and <strong>Computer Basics</strong> for beginners. Every class is taught live by an instructor, with practice in every session.</p>
               <ul className="hero-facts" aria-label="Academy highlights">
                 <li><span className="fact-ico"><svg><use href="#i-video"></use></svg></span>Live Interactive Classes</li>
                 <li><span className="fact-ico"><svg><use href="#i-seed"></use></svg></span>Beginner Friendly</li>
@@ -87,8 +80,8 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head reveal">
             <p className="kicker">Our Courses</p>
-            <h2 id="coursesTitle">Choose the right path for your learning goals</h2>
-            <p className="section-sub">Whether your child wants to start coding games or a learner wants practical everyday computer and design skills, both courses are taught live with step-by-step guidance.</p>
+            <h2 id="coursesTitle">Two courses, both taught live</h2>
+            <p className="section-sub">Scratch Programming teaches children to code by making games. Computer Basics teaches typing, Word, Excel and Canva.</p>
           </div>
           <div className="eb-notice reveal" data-early-bird-only=""><span className="eb-tag">Early Bird Pricing Active</span> <span>Discounted fees apply to registrations completed by <strong>19 December 2026</strong> (Pakistan Standard Time).</span></div>
           <div className="cc-grid">
@@ -101,7 +94,7 @@ export default function HomePage() {
               <div className="cc-body">
                 <p className="cc-eyebrow"><span>Course 01 · Programming</span><span>4 Months · Ages 7–15</span></p>
                 <h3><Link href="/courses/scratch">Scratch Programming</Link></h3>
-                <p className="cc-desc">A fun, structured introduction to real programming fundamentals where kids build games, animations and interactive projects.</p>
+                <p className="cc-desc">Children learn real programming ideas by building their own games, animations and stories, ending with a 2D platformer of their own.</p>
                 <ul className="cc-meta">
                   <li><svg><use href="#i-calendar"></use></svg>Sat &amp; Sun</li>
                   <li><svg><use href="#i-video"></use></svg>Live online · 1 hr</li>
@@ -178,7 +171,7 @@ export default function HomePage() {
                 </tr>
                 <tr>
                   <th scope="row">Core Modules</th>
-                  <td>Scratch blocks, game design, animations, interactive projects, problem-solving</td>
+                  <td>8 modules: Scratch basics, characters and animation, movement, 2D games, scores and levels, stories, game practice, final platformer project</td>
                   <td>English Typing, MS Word, MS Excel, Canva Graphic Design</td>
                 </tr>
                 <tr>
@@ -228,7 +221,7 @@ export default function HomePage() {
             <article className="pillar-card reveal">
               <span className="pillar-ico green"><svg><use href="#i-whatsapp"></use></svg></span>
               <h3>24/7 Learning Support</h3>
-              <p>Stuck on homework or a project between classes? Students can message for guidance anytime so progress never stalls.</p>
+              <p>Stuck on homework or a project between classes? Students can message for help on WhatsApp at any time, so they don’t stay stuck until the next class.</p>
             </article>
           </div>
         </div>
@@ -243,17 +236,17 @@ export default function HomePage() {
           <div className="outcomes-grid">
             <article className="outcome-card reveal">
               <h3>After Scratch Programming (4 Months)</h3>
-              <p>Students gain a strong foundation in programming logic and creative problem-solving.</p>
+              <p>By the end of the 4 months, students can:</p>
               <ul className="outcome-list">
                 <li><svg><use href="#i-check"></use></svg>Build interactive games with controls, scores, levels and sound</li>
                 <li><svg><use href="#i-check"></use></svg>Create animated stories with dialogue, scenes and timing</li>
                 <li><svg><use href="#i-check"></use></svg>Understand loops, conditions, events and variables</li>
-                <li><svg><use href="#i-check"></use></svg>Debug mistakes independently with confidence</li>
+                <li><svg><use href="#i-check"></use></svg>Find and fix mistakes in their own projects</li>
               </ul>
             </article>
             <article className="outcome-card is-cb reveal">
               <h3>After Computer Basics (2 Months)</h3>
-              <p>Students build practical computer fluency useful for school, work and personal projects.</p>
+              <p>By the end of the 2 months, students can:</p>
               <ul className="outcome-list">
                 <li><svg><use href="#i-check"></use></svg>Type English faster and more accurately with proper technique</li>
                 <li><svg><use href="#i-check"></use></svg>Create clean, well-formatted documents and reports in MS Word</li>
@@ -268,7 +261,7 @@ export default function HomePage() {
       <section className="final-cta" aria-labelledby="ctaTitle">
         <div className="container final-inner reveal">
           <h2 id="ctaTitle">Ready to start learning with us?</h2>
-          <p>Reserve your seat in Scratch Programming or Computer Basics in less than a minute — or reach out on WhatsApp if you have any questions.</p>
+          <p>Register online for Scratch Programming or Computer Basics, or message us on WhatsApp if you’d like to ask something first.</p>
           <div className="hero-ctas" style={{ justifyContent: "center", marginTop: "0" } as React.CSSProperties}><Link href="/enroll" className="btn btn-accent btn-lg">Enroll Now <svg className="btn-ico"><use href="#i-arrow"></use></svg></Link> <Link href="/contact" className="btn btn-ghost btn-lg">Ask a Question</Link></div>
         </div>
       </section>

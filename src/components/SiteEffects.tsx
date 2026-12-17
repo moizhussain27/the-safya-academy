@@ -41,6 +41,15 @@ export default function SiteEffects() {
       revealEls.forEach((el) => el.classList.add("in"));
     }
 
+    /* ---------- Pause looping decorative animations while off screen ---------- */
+    let pauser: IntersectionObserver | null = null;
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      pauser = new IntersectionObserver((entries) => {
+        entries.forEach((e) => e.target.classList.toggle("anim-paused", !e.isIntersecting));
+      }, { rootMargin: "120px 0px" });
+      $$("main > section, main > div > section").forEach((el) => pauser!.observe(el));
+    }
+
     /* ---------- Early Bird & pricing hydration ---------- */
     const now = new Date();
     const earlyBird = isEarlyBirdActive(now);
@@ -86,7 +95,7 @@ export default function SiteEffects() {
       $$("[data-wa-display]").forEach((el) => { el.textContent = SAFYA_CONFIG.whatsappDisplay; });
     }
 
-    return () => observer?.disconnect();
+    return () => { observer?.disconnect(); pauser?.disconnect(); };
   }, [pathname]);
 
   return null;

@@ -1,9 +1,9 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
-import type { Anim, Module, Stage } from "@/lib/scratchProgram";
-import { AdventureScene, PlatformerScene } from "./GameScenes";
+import { MODULES, type Anim, type Module } from "@/lib/scratchProgram";
+import { PlatformerScene } from "./GameScenes";
 
 const ease = [0.22, 0.8, 0.24, 1] as const;
 
@@ -90,39 +90,32 @@ function Script({ m }: { m: Module }) {
   );
 }
 
-export default function ModulePreview({ stage, index }: { stage: Stage; index: number }) {
-  const m = stage.modules[index];
-  const total = stage.modules.length;
+export default function ModulePreview({ module: m }: { module: Module }) {
   const reduce = useReducedMotion();
 
   return (
     <div className="sx-preview" aria-live="polite">
       <div className="sw-bar">
         <span className="sw-run"><svg><use href="#i-flag" /></svg><svg><use href="#i-stop" /></svg></span>
-        <span className="sw-name">{m.isFinal ? "Final project" : `Module ${index + 1} of ${total}`}</span>
+        <span className="sw-name">{m.isFinal ? "Final project" : `Module ${m.n}`}</span>
         <span className="sx-preview-steps" aria-hidden="true">
-          {stage.modules.map((_, i) => <i key={i} className={i < index ? "done" : i === index ? "on" : ""} />)}
+          {MODULES.map((x) => <i key={x.n} className={x.n < m.n ? "done" : x.n === m.n ? "on" : ""} />)}
         </span>
       </div>
 
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
-          key={index}
+          key={m.n}
           className="sx-preview-body"
-          initial={reduce ? false : { opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduce ? undefined : { opacity: 0, y: -10 }}
-          transition={{ duration: 0.32, ease }}
+          initial={reduce ? false : { opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={reduce ? undefined : { opacity: 0, scale: 0.98 }}
+          transition={{ duration: 0.25, ease }}
         >
           <div className={`sx-preview-stage${m.isFinal ? " is-final" : ""}`}>
-            {m.isFinal ? (stage.number === 1 ? <AdventureScene /> : <PlatformerScene />) : <MiniStage anim={m.anim} />}
-            {m.isFinal ? <span className="sx-preview-trophy"><svg><use href="#i-trophy" /></svg>Stage {stage.number} final project</span> : null}
+            {m.isFinal ? <PlatformerScene /> : <MiniStage anim={m.anim} />}
           </div>
-          <div className="sx-preview-info">
-            <b>{m.isFinal ? stage.finalProject : m.title}</b>
-            <p>{m.detail}</p>
-            {m.blocks.length ? <Script m={m} /> : null}
-          </div>
+          {m.blocks.length ? <div className="sx-preview-info"><Script m={m} /></div> : null}
         </motion.div>
       </AnimatePresence>
     </div>

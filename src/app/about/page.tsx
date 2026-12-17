@@ -12,19 +12,12 @@ export default function AboutPage() {
   return (
     <PageShell
       active="about"
-      ebBar={
-      <>
-        <span className="eb-tag">Early Bird Open</span>
-        <span>Save on Scratch Programming &amp; Computer Basics when you register by <strong>19 December 2026</strong>.</span>
-        <Link className="eb-bar-link" href="/enroll">Enroll Now →</Link>
-      </>
-    }
     >
       <section className="page-hero">
         <div className="container">
           <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link> <span aria-hidden="true">/</span> <span>About Us</span></nav>
           <h1>Practical learning, taught with patience.</h1>
-          <p className="lead">The Safya Academy is an online educational institution built on a simple belief: students learn real digital skills by building, practising and presenting — never by passive memorization.</p>
+          <p className="lead">The Safya Academy is an online academy where students learn digital skills by building, practising and presenting their own work, not by memorising.</p>
         </div>
       </section>
       <section className="section">
