@@ -145,20 +145,20 @@ export default function EarlyBirdPopup() {
 
         <div className="ebp-body">
           <div className="ebp-price" id="ebpDesc">
-            <small>Full {course.durationMonths}-month course, paid once</small>
+            <small>One-time fee for the complete {course.durationMonths}-month course</small>
             <p>
               <b>{once.formattedActive}</b>
               <s>{once.formattedRegular}</s>
-              <span className="ebp-save">Save {formatPKR(once.savingsFromEarlyBird)}</span>
+              <span className="ebp-save">You save {formatPKR(once.savingsFromEarlyBird)}</span>
             </p>
-            <small className="ebp-alt">or {monthly.formattedActive}/month (regular {monthly.formattedRegular})</small>
+            <small className="ebp-alt">Prefer monthly? <b>{monthly.formattedActive}/month</b> (regular {monthly.formattedRegular})</small>
           </div>
 
-          <p className="ebp-deadline">Early Bird fee is valid until <b>{EARLY_BIRD_LABEL}</b>.</p>
+          <p className="ebp-deadline">Early Bird fees close on <b>{EARLY_BIRD_LABEL}, 11:59 PM (PKT)</b>. Regular fees apply after that.</p>
 
           <div className="ebp-actions">
             <Link href={`/enroll?course=${courseId}`} className="btn btn-accent ebp-cta" onClick={close}>
-              Register at Early Bird fee <svg className="btn-ico"><use href="#i-arrow" /></svg>
+              Register Now <svg className="btn-ico"><use href="#i-arrow" /></svg>
             </Link>
             <a
               href={waLink(`Hello The Safya Academy! I'd like to know more about the ${course.name} Early Bird offer.`)}
@@ -166,7 +166,7 @@ export default function EarlyBirdPopup() {
               rel="noopener"
               className="ebp-wa"
             >
-              <svg><use href="#i-whatsapp" /></svg> Ask on WhatsApp first
+              <svg><use href="#i-whatsapp" /></svg> Have a question? Chat on WhatsApp
             </a>
           </div>
         </div>
