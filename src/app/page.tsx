@@ -168,7 +168,7 @@ export default function HomePage() {
               <li><svg aria-hidden="true"><use href="#i-check" /></svg><span><b>Two retests</b> if the first attempt is below 75%, each with a week to prepare.</span></li>
               <li><svg aria-hidden="true"><use href="#i-check" /></svg><span><b>Real work to show, too:</b> their own games in Scratch, and documents and designs in Computer Basics.</span></li>
             </ul>
-            <Link href="/enroll" className="btn btn-ghost">Register Now <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
+            <Link href="/courses/scratch#certificate" className="btn btn-ghost">How the certificate works <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
           </div>
         </div>
       </section>
