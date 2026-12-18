@@ -1902,3 +1902,27 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
 @media (prefers-reduced-motion: reduce) {
   .ebp, .ebp-card, .ebp-pip, .ebp-pulse { animation: none !important; }
 }
+
+/* Payment plan switch (enroll form): Monthly | One-Time, one detail panel. */
+.plan-switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px; border-radius: 16px; background: #EAF0FB; border: 1px solid #D6E1F5; }
+.plan-switch-opt { position: relative; cursor: pointer; }
+.plan-switch-opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.plan-switch-opt span { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; min-height: 48px; padding: 8px 10px; border-radius: 12px; font-weight: 700; color: var(--ink-2); transition: background-color .25s var(--ease), color .25s, box-shadow .25s; }
+.plan-switch-opt em { font-style: normal; padding: 2px 8px; border-radius: 99px; background: #E3F6E6; color: #1E7A34; font-size: .72rem; font-weight: 800; }
+.plan-switch-opt input:checked + span { background: var(--blue); color: #fff; box-shadow: 0 6px 16px rgba(29,91,240,.28); }
+.plan-switch-opt input:checked + span em { background: #fff; }
+.plan-switch-opt input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+.plan-switch-opt:hover input:not(:checked) + span { background: #fff; }
+.choice-group.invalid .plan-switch { border-color: #E9A3AB; }
+.plan-detail { display: grid; justify-items: start; gap: 2px; margin-top: 12px; padding: 18px 20px; border-radius: 16px; background: #F6F9FF; border: 1.5px solid var(--blue); box-shadow: 0 0 0 4px rgba(29,91,240,.08); }
+.plan-detail .plan-eb { margin-bottom: 8px; padding: 4px 10px; border-radius: 99px; background: var(--orange); color: var(--ink); font-size: .76rem; font-weight: 800; letter-spacing: .02em; }
+.plan-detail-name { margin: 0; font-weight: 700; color: var(--ink-2); }
+.plan-detail-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; }
+.plan-detail-price strong { font-family: var(--font-display); font-size: clamp(1.9rem, 5vw, 2.4rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--blue); }
+.plan-detail-price small { color: var(--muted); font-size: .95rem; }
+.plan-detail-price s { color: #8A97B5; font-weight: 600; }
+.plan-detail-sub { margin: 4px 0 0; font-size: .88rem; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .plan-detail { animation: planIn .35s var(--ease) both; }
+}
+@keyframes planIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

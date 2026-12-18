@@ -447,36 +447,41 @@ export default function EnrollForm() {
           {/* 3. Plan */}
           <fieldset className={`field choice-group${errors.paymentPlan ? " invalid" : ""}`} aria-describedby="paymentPlan-err">
             <legend>3. Select Payment Plan</legend>
-            <div className="choices" id="planChoices">
+            <div className="plan-switch" id="planChoices">
               {(["monthly", "onetime"] as PlanId[]).map((pid) => {
                 const p = getPlanPricing(courseId, pid, pricingNow);
                 if (!p) return null;
                 return (
-                  <label className="choice pick" key={pid}>
+                  <label className="plan-switch-opt" key={pid}>
                     <input
                       type="radio" name="paymentPlan" value={pid} checked={planId === pid} required
                       onChange={() => { setPlanId(pid); setFieldError("paymentPlan", ""); }}
                     />
-                    <span className="pick-card plan-card">
-                      <span className="pick-copy">
-                        {p.isEarlyBird && p.savingsFromEarlyBird > 0 && (
-                          <span className="plan-eb">Early Bird · Save {formatPKR(p.savingsFromEarlyBird)}{pid === "monthly" ? " / month" : ""}</span>
-                        )}
-                        <b>{p.planName}</b>
-                        <span className="pick-price">
-                          <strong>{p.formattedActive}</strong> <small>{p.periodLabel}</small>
-                          {p.isEarlyBird && p.regularAmount > p.activeAmount && <s>{p.formattedRegular}</s>}
-                        </span>
-                        {p.bundleSavings > 0
-                          ? <span className="pick-save">{formatPKR(p.bundleSavings)} less than paying monthly</span>
-                          : <span className="pick-sub">{p.courseMonths} payments · {formatPKR(p.courseTotal)} total</span>}
-                      </span>
-                      <span className="pick-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" /></svg></span>
+                    <span>
+                      {pid === "monthly" ? "Monthly" : "One-Time"}
+                      {p.bundleSavings > 0 && <em>Save {formatPKR(p.bundleSavings)}</em>}
                     </span>
                   </label>
                 );
               })}
             </div>
+            {pricing && (
+              <div className="plan-detail" key={`${courseId}-${pricing.planId}`} aria-live="polite">
+                {pricing.isEarlyBird && pricing.savingsFromEarlyBird > 0 && (
+                  <span className="plan-eb">Early Bird · Save {formatPKR(pricing.savingsFromEarlyBird)}{pricing.planId === "monthly" ? " / month" : ""}</span>
+                )}
+                <p className="plan-detail-name">{pricing.planName}</p>
+                <p className="plan-detail-price">
+                  <strong>{pricing.formattedActive}</strong> <small>{pricing.periodLabel}</small>
+                  {pricing.isEarlyBird && pricing.regularAmount > pricing.activeAmount && <s>{pricing.formattedRegular}</s>}
+                </p>
+                <p className="plan-detail-sub">
+                  {pricing.planId === "monthly"
+                    ? `Pay month by month · ${pricing.courseMonths} payments · ${formatPKR(pricing.courseTotal)} in total`
+                    : `Pay once for the complete ${pricing.courseMonths}-month course · ${formatPKR(pricing.bundleSavings)} less than paying monthly`}
+                </p>
+              </div>
+            )}
             {err("paymentPlan")}
           </fieldset>
 
