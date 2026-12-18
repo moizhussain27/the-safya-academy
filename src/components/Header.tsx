@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-export type NavKey = "home" | "courses" | "about" | "contact" | "enroll";
+export type NavKey = "home" | "courses" | "why" | "about" | "contact" | "enroll";
 
 export interface HeaderCta {
   label: string;
@@ -14,6 +14,7 @@ export interface HeaderCta {
 const NAV: { key: NavKey; label: string; href: string }[] = [
   { key: "home", label: "Home", href: "/" },
   { key: "courses", label: "Our Courses", href: "/courses" },
+  { key: "why", label: "Why Us", href: "/why-choose-us" },
   { key: "about", label: "About Us", href: "/about" },
   { key: "contact", label: "Contact", href: "/contact" },
 ];
