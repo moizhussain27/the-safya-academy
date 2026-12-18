@@ -601,9 +601,10 @@ export default function EnrollForm() {
                     </div>
                   </div>
                   <ol className="er-pay-steps">
-                    <li>Open the Easypaisa app</li>
-                    <li>Send <b>{pricing ? pricing.formattedActive : "the fee"}</b> to the number above</li>
-                    <li>Take a screenshot and upload it below</li>
+                    <li>Open the Easypaisa app.</li>
+                    <li>Transfer <b>{pricing ? pricing.formattedActive : "the fee"}</b> to the payment number provided above.</li>
+                    <li>Take a screenshot of your successful transaction.</li>
+                    <li>Upload the payment receipt below to confirm your enrollment.</li>
                   </ol>
                 </section>
 
