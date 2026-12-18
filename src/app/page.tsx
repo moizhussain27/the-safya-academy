@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import FlagshipScratch from "@/components/home/FlagshipScratch";
+import SeatsSticker from "@/components/SeatsSticker";
 import "./home.css";
 
 export const metadata: Metadata = {
@@ -96,6 +97,7 @@ export default function HomePage() {
               <Link href="/courses/scratch" className="cc-media" tabIndex={-1} aria-hidden="true">
                 <img src="/assets/home/course-scratch-2k-1200.webp" srcSet="/assets/home/course-scratch-2k-700.webp 700w, /assets/home/course-scratch-2k-1200.webp 1200w, /assets/home/course-scratch-2k-2000.webp 2000w" sizes="(max-width: 999px) 100vw, 55vw" width={1200} height={675} alt="" loading="lazy" decoding="async" />
                 <span className="cc-badge">Flagship</span>
+                <SeatsSticker course="scratch" className="cc-seats" />
               </Link>
               <div className="cc-body">
                 <p className="cc-eyebrow"><span>Course 01 · Programming</span><span>4 Months · Ages 7–15</span></p>
@@ -123,6 +125,7 @@ export default function HomePage() {
             <article className="cc-card is-cb reveal" style={{ "--d": "180ms" } as React.CSSProperties}>
               <Link href="/courses/computer-basics" className="cc-media" tabIndex={-1} aria-hidden="true">
                 <img src="/assets/home/course-computer-basics-2k-1200.webp" srcSet="/assets/home/course-computer-basics-2k-700.webp 700w, /assets/home/course-computer-basics-2k-1200.webp 1200w, /assets/home/course-computer-basics-2k-2000.webp 2000w" sizes="(max-width: 999px) 100vw, 55vw" width={1200} height={675} alt="" loading="lazy" decoding="async" />
+                <SeatsSticker course="computer-basics" className="cc-seats is-warm" />
               </Link>
               <div className="cc-body">
                 <p className="cc-eyebrow"><span>Course 02 · Practical Skills</span><span>2 Months · All Beginners</span></p>

@@ -11,6 +11,9 @@ export const EARLY_BIRD_DEADLINE = "2026-12-19"; // Inclusive: valid through 19 
 export const EARLY_BIRD_LABEL = "19 December 2026";
 export const SCRATCH_BATCH_START_LABEL = "19 December 2026"; // first class of the new Scratch batch
 
+/** Seats still open in the current intake. Update these as seats fill. */
+export const SEATS_LEFT: Record<string, number> = { scratch: 3, "computer-basics": 5 };
+
 export type PlanId = "monthly" | "onetime";
 
 export interface Batch {

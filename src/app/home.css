@@ -371,3 +371,12 @@
 /* Courses follow straight on from the blue Scratch section. */
 .home-courses { padding-top: clamp(36px, 5vw, 64px); }
 .home-courses .section-head { margin-bottom: clamp(24px, 3vw, 40px); }
+
+/* "N seats left" sticker on each homepage course image (look from .seats3d). */
+.cc-seats { position: absolute; right: 16px; bottom: 16px; z-index: 2; }
+@media (min-width: 1000px) and (min-height: 700px) {
+  /* Full-screen cards: pin the sticker to the image's lower corner. */
+  .home-courses .cc-media { align-content: start; }
+  .home-courses .cc-media > img, .home-courses .cc-media > .cc-seats { grid-area: 1 / 1; }
+  .home-courses .cc-media > .cc-seats { position: relative; right: auto; bottom: auto; justify-self: end; align-self: end; margin: 0 -14px -22px 0; }
+}
