@@ -220,8 +220,8 @@ export default function HomePage() {
                 </tr>
                 <tr>
                   <th scope="row">Available Batches</th>
-                  <td>Slot 1: 3:00 PM – 4:00 PM · Slot 2: 8:00 PM – 9:00 PM</td>
-                  <td>Slot 1: 3:00 PM – 4:00 PM · Slot 2: 8:00 PM – 9:00 PM</td>
+                  <td>Slot 1: 3:00 PM – 4:00 PM<br />Slot 2: 8:00 PM – 9:00 PM</td>
+                  <td>Slot 1: 3:00 PM – 4:00 PM<br />Slot 2: 8:00 PM – 9:00 PM</td>
                 </tr>
                 <tr>
                   <th scope="row">Monthly Fee</th>
