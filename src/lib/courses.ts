@@ -96,7 +96,7 @@ export const COURSES: Record<string, Course> = {
     enrollment: {
       minAge: 7,
       maxAge: 15,
-      agePlaceholder: "Enter your Age",
+      agePlaceholder: "Enter student's age",
       ageError: "Scratch Programming is designed for ages 7–15.",
       parentAlwaysRequired: true,
       parentRequiredUnderAge: 16,
@@ -140,7 +140,7 @@ export const COURSES: Record<string, Course> = {
     enrollment: {
       minAge: 7,
       maxAge: 15,
-      agePlaceholder: "Enter your Age",
+      agePlaceholder: "Enter student's age",
       ageError: "Computer Basics is designed for ages 7–15.",
       parentAlwaysRequired: true,
       parentRequiredUnderAge: 16,
