@@ -53,7 +53,10 @@
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  transition: top .4s var(--ease);
 }
+/* When the main header slides away on scroll, close the gap above the section bar. */
+body:has(.site-header.is-hidden) .sx-subnav { top: 0; }
 .sx-subnav-inner { display: flex; align-items: center; gap: 16px; height: 56px; }
 .sx-subnav ul { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; min-width: 0; padding: 4px 0; }
 .sx-subnav ul::-webkit-scrollbar { display: none; }
