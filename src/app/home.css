@@ -321,7 +321,18 @@
     box-shadow: 0 -30px 60px -30px rgba(15, 27, 61, .35);
   }
   /* The next course slides up like a sheet with rounded top corners. */
-  .home-courses .cc-card + .cc-card { border-radius: 40px 40px 0 0; }
+  .home-courses .cc-card { border-radius: 40px 40px 0 0; z-index: 1; }
+  /* The section heading holds the screen first; the Scratch course then slides
+     up over it, and Computer Basics slides up over Scratch. Pure CSS sticky,
+     so it scrolls at native speed with no JavaScript. */
+  .home-courses.section { padding-top: 0; }
+  .home-courses .section-head {
+    position: sticky; top: var(--header-h); z-index: 0;
+    height: calc(100svh - var(--header-h)); margin: 0 auto;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .home-courses .section-head h2 { font-size: clamp(2.6rem, 5vw, 4.4rem); letter-spacing: -.03em; }
+  .home-courses .section-head .section-sub { font-size: 1.15rem; max-width: 560px; }
   .home-courses .cc-card + .cc-card { margin-top: 32vh; }
   /* Room after the last course so it also settles in place before the page moves on. */
   .home-courses .cc-grid::after { content: ""; display: block; height: 24vh; }
@@ -352,22 +363,7 @@
   .home-courses .cc-list { margin-top: 16px; padding-top: 16px; gap: 8px; }
   .home-courses .cc-pricing { margin-top: 22px; }
 }
-@media (min-width: 1000px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    /* The incoming course grows slightly into place as it slides up. */
-    .home-courses .cc-card + .cc-card { animation: ccStackIn linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
-  }
-}
-@keyframes ccStackIn { from { transform: translateY(40px) scale(.96); } to { transform: none; } }
 
-/* Courses follow straight on from the blue Scratch section: less gap, and the
-   heading rises in as the section arrives. */
+/* Courses follow straight on from the blue Scratch section. */
 .home-courses { padding-top: clamp(36px, 5vw, 64px); }
 .home-courses .section-head { margin-bottom: clamp(24px, 3vw, 40px); }
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .home-courses .section-head { animation: hcHeadIn linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
-    .home-courses.anim-paused .section-head { animation-play-state: running !important; }
-  }
-}
-@keyframes hcHeadIn { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
