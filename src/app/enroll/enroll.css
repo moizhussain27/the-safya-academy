@@ -309,3 +309,4 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
 .er-next.btn-accent, .er-mbar .btn-accent { background: linear-gradient(180deg, #E0601A, #C2410C); color: #fff; box-shadow: 0 12px 24px -12px rgba(194, 65, 12, .8); }
 .er-next.btn-accent:hover, .er-mbar .btn-accent:hover { background: linear-gradient(180deg, #D2551A, #AE3A0B); }
 @media (max-width: 560px) { .er-seats { scale: .5; } }
+.er-field-hint { display: block; margin-top: 6px; font-size: .8rem; color: var(--muted); }

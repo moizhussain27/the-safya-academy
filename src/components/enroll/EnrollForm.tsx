@@ -532,8 +532,9 @@ export default function EnrollForm() {
                 <p className="er-hint">We use these details for the class group and your seat confirmation.</p>
                 <div className="field-row">
                   <div className="field">
-                    <label htmlFor="studentName">Student name</label>
+                    <label htmlFor="studentName">Child&apos;s full name</label>
                     <input {...textProps("studentName")} type="text" autoComplete="off" placeholder="e.g. Ayesha Ahmed" required minLength={2} maxLength={60} />
+                    <small className="er-field-hint">Printed on the certificate exactly like this.</small>
                     {err("studentName")}
                   </div>
                   <div className="field field-age">
@@ -546,7 +547,7 @@ export default function EnrollForm() {
                   </div>
                 </div>
                 <div className="field">
-                  <label htmlFor="parentName">Father&apos;s / guardian&apos;s name</label>
+                  <label htmlFor="parentName">Parent / guardian name</label>
                   <input {...textProps("parentName")} type="text" autoComplete="name" placeholder="e.g. Ahmed Raza" required maxLength={60} />
                   {err("parentName")}
                 </div>
