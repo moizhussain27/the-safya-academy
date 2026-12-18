@@ -317,20 +317,14 @@ export default function EnrollForm() {
   }
 
   /* ---------- Derived summary ---------- */
-  const summaryNote = pricing
-    ? [
-        pricing.bundleSavings > 0
-          ? `Paying for all ${pricing.courseMonths} months at once saves ${formatPKR(pricing.bundleSavings)} compared with paying monthly.`
-          : pricing.planId === "monthly"
-            ? `${pricing.courseMonths} monthly payments · ${formatPKR(pricing.courseTotal)} in total.`
-            : "",
-        pricing.isEarlyBird
-          ? pricing.regularAmount > pricing.activeAmount
-            ? `Early Bird discount active through ${pricing.deadlineLabel} (Asia/Karachi). Regular fee: ${pricing.formattedRegular}.`
-            : ""
-          : `Standard regular fee applies (${pricing.timezone}).`,
-      ].filter(Boolean).join(" ")
-    : "Select a course and payment plan to see the applicable fee.";
+  const ebActive = !!pricing && pricing.isEarlyBird && pricing.savingsFromEarlyBird > 0;
+  // Early Bird saving over the whole course (per month x months, or the one-time difference).
+  const ebTotal = ebActive ? pricing!.savingsFromEarlyBird * (pricing!.planId === "monthly" ? pricing!.courseMonths : 1) : 0;
+  const payLine = pricing
+    ? pricing.planId === "monthly"
+      ? `${pricing.courseMonths} monthly payments · ${formatPKR(pricing.courseTotal)} in total`
+      : `One payment for the full ${pricing.courseMonths}-month course`
+    : "Select a course and payment plan to see your fee.";
 
   const courses = useMemo(() => getAllCourses(), []);
 
@@ -360,24 +354,41 @@ export default function EnrollForm() {
           <li><span>3</span><div><b>Submit &amp; get confirmed</b><small>Submit the form. Our team verifies your receipt and confirms your seat on WhatsApp.</small></div></li>
         </ol>
 
-        <div className="summary-card" id="summaryCard" aria-live="polite">
+        <div className={`summary-card${ebActive ? " has-eb" : ""}`} id="summaryCard" aria-live="polite">
           <div className="summary-card-head">
-            <h3>Registration Summary</h3>
-            <span className="status-pill" id="summaryTier">{pricing?.isEarlyBird ? "Early Bird Pricing" : "Regular Pricing"}</span>
+            <h3>Your Registration</h3>
+            <span className="status-pill" id="summaryTier">{pricing?.isEarlyBird ? "Early Bird" : "Regular fee"}</span>
           </div>
+
+          {ebActive ? (
+            <div className="sum-eb" key={`${courseId}-${planId}`}>
+              <span className="sum-eb-tag">🎉 Early Bird discount applied</span>
+              <p className="sum-eb-big">
+                You save <b>{formatPKR(pricing!.savingsFromEarlyBird)}</b>
+                {pricing!.planId === "monthly" ? <small> every month</small> : null}
+              </p>
+              {pricing!.planId === "monthly" ? (
+                <p className="sum-eb-sub">That is <b>{formatPKR(ebTotal)}</b> saved over {pricing!.courseMonths} months</p>
+              ) : null}
+              <p className="sum-eb-end">Offer ends {pricing!.deadlineLabel}</p>
+            </div>
+          ) : null}
+
           <dl className="summary-rows">
-            <div><dt>Course</dt><dd id="sumCourse">{course.name} ({course.code})</dd></div>
-            <div><dt>Duration</dt><dd id="sumDuration">{course.duration}</dd></div>
-            <div><dt>Class Days</dt><dd id="sumDays">{course.schedule.days}</dd></div>
-            <div><dt>Class Time</dt><dd id="sumBatch">{batch ? `${batch.label} · ${batch.time}` : "Please select a time"}</dd></div>
-            <div><dt>Payment Plan</dt><dd id="sumPlan">{pricing ? pricing.planName : "Please select a plan"}</dd></div>
-            <div><dt>Status</dt><dd>Pending Payment Verification</dd></div>
+            <div><dt>Course</dt><dd id="sumCourse">{course.name} · {course.duration}</dd></div>
+            <div><dt>Class time</dt><dd id="sumBatch">{batch ? `${course.schedule.shortDays} · ${batch.time}` : <span className="sum-missing">Select a time</span>}</dd></div>
+            <div><dt>Payment plan</dt><dd id="sumPlan">{pricing ? pricing.planName : <span className="sum-missing">Select a plan</span>}</dd></div>
           </dl>
+
           <div className="summary-total">
-            <span>Applicable Fee</span>
-            <strong id="sumFee">{pricing ? `${pricing.formattedActive} ${pricing.periodLabel}` : "—"}</strong>
+            <span>You pay</span>
+            <div className="sum-price">
+              {ebActive ? <s>{pricing!.formattedRegular}</s> : null}
+              <strong id="sumFee">{pricing ? pricing.formattedActive : "—"}</strong>
+              {pricing ? <small>{pricing.periodLabel}</small> : null}
+            </div>
           </div>
-          <p className="summary-note" id="sumNote">{summaryNote}</p>
+          <p className="summary-note" id="sumNote">{payLine}</p>
         </div>
       </aside>
 
@@ -527,19 +538,13 @@ export default function EnrollForm() {
             </div>
             <div className="fee-transfer-banner">
               <span className="ftb-label">Amount to transfer{pricing?.planId === "monthly" ? " (first month)" : ""}</span>
-              <span className="ftb-amount">
-                <strong id="transferAmount">{pricing ? pricing.formattedActive : "Select a plan"}</strong>
-                {pricing?.isEarlyBird && pricing.savingsFromEarlyBird > 0 && <s>{pricing.formattedRegular}</s>}
-              </span>
-              {pricing?.isEarlyBird && pricing.savingsFromEarlyBird > 0 && (
-                <span className="ftb-save">Early Bird price · you save {formatPKR(pricing.savingsFromEarlyBird)}{pricing.planId === "monthly" ? " every month" : ""}</span>
-              )}
+              <span className="ftb-amount"><strong id="transferAmount">{pricing ? pricing.formattedActive : "Select a plan"}</strong></span>
             </div>
             <div className="account-details">
               <div><span>Account title</span><b id="easypaisaTitle">{EASYPAISA.title}</b></div>
               <div><span>Account number</span><b id="easypaisaNumber">{EASYPAISA.accountNumber}</b></div>
             </div>
-            <p>Transfer the applicable fee to the Easypaisa account above and upload your payment screenshot below.</p>
+            <p>Send this amount to the Easypaisa account above, then upload the payment screenshot below.</p>
           </section>
 
           {/* 6. Receipt */}
