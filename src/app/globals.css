@@ -946,27 +946,26 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
    FOOTER
    ========================================================= */
 .site-footer { position: relative; background: radial-gradient(90% 60% at 50% 0%, rgba(255,255,255,.16), transparent 70%), linear-gradient(180deg, #1D5BF0 0%, #1749C7 100%); color: rgba(255,255,255,.82); padding: clamp(28px, 4vw, 48px) 0 0; margin-top: clamp(40px, 6vw, 80px); overflow: hidden; }
-/* Big wordmark across the top of the footer: heavy, tightly tracked letters
-   with a soft light-to-dark fade, the oversized-logo style of current sites. */
+/* Big wordmark across the top of the footer: thin, low-opacity outline
+   letters. On hover a soft spotlight follows the cursor and fills the
+   letters beneath it (position set by FooterMark). */
 .f-mark {
-  display: flex; justify-content: center; align-items: baseline; white-space: nowrap;
+  --mx: 50%; --my: 50%; --spot: 0px;
+  display: flex; justify-content: center; white-space: nowrap;
   padding: 0 2vw; margin-bottom: clamp(28px, 5vw, 72px);
-  font-family: var(--font-display); font-weight: 800; font-size: 10.8vw; line-height: .86; letter-spacing: -.065em;
+  font-family: var(--font-display); font-weight: 800; font-size: 10.6vw; line-height: .9; letter-spacing: -.06em; word-spacing: .08em;
   user-select: none;
 }
 .f-mark span {
-  display: inline-block; padding-bottom: .06em;
-  background: linear-gradient(180deg, #FFFFFF 0%, rgba(255,255,255,.85) 45%, rgba(255,255,255,.18) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  transition: transform .45s var(--ease), filter .45s var(--ease);
+  padding-bottom: .08em; color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, .32);
+  background: radial-gradient(circle var(--spot) at var(--mx) var(--my), rgba(255, 255, 255, .95) 0%, rgba(207, 226, 255, .55) 40%, rgba(255, 255, 255, 0) 100%) no-repeat;
+  -webkit-background-clip: text; background-clip: text;
+  transition: --spot .5s var(--ease);
 }
-.f-mark i { width: .3em; }
+@property --spot { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @media (hover: hover) and (pointer: fine) {
-  .f-mark span:hover {
-    transform: translateY(-.06em);
-    background-image: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 100%);
-    filter: drop-shadow(0 .05em .1em rgba(11, 31, 92, .35));
-  }
+  .f-mark:hover { --spot: clamp(160px, 22vw, 340px); }
 }
 .f-cta { margin-top: 22px; }
 /* On the blue footer the button is white with brand-blue text. */

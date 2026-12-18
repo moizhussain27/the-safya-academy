@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SAFYA_CONFIG, WA_NUMBER } from "@/lib/config";
 import CurrentYear from "./CurrentYear";
+import FooterMark from "./FooterMark";
 
 const SOCIAL_NAMES: Record<string, string> = { facebook: "Facebook", instagram: "Instagram", youtube: "YouTube", tiktok: "TikTok" };
 
@@ -10,9 +11,7 @@ export default function Footer() {
 
   return (
     <footer className="site-footer">
-      <div className="f-mark" aria-hidden="true">
-        {"The Safya Academy".split("").map((ch, i) => (ch === " " ? <i key={i}> </i> : <span key={i}>{ch}</span>))}
-      </div>
+      <FooterMark />
       <div className="container footer-grid">
         <div className="f-brand">
           <Link href="/" className="brand brand-light" aria-label="The Safya Academy — Home">
