@@ -7,7 +7,6 @@ const SOCIAL_NAMES: Record<string, string> = { facebook: "Facebook", instagram: 
 
 export default function Footer() {
   const social = SAFYA_CONFIG.social;
-  const socials = Object.keys(SOCIAL_NAMES).filter((k) => social[k]);
 
   return (
     <footer className="site-footer">
@@ -21,13 +20,13 @@ export default function Footer() {
             {WA_NUMBER ? (
               <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp" /></svg></a>
             ) : null}
-            {SAFYA_CONFIG.email ? (
-              <a href={`mailto:${encodeURI(SAFYA_CONFIG.email)}`} aria-label="Email"><svg aria-hidden="true"><use href="#i-mail" /></svg></a>
-            ) : null}
-            {socials.map((k) => (
-              <a key={k} href={encodeURI(social[k])} target="_blank" rel="noopener">{SOCIAL_NAMES[k]}</a>
-            ))}
-            <Link href="/enroll" aria-label="Register"><svg aria-hidden="true"><use href="#i-arrow" /></svg></Link>
+            {(["instagram", "facebook"] as const).map((k) =>
+              social[k] ? (
+                <a key={k} href={encodeURI(social[k])} target="_blank" rel="noopener" aria-label={SOCIAL_NAMES[k]}><svg aria-hidden="true"><use href={`#i-${k}`} /></svg></a>
+              ) : (
+                <span key={k} aria-label={`${SOCIAL_NAMES[k]} (coming soon)`} title={`${SOCIAL_NAMES[k]} coming soon`}><svg aria-hidden="true"><use href={`#i-${k}`} /></svg></span>
+              )
+            )}
           </div>
         </div>
 

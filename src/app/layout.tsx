@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { Anton, Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import IconSprite from "@/components/IconSprite";
 import SiteEffects from "@/components/SiteEffects";
 import EarlyBirdPopup from "@/components/EarlyBirdPopup";
@@ -10,6 +10,15 @@ const bricolage = Bricolage_Grotesque({
   weight: ["600", "700", "800"],
   variable: "--font-bricolage",
   display: "swap",
+});
+
+// Tall condensed display face, used only for the big footer wordmark.
+const anton = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-anton",
+  display: "swap",
+  preload: false,
 });
 
 const jakarta = Plus_Jakarta_Sans({
@@ -42,7 +51,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${bricolage.variable} ${jakarta.variable} ${anton.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js");' }} />
       </head>
