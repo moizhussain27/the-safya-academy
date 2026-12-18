@@ -21,8 +21,8 @@ export const SAFYA_CONFIG = {
 
   // Social links — only add accounts that really exist.
   social: {
-    facebook: "",
-    instagram: "",
+    facebook: "https://www.facebook.com/profile.php?id=61568079719387",
+    instagram: "https://www.instagram.com/thesafyaacademy/",
     youtube: "",
     tiktok: "",
   } as Record<string, string>,
