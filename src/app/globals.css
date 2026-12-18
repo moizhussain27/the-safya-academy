@@ -946,16 +946,27 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
    FOOTER
    ========================================================= */
 .site-footer { background: #0A1330; color: #A9B5D2; padding: clamp(28px, 4vw, 48px) 0 0; margin-top: clamp(40px, 6vw, 80px); overflow: hidden; }
-/* Big outlined wordmark across the top of the footer. */
+/* Big wordmark across the top of the footer: heavy, tightly tracked letters
+   with a soft light-to-dark fade, the oversized-logo style of current sites. */
 .f-mark {
-  display: flex; justify-content: center; white-space: nowrap; padding: 0 2vw; margin-bottom: clamp(28px, 5vw, 72px);
-  font-family: var(--font-display); font-weight: 800; font-size: 10vw; line-height: 1; letter-spacing: -.03em;
-  color: transparent; -webkit-text-stroke: 1.5px rgba(169,181,210,.4); user-select: none;
+  display: flex; justify-content: center; align-items: baseline; white-space: nowrap;
+  padding: 0 2vw; margin-bottom: clamp(28px, 5vw, 72px);
+  font-family: var(--font-display); font-weight: 800; font-size: 10.8vw; line-height: .86; letter-spacing: -.065em;
+  user-select: none;
 }
-.f-mark span { transition: color .35s var(--ease), -webkit-text-stroke-color .35s; }
-.f-mark i { width: .28em; }
+.f-mark span {
+  display: inline-block; padding-bottom: .06em;
+  background: linear-gradient(180deg, #E8F0FF 0%, #9FB6E6 45%, rgba(63, 90, 160, .25) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  transition: transform .45s var(--ease), filter .45s var(--ease);
+}
+.f-mark i { width: .3em; }
 @media (hover: hover) and (pointer: fine) {
-  .f-mark span:hover { color: var(--orange); -webkit-text-stroke-color: var(--orange); }
+  .f-mark span:hover {
+    transform: translateY(-.06em);
+    background-image: linear-gradient(180deg, #FFD9A8 0%, #FF9A3C 55%, rgba(240, 122, 18, .35) 100%);
+    filter: drop-shadow(0 .04em .08em rgba(255, 154, 60, .35));
+  }
 }
 .f-cta { margin-top: 22px; }
 .f-hours { font-size: .88rem; line-height: 1.45; color: #8F9BBA; }
