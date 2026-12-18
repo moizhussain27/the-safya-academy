@@ -8,10 +8,13 @@
    ========================================================= */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { SAFYA_CONFIG } from "@/lib/config";
 import { DONE_KEY } from "./RegistrationDone";
+import EbTicket from "./EbTicket";
+import SeatsSticker from "@/components/SeatsSticker";
 import {
-  formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, type PlanId,
+  formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, SEATS_LEFT, type PlanId,
 } from "@/lib/courses";
 import { useEarlyBird } from "@/lib/useEarlyBird";
 import { FIELD_ORDER as ORDER, fieldError, type FieldName, type TextField } from "@/lib/registration";
@@ -79,6 +82,9 @@ export default function EnrollForm() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [honeypot, setHoneypot] = useState("");
+  // 3-step form: 1 course & time, 2 student details, 3 payment.
+  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const stepTopRef = useRef<HTMLDivElement>(null);
   const [epCopyLabel, setEpCopyLabel] = useState("Copy number");
 
   /* ---------- Initialize from URL query (?course=&batch=&plan=) ---------- */
@@ -236,8 +242,59 @@ export default function EnrollForm() {
     }
   }
 
+  const STEP_FIELDS: Record<1 | 2, FieldName[]> = {
+    1: ["courseId", "batchId", "paymentPlan"],
+    2: ["studentName", "studentAge", "parentName", "whatsapp", "email"],
+  };
+  const stepOf = (name: FieldName): 1 | 2 => (STEP_FIELDS[1].includes(name) ? 1 : 2);
+
+  /** Checks one step; marks its errors and returns the first bad field. */
+  function checkStep(n: 1 | 2): FieldName | null {
+    const next: Partial<Record<FieldName, string>> = {};
+    let first: FieldName | null = null;
+    for (const name of STEP_FIELDS[n]) {
+      const msg = validate(name);
+      next[name] = msg;
+      if (msg && !first) first = name;
+    }
+    setErrors((e) => ({ ...e, ...next }));
+    return first;
+  }
+
+  function focusField(name: FieldName) {
+    window.setTimeout(() => formRef.current?.querySelector<HTMLInputElement>(`[name="${name}"]`)?.focus(), 60);
+  }
+
+  function showStep(n: 1 | 2 | 3) {
+    setStep(n);
+    window.setTimeout(() => {
+      const top = stepTopRef.current;
+      if (!top) return;
+      const y = top.getBoundingClientRect().top + window.scrollY - 96;
+      if (Math.abs(window.scrollY - y) > 40) window.scrollTo({ top: y, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }, 30);
+  }
+
+  function goNext() {
+    if (step === 3) { formRef.current?.requestSubmit(); return; }
+    const bad = checkStep(step);
+    if (bad) { focusField(bad); return; }
+    showStep((step + 1) as 2 | 3);
+  }
+
+  function goTo(n: 1 | 2 | 3) {
+    if (n <= step) { showStep(n); return; }
+    for (const k of [1, 2] as const) {
+      if (k >= n) break;
+      const bad = checkStep(k);
+      if (bad) { showStep(k); focusField(bad); return; }
+    }
+    showStep(n);
+  }
+
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (step < 3) { goNext(); return; }
     const nextErrors: Partial<Record<FieldName, string>> = {};
     let firstInvalid: FieldName | null = null;
     for (const name of ORDER) {
@@ -255,10 +312,9 @@ export default function EnrollForm() {
       setReceipt((r) => ({ ...r, status: "error", message: "Please upload the screenshot again." }));
     }
 
-    const form = formRef.current!;
     if (firstInvalid) {
-      const el = form.querySelector<HTMLInputElement>(`[name="${firstInvalid}"]`);
-      el?.focus();
+      showStep(stepOf(firstInvalid));
+      focusField(firstInvalid);
       return;
     }
     if (receiptMissing || receiptNotReady) {
@@ -302,7 +358,7 @@ export default function EnrollForm() {
         setErrors((e) => ({ ...e, ...f }));
         if (f.receipt) setReceipt((r) => ({ ...r, status: "error", message: f.receipt }));
         const first = ORDER.find((n) => f[n]);
-        if (first) formRef.current?.querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus();
+        if (first) { showStep(stepOf(first)); focusField(first); }
         else receiptInputRef.current?.focus();
         return;
       }
@@ -324,7 +380,7 @@ export default function EnrollForm() {
     ? pricing.planId === "monthly"
       ? `${pricing.courseMonths} monthly payments · ${formatPKR(pricing.courseTotal)} in total`
       : `One payment for the full ${pricing.courseMonths}-month course`
-    : "Select a course and payment plan to see your fee.";
+    : "";
 
   const courses = useMemo(() => getAllCourses(), []);
 
@@ -341,277 +397,333 @@ export default function EnrollForm() {
     "aria-describedby": `${name}-err`,
   });
 
+  const STEPS = [
+    { n: 1 as const, label: "Course & time" },
+    { n: 2 as const, label: "Student details" },
+    { n: 3 as const, label: "Payment" },
+  ];
+  const nextLabel = step === 1 ? "Continue to student details" : step === 2 ? "Continue to payment" : "Confirm Registration";
+  const check = <span className="er-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" /></svg></span>;
+
   return (
-    <div className="container enroll-grid">
-      {/* Sticky Left Column: Steps + Live Registration Summary */}
-      <aside className="enroll-aside">
-        <p className="kicker">How Enrollment Works</p>
-        <h2 id="enrollHeading">Simple, transparent registration</h2>
-
-        <ol className="steps">
-          <li><span>1</span><div><b>Choose course &amp; time</b><small>Pick Scratch Programming or Computer Basics with your preferred class slot.</small></div></li>
-          <li><span>2</span><div><b>Transfer fee &amp; attach receipt</b><small>Send the applicable fee via Easypaisa and upload the screenshot.</small></div></li>
-          <li><span>3</span><div><b>Submit &amp; get confirmed</b><small>Submit the form. Our team verifies your receipt and confirms your seat on WhatsApp.</small></div></li>
-        </ol>
-
-        <div className={`summary-card${ebActive ? " has-eb" : ""}`} id="summaryCard" aria-live="polite">
-          <div className="summary-card-head">
-            <h3>Your Registration</h3>
-            <span className="status-pill" id="summaryTier">{pricing?.isEarlyBird ? "Early Bird" : "Regular fee"}</span>
+    <>
+      {/* ---------- Hero with the 3D Early Bird ticket ---------- */}
+      <section className="er-hero" aria-labelledby="enrollTitle">
+        <div className="container er-hero-grid">
+          <div className="er-hero-copy">
+            <nav className="breadcrumb" aria-label="Breadcrumb">
+              <Link href="/">Home</Link> <span aria-hidden="true">/</span> <span>Enroll</span>
+            </nav>
+            <p className="er-kicker">Live online classes · Limited seats</p>
+            <h1 id="enrollTitle">Reserve your child&apos;s <span>seat</span></h1>
+            <p className="er-lead">Three quick steps: pick a course and class time, add the student&apos;s details, then pay with Easypaisa. We confirm the seat on WhatsApp.</p>
           </div>
-
           {ebActive ? (
-            <div className="sum-eb" key={`${courseId}-${planId}`}>
-              <span className="sum-eb-tag">🎉 Early Bird discount applied</span>
-              <p className="sum-eb-big">
-                You save <b>{formatPKR(pricing!.savingsFromEarlyBird)}</b>
-                {pricing!.planId === "monthly" ? <small> every month</small> : null}
-              </p>
-              {pricing!.planId === "monthly" ? (
-                <p className="sum-eb-sub">That is <b>{formatPKR(ebTotal)}</b> saved over {pricing!.courseMonths} months</p>
-              ) : null}
-              <p className="sum-eb-end">Offer ends {pricing!.deadlineLabel}</p>
-            </div>
+            <EbTicket saving={pricing!.savingsFromEarlyBird} perMonth={pricing!.planId === "monthly"} total={ebTotal} courseName={course.shortName || course.name} />
           ) : null}
-
-          <dl className="summary-rows">
-            <div><dt>Course</dt><dd id="sumCourse">{course.name} · {course.duration}</dd></div>
-            <div><dt>Class time</dt><dd id="sumBatch">{batch ? `${course.schedule.shortDays} · ${batch.time}` : <span className="sum-missing">Select a time</span>}</dd></div>
-            <div><dt>Payment plan</dt><dd id="sumPlan">{pricing ? pricing.planName : <span className="sum-missing">Select a plan</span>}</dd></div>
-          </dl>
-
-          <div className="summary-total">
-            <span>You pay</span>
-            <div className="sum-price">
-              {ebActive ? <s>{pricing!.formattedRegular}</s> : null}
-              <strong id="sumFee">{pricing ? pricing.formattedActive : "—"}</strong>
-              {pricing ? <small>{pricing.periodLabel}</small> : null}
-            </div>
-          </div>
-          <p className="summary-note" id="sumNote">{payLine}</p>
         </div>
-      </aside>
+      </section>
 
-      {/* Right Column: Unified Multi-Course Form */}
-      <div className="form-card">
-        <form id="enrollForm" ref={formRef} noValidate aria-describedby="formIntro" onSubmit={onSubmit}>
-          <p id="formIntro" className="form-intro">Select your course first — class times and fees update automatically.</p>
-
-          {/* 1. Course */}
-          <fieldset className={`field choice-group${errors.courseId ? " invalid" : ""}`} aria-describedby="courseId-err">
-            <legend>1. Select Course</legend>
-            <div className="choices pick-courses" id="courseChoices">
-              {courses.map((c) => (
-                <label className="choice pick" key={c.id}>
-                  <input type="radio" name="courseId" value={c.id} checked={courseId === c.id} onChange={() => onCourseChange(c.id)} required />
-                  <span className="pick-card">
-                    <img className="pick-thumb" src={COURSE_THUMBS[c.id]} alt="" width={96} height={72} loading="lazy" decoding="async" />
-                    <span className="pick-copy">
-                      <b>{c.name}</b>
-                      <small>{c.duration} · {c.schedule.shortDays}</small>
-                    </span>
-                    <span className="pick-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" /></svg></span>
-                  </span>
-                </label>
+      <section className="er-main" id="enroll" aria-label="Registration form">
+        <div className="container er-grid">
+          {/* ---------- Form card ---------- */}
+          <div className="er-card" ref={stepTopRef}>
+            <ol className="er-progress" aria-label="Registration steps">
+              {STEPS.map((s) => (
+                <li key={s.n} className={step === s.n ? "is-current" : step > s.n ? "is-done" : ""}>
+                  <button type="button" onClick={() => goTo(s.n)} aria-current={step === s.n ? "step" : undefined}>
+                    <span className="er-num">{step > s.n ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" /></svg> : s.n}</span>
+                    <span className="er-step-label"><small>Step {s.n}</small>{s.label}</span>
+                  </button>
+                </li>
               ))}
-            </div>
-            {err("courseId")}
-          </fieldset>
+            </ol>
+            <div className="er-bar" aria-hidden="true"><i style={{ width: `${((step - 1) / 2) * 100}%` }} /></div>
 
-          {/* 2. Batch */}
-          <fieldset className={`field choice-group${errors.batchId ? " invalid" : ""}`} aria-describedby="batchId-err">
-            <legend id="batchLegend">2. Choose a Time Slot</legend>
-            <p className="pick-hint">Classes on <b>{course.schedule.days}</b> · Pakistan time (PKT)</p>
-            <div className="choices" id="batchChoices">
-              {course.schedule.batches.map((b) => (
-                <label className="choice pick" key={b.id}>
-                  <input
-                    type="radio" name="batchId" value={b.id} checked={batchId === b.id} required
-                    onChange={() => { setBatchId(b.id); setFieldError("batchId", ""); }}
-                  />
-                  <span className="pick-card">
-                    <span className={`slot-ico ${b.icon}`} aria-hidden="true" />
-                    <span className="pick-copy">
-                      <b>{shortTime(b.time)}</b>
-                      <small>{b.icon === "moon" ? "Evening" : "Afternoon"}</small>
-                    </span>
-                    <span className="pick-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" /></svg></span>
-                  </span>
-                </label>
-              ))}
-            </div>
-            {err("batchId")}
-          </fieldset>
+            <form id="enrollForm" ref={formRef} noValidate onSubmit={onSubmit}>
+              {/* ===== Step 1: course, time, plan ===== */}
+              <div className="er-step" hidden={step !== 1}>
+                <fieldset className={`er-group${errors.courseId ? " invalid" : ""}`} aria-describedby="courseId-err">
+                  <legend>Choose a course</legend>
+                  <div className="er-courses" id="courseChoices">
+                    {courses.map((c) => {
+                      const from = getPlanPricing(c.id, "monthly", pricingNow);
+                      return (
+                        <label className="er-course" key={c.id}>
+                          <input type="radio" name="courseId" value={c.id} checked={courseId === c.id} onChange={() => onCourseChange(c.id)} required />
+                          <span className="er-course-card">
+                            <span className="er-course-img">
+                              <img src={COURSE_THUMBS[c.id]} alt="" width={700} height={438} loading="eager" decoding="async" />
+                              {SEATS_LEFT[c.id] ? <SeatsSticker course={c.id} className="er-seats" /> : null}
+                            </span>
+                            <span className="er-course-body">
+                              <b>{c.name}</b>
+                              <small>{c.ageGroup} · {c.duration} · {c.schedule.shortDays}</small>
+                              {from ? (
+                                <span className="er-course-price">
+                                  <strong>{from.formattedActive}</strong><em>/ month</em>
+                                  {from.isEarlyBird && from.regularAmount > from.activeAmount ? <s>{from.formattedRegular}</s> : null}
+                                </span>
+                              ) : null}
+                            </span>
+                            {check}
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                  {err("courseId")}
+                </fieldset>
 
-          {/* 3. Plan */}
-          <fieldset className={`field choice-group${errors.paymentPlan ? " invalid" : ""}`} aria-describedby="paymentPlan-err">
-            <legend>3. Select Payment Plan</legend>
-            <div className="plan-switch" id="planChoices">
-              {(["monthly", "onetime"] as PlanId[]).map((pid) => {
-                const p = getPlanPricing(courseId, pid, pricingNow);
-                if (!p) return null;
-                return (
-                  <label className="plan-switch-opt" key={pid}>
-                    <input
-                      type="radio" name="paymentPlan" value={pid} checked={planId === pid} required
-                      onChange={() => { setPlanId(pid); setFieldError("paymentPlan", ""); }}
-                    />
-                    <span>
-                      {pid === "monthly" ? "Monthly" : "One-Time"}
-                      {p.bundleSavings > 0 && <em>Save {formatPKR(p.bundleSavings)}</em>}
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-            {pricing && (
-              <div className="plan-detail" key={`${courseId}-${pricing.planId}`} aria-live="polite">
-                {pricing.isEarlyBird && pricing.savingsFromEarlyBird > 0 && (
-                  <span className="plan-eb">Early Bird · Save {formatPKR(pricing.savingsFromEarlyBird)}{pricing.planId === "monthly" ? " / month" : ""}</span>
-                )}
-                <p className="plan-detail-name">{pricing.planName}</p>
-                <p className="plan-detail-price">
-                  <strong>{pricing.formattedActive}</strong> <small>{pricing.periodLabel}</small>
-                  {pricing.isEarlyBird && pricing.regularAmount > pricing.activeAmount && <s>{pricing.formattedRegular}</s>}
-                </p>
-                <p className="plan-detail-sub">
-                  {pricing.planId === "monthly"
-                    ? `Pay month by month · ${pricing.courseMonths} payments · ${formatPKR(pricing.courseTotal)} in total`
-                    : `Pay once for the complete ${pricing.courseMonths}-month course · ${formatPKR(pricing.bundleSavings)} less than paying monthly`}
-                </p>
+                <fieldset className={`er-group${errors.batchId ? " invalid" : ""}`} aria-describedby="batchId-err">
+                  <legend id="batchLegend">Pick a class time</legend>
+                  <p className="er-hint">Classes on <b>{course.schedule.days}</b> · Pakistan time</p>
+                  <div className="er-slots" id="batchChoices">
+                    {course.schedule.batches.map((b) => (
+                      <label className="er-slot" key={b.id}>
+                        <input
+                          type="radio" name="batchId" value={b.id} checked={batchId === b.id} required
+                          onChange={() => { setBatchId(b.id); setFieldError("batchId", ""); }}
+                        />
+                        <span className="er-slot-card">
+                          <span className={`slot-ico ${b.icon}`} aria-hidden="true" />
+                          <span className="er-slot-copy"><b>{shortTime(b.time)}</b><small>{b.icon === "moon" ? "Evening class" : "Afternoon class"}</small></span>
+                          {check}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                  {err("batchId")}
+                </fieldset>
+
+                <fieldset className={`er-group${errors.paymentPlan ? " invalid" : ""}`} aria-describedby="paymentPlan-err">
+                  <legend>How would you like to pay?</legend>
+                  <div className="er-plans" id="planChoices">
+                    {(["monthly", "onetime"] as PlanId[]).map((pid) => {
+                      const p = getPlanPricing(courseId, pid, pricingNow);
+                      if (!p) return null;
+                      return (
+                        <label className="er-plan" key={pid}>
+                          <input
+                            type="radio" name="paymentPlan" value={pid} checked={planId === pid} required
+                            onChange={() => { setPlanId(pid); setFieldError("paymentPlan", ""); }}
+                          />
+                          <span className="er-plan-card">
+                            {p.bundleSavings > 0 ? <span className="er-plan-best">Best value · save {formatPKR(p.bundleSavings)}</span> : null}
+                            <b>{pid === "monthly" ? "Pay monthly" : "Pay once"}</b>
+                            <span className="er-plan-price">
+                              <strong>{p.formattedActive}</strong><em>{p.periodLabel}</em>
+                            </span>
+                            {p.isEarlyBird && p.regularAmount > p.activeAmount ? <s>{p.formattedRegular}</s> : null}
+                            <small>{pid === "monthly" ? `${p.courseMonths} payments · ${formatPKR(p.courseTotal)} total` : `Whole ${p.courseMonths}-month course`}</small>
+                            {check}
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                  {err("paymentPlan")}
+                </fieldset>
               </div>
-            )}
-            {err("paymentPlan")}
-          </fieldset>
 
-          {/* 4. Student & Parent details */}
-          <div className="field-row" style={{ marginTop: 14 }}>
-            <div className="field">
-              <label htmlFor="studentName">Student Name</label>
-              <input {...textProps("studentName")} type="text" autoComplete="off" placeholder="Enter your full name" required minLength={2} maxLength={60} />
-              {err("studentName")}
-            </div>
-            <div className="field field-age">
-              <label htmlFor="studentAge">Student Age</label>
-              <input
-                {...textProps("studentAge")} type="number" inputMode="numeric" required
-                min={course.enrollment.minAge} max={course.enrollment.maxAge} placeholder={course.enrollment.agePlaceholder}
-              />
-              {err("studentAge")}
-            </div>
-          </div>
+              {/* ===== Step 2: student & parent ===== */}
+              <div className="er-step" hidden={step !== 2}>
+                <h2 className="er-step-title">Who is joining?</h2>
+                <p className="er-hint">We use these details for the class group and your seat confirmation.</p>
+                <div className="field-row">
+                  <div className="field">
+                    <label htmlFor="studentName">Student name</label>
+                    <input {...textProps("studentName")} type="text" autoComplete="off" placeholder="Enter student&apos;s name" required minLength={2} maxLength={60} />
+                    <small className="er-field-hint">This name will appear on the course certificate.</small>
+                    {err("studentName")}
+                  </div>
+                  <div className="field field-age">
+                    <label htmlFor="studentAge">Age</label>
+                    <input
+                      {...textProps("studentAge")} type="number" inputMode="numeric" required
+                      min={course.enrollment.minAge} max={course.enrollment.maxAge} placeholder={course.enrollment.agePlaceholder}
+                    />
+                    {err("studentAge")}
+                  </div>
+                </div>
+                <div className="field">
+                  <label htmlFor="parentName">Father&apos;s name</label>
+                  <input {...textProps("parentName")} type="text" autoComplete="name" placeholder="Enter father&apos;s name" required maxLength={60} />
+                  {err("parentName")}
+                </div>
+                <div className="field-row">
+                  <div className="field">
+                    <label htmlFor="whatsapp">WhatsApp number</label>
+                    <input {...textProps("whatsapp")} type="tel" inputMode="tel" autoComplete="tel" placeholder="e.g. 0300 1234567" required maxLength={20} />
+                    {err("whatsapp")}
+                  </div>
+                  <div className="field">
+                    <label htmlFor="email">Email address</label>
+                    <input {...textProps("email")} type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} />
+                    {err("email")}
+                  </div>
+                </div>
+              </div>
 
-          <div className="field">
-            <label htmlFor="parentName">
-              Father&apos;s / Guardian Name
-            </label>
-            <input {...textProps("parentName")} type="text" autoComplete="name" placeholder="Enter Father's Name" required maxLength={60} />
-            {err("parentName")}
-          </div>
+              {/* ===== Step 3: Easypaisa + screenshot ===== */}
+              <div className="er-step" hidden={step !== 3}>
+                <section className="er-pay" aria-labelledby="easypaisaHeading">
+                  <div className="er-pay-brand">
+                    <img src="/images/brand/easypaisa.svg" alt="easypaisa" width="124" height="29" />
+                    <span>Pay by mobile wallet</span>
+                  </div>
+                  <div className="er-pay-due">
+                    <div>
+                      <h2 id="easypaisaHeading">Amount due now</h2>
+                      <p className="er-pay-amount">{pricing ? pricing.formattedActive : "—"}</p>
+                      <p className="er-pay-for">
+                        {pricing?.planId === "monthly"
+                          ? `Month 1 of ${pricing.courseMonths} · Monthly plan`
+                          : pricing ? `Full ${pricing.courseMonths}-month course · One-time payment` : ""}
+                      </p>
+                    </div>
+                    {pricing?.isEarlyBird && <span className="er-pay-eb">Early Bird price applied</span>}
+                  </div>
+                  <div className="er-pay-acc">
+                    <div><span>Account title</span><b id="easypaisaTitle">{EASYPAISA.title}</b></div>
+                    <div className="er-pay-num">
+                      <span>Account number</span>
+                      <b id="easypaisaNumber">{EASYPAISA.accountNumber}</b>
+                      <button
+                        type="button" className="er-copy" id="copyEasypaisaNumber"
+                        onClick={() => {
+                          copyText(EASYPAISA.accountNumber || "").then(() => setEpCopyLabel("Copied!"), () => setEpCopyLabel("Copy failed"));
+                          window.setTimeout(() => setEpCopyLabel("Copy number"), 2000);
+                        }}
+                      >
+                        <svg className="btn-ico"><use href="#i-copy" /></svg> {epCopyLabel}
+                      </button>
+                    </div>
+                  </div>
+                  <ol className="er-pay-steps">
+                    <li>Open the Easypaisa app.</li>
+                    <li>Transfer <b>{pricing ? pricing.formattedActive : "the fee"}</b> to the payment number provided above.</li>
+                    <li>Take a screenshot of your successful transaction.</li>
+                    <li>Upload the payment receipt below to confirm your enrollment.</li>
+                  </ol>
+                </section>
 
-          <div className="field-row">
-            <div className="field">
-              <label htmlFor="whatsapp">WhatsApp Number</label>
-              <input {...textProps("whatsapp")} type="tel" inputMode="tel" autoComplete="tel" placeholder="e.g. 0300 1234567" required maxLength={20} />
-              {err("whatsapp")}
-            </div>
-            <div className="field">
-              <label htmlFor="email">Email Address</label>
-              <input {...textProps("email")} type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} />
-              {err("email")}
-            </div>
-          </div>
+                <div className="field receipt-field">
+                  <label htmlFor="paymentReceipt">Payment screenshot <span>(required)</span></label>
+                  <div className={`receipt-upload${preview ? " has-file is-" + receipt.status : ""}`}>
+                    {preview ? (
+                      <>
+                        <img className="ru-thumb" src={preview.src} alt="" />
+                        <span className="ru-info">
+                          <b className="ru-name">{preview.name}</b>
+                          <small>
+                            {preview.size} ·{" "}
+                            {receipt.status === "uploading" ? "Uploading…" : receipt.status === "done" ? "Uploaded" : receipt.status === "error" ? "Upload failed" : ""}
+                          </small>
+                          <span className="ru-bar" aria-hidden="true"><i /></span>
+                          <small className="ru-change">Tap to change</small>
+                        </span>
+                        <span className="ru-state" aria-hidden="true">
+                          {receipt.status === "done" ? <svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" /></svg>
+                            : receipt.status === "error" ? <svg viewBox="0 0 24 24"><path d="M12 7v6m0 4h.01" /></svg>
+                            : <i className="ru-spin" />}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="ru-ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5" /></svg></span>
+                        <span className="ru-empty"><b>Click to upload <em>or drag &amp; drop</em></b><small id="receiptHelp">Payment screenshot · JPG, PNG or WebP · max 5 MB</small></span>
+                      </>
+                    )}
+                    <input
+                      ref={receiptInputRef} id="paymentReceipt" name="paymentReceipt" type="file" accept="image/jpeg,image/png,image/webp" required
+                      aria-label="Upload payment screenshot" aria-describedby="receiptStatus" onChange={onReceiptChange}
+                    />
+                    {preview ? (
+                      <button type="button" className="ru-remove" id="removeReceipt" onClick={clearReceipt} aria-label="Remove screenshot" title="Remove">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                      </button>
+                    ) : null}
+                  </div>
+                  <p
+                    className={`receipt-status${receipt.status === "error" ? " error" : ""}${preview && receipt.status !== "error" ? " sr-only" : ""}`}
+                    id="receiptStatus" aria-live="polite"
+                  >
+                    {receipt.message}
+                  </p>
+                </div>
 
-          {/* 5. Easypaisa */}
-          <section className="payment-details" aria-labelledby="easypaisaHeading">
-            <div className="payment-details-top">
-              <h3 id="easypaisaHeading">Easypaisa Payment</h3>
-              <button
-                type="button" className="copy-number" id="copyEasypaisaNumber"
-                onClick={() => {
-                  copyText(EASYPAISA.accountNumber || "").then(() => setEpCopyLabel("Copied!"), () => setEpCopyLabel("Copy failed"));
-                  window.setTimeout(() => setEpCopyLabel("Copy number"), 2000);
-                }}
-              >
-                <svg className="btn-ico"><use href="#i-copy" /></svg> {epCopyLabel}
-              </button>
-            </div>
-            <div className="fee-transfer-banner">
-              <span className="ftb-label">Amount to transfer{pricing?.planId === "monthly" ? " (first month)" : ""}</span>
-              <span className="ftb-amount"><strong id="transferAmount">{pricing ? pricing.formattedActive : "Select a plan"}</strong></span>
-            </div>
-            <div className="account-details">
-              <div><span>Account title</span><b id="easypaisaTitle">{EASYPAISA.title}</b></div>
-              <div><span>Account number</span><b id="easypaisaNumber">{EASYPAISA.accountNumber}</b></div>
-            </div>
-            <p>Send this amount to the Easypaisa account above, then upload the payment screenshot below.</p>
-          </section>
+                {/* Hidden from people; bots that fill every field are ignored. */}
+                <div className="hp-field" aria-hidden="true">
+                  <label htmlFor="website">Website</label>
+                  <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(ev) => setHoneypot(ev.target.value)} />
+                </div>
+              </div>
 
-          {/* 6. Receipt */}
-          <div className="field receipt-field">
-            <label htmlFor="paymentReceipt">Payment Screenshot <span>(Required)</span></label>
-            <div className={`receipt-upload${preview ? " has-file is-" + receipt.status : ""}`}>
-              {preview ? (
-                <>
-                  <img className="ru-thumb" src={preview.src} alt="" />
-                  <span className="ru-info">
-                    <b className="ru-name">{preview.name}</b>
-                    <small>
-                      {preview.size} ·{" "}
-                      {receipt.status === "uploading" ? "Uploading…" : receipt.status === "done" ? "Uploaded" : receipt.status === "error" ? "Upload failed" : ""}
-                    </small>
-                    <span className="ru-bar" aria-hidden="true"><i /></span>
-                    <small className="ru-change">Tap to change</small>
-                  </span>
-                  <span className="ru-state" aria-hidden="true">
-                    {receipt.status === "done" ? <svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" /></svg>
-                      : receipt.status === "error" ? <svg viewBox="0 0 24 24"><path d="M12 7v6m0 4h.01" /></svg>
-                      : <i className="ru-spin" />}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="ru-ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5" /></svg></span>
-                  <span className="ru-empty"><b>Click to upload <em>or drag &amp; drop</em></b><small id="receiptHelp">Payment screenshot · JPG, PNG or WebP · max 5 MB</small></span>
-                </>
-              )}
-              <input
-                ref={receiptInputRef} id="paymentReceipt" name="paymentReceipt" type="file" accept="image/jpeg,image/png,image/webp" required
-                aria-label="Upload payment screenshot" aria-describedby="receiptStatus" onChange={onReceiptChange}
-              />
-              {preview ? (
-                <button type="button" className="ru-remove" id="removeReceipt" onClick={clearReceipt} aria-label="Remove screenshot" title="Remove">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
-                </button>
+              {submitError ? (
+                <div className="submit-error" role="alert"><p>{submitError}</p></div>
               ) : null}
-            </div>
-            <p
-              className={`receipt-status${receipt.status === "error" ? " error" : ""}${preview && receipt.status !== "error" ? " sr-only" : ""}`}
-              id="receiptStatus" aria-live="polite"
-            >
-              {receipt.message}
-            </p>
+
+              <div className="er-nav">
+                {step > 1 ? (
+                  <button type="button" className="er-back" onClick={() => showStep((step - 1) as 1 | 2)}>← Back</button>
+                ) : <span />}
+                <button
+                  type="submit" className={`btn btn-lg ${step === 3 ? "btn-accent" : "btn-primary"} er-next`} id="enrollSubmit"
+                  disabled={submitting} aria-busy={submitting}
+                >
+                  {submitting
+                    ? <><span className="btn-spin" aria-hidden="true" /> Submitting…</>
+                    : step === 3 ? <><svg className="btn-ico"><use href="#i-check" /></svg> Confirm Registration</> : <>{nextLabel} →</>}
+                </button>
+              </div>
+              {step === 3 ? <p className="form-foot">Your details go securely to The Safya Academy. After checking the payment, we send your seat confirmation on WhatsApp.</p> : null}
+            </form>
           </div>
 
-          {/* Hidden from people; bots that fill every field are ignored. */}
-          <div className="hp-field" aria-hidden="true">
-            <label htmlFor="website">Website</label>
-            <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(ev) => setHoneypot(ev.target.value)} />
-          </div>
-          <button type="submit" className="btn btn-primary btn-lg btn-block" id="enrollSubmit" disabled={submitting} aria-busy={submitting}>
-            {submitting
-              ? <><span className="btn-spin" aria-hidden="true" /> Submitting…</>
-              : <><svg className="btn-ico"><use href="#i-check" /></svg> Confirm Registration</>}
-          </button>
-          {submitError ? (
-            <div className="submit-error" role="alert">
-              <p>{submitError}</p>
+          {/* ---------- Receipt-style summary (sticky on desktop) ---------- */}
+          <aside className="er-receipt" id="summaryCard" aria-live="polite" aria-label="Your registration summary">
+            <div className="er-receipt-head">
+              <img src={COURSE_THUMBS[course.id]} alt="" width={700} height={438} />
+              <div>
+                <small>Your registration</small>
+                <b id="sumCourse">{course.name}</b>
+                <span>{course.duration} · Live online</span>
+              </div>
             </div>
-          ) : null}
-          <p className="form-foot">Your details go securely to The Safya Academy. After checking the payment, we send your seat confirmation on WhatsApp.</p>
-        </form>
+            <dl className="er-receipt-rows">
+              <div><dt>Class time</dt><dd id="sumBatch">{batch ? `${course.schedule.shortDays} · ${batch.time}` : <em>Not chosen yet</em>}</dd></div>
+              <div><dt>Plan</dt><dd id="sumPlan">{pricing ? pricing.planName : <em>Not chosen yet</em>}</dd></div>
+              {values.studentName.trim() ? <div><dt>Student</dt><dd>{values.studentName.trim()}</dd></div> : null}
+            </dl>
+            <div className="er-receipt-math">
+              {ebActive ? (
+                <>
+                  <div><span>Regular fee</span><s>{pricing!.formattedRegular}</s></div>
+                  <div className="er-receipt-eb"><span>Early Bird discount</span><b>− {formatPKR(pricing!.savingsFromEarlyBird)}</b></div>
+                </>
+              ) : null}
+              <div className="er-receipt-total">
+                <span>You pay</span>
+                <strong id="sumFee">{pricing ? pricing.formattedActive : "—"}</strong>
+              </div>
+              {pricing ? <small className="er-receipt-per">{pricing.periodLabel} · {payLine}</small> : null}
+            </div>
+            <p className="er-receipt-foot">🔒 Secure registration · seat confirmed on WhatsApp</p>
+          </aside>
+        </div>
+      </section>
 
+      {/* ---------- Phone: price + next step always in reach ---------- */}
+      <div className="er-mbar" role="region" aria-label="Fee and next step">
+        <div className="er-mbar-price">
+          <small>{ebActive ? <s>{pricing!.formattedRegular}</s> : "You pay"}</small>
+          <b>{pricing ? pricing.formattedActive : "—"}<em>{pricing?.planId === "monthly" ? " /mo" : ""}</em></b>
+        </div>
+        <button type="button" className={`btn ${step === 3 ? "btn-accent" : "btn-primary"}`} onClick={goNext} disabled={submitting}>
+          {submitting ? "Submitting…" : step === 3 ? "Confirm" : "Next →"}
+        </button>
       </div>
-    </div>
+    </>
   );
 }

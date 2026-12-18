@@ -46,10 +46,10 @@ export function fieldError(name: FieldName, v: RegistrationInput): string {
     case "parentName": {
       const s = v.parentName.trim();
       if (!s) {
-        if (!c) return "Please enter the father’s or guardian’s name.";
+        if (!c) return "Please enter the father’s name.";
         const n = parseInt(v.studentAge.trim(), 10);
         const req = c.enrollment.parentAlwaysRequired || (!isNaN(n) && n < c.enrollment.parentRequiredUnderAge);
-        return req ? "Please enter the father’s or guardian’s name." : "";
+        return req ? "Please enter the father’s name." : "";
       }
       if (!NAME_RE.test(s)) return "Please enter a valid name (letters only).";
       return "";
