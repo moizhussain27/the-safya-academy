@@ -101,7 +101,7 @@ export default function EnrollForm() {
       const c = getCourse(cId);
       switch (name) {
         case "courseId": return c ? "" : "Please select a course.";
-        case "batchId": return getBatch(cId, bId) ? "" : "Please select your preferred batch.";
+        case "batchId": return getBatch(cId, bId) ? "" : "Please select your preferred class time.";
         case "paymentPlan": return getPlanPricing(cId, pId) ? "" : "Please choose a payment plan.";
         case "studentName": {
           const v = vals.studentName.trim();
@@ -285,7 +285,7 @@ export default function EnrollForm() {
       "",
       "*Course:* " + r.courseName + " (" + r.courseDuration + ")",
       "*Course ID:* " + course.id,
-      "*Selected Batch:* " + b.label + " — " + b.time,
+      "*Class Time:* " + b.label + " — " + b.time,
       "*Class Schedule:* " + b.days,
       "*Payment Plan:* " + p.planName,
       "*Pricing Tier:* " + p.pricingTier,
@@ -390,7 +390,7 @@ export default function EnrollForm() {
         <h2 id="enrollHeading">Simple, transparent registration</h2>
 
         <ol className="steps">
-          <li><span>1</span><div><b>Choose course &amp; batch</b><small>Pick Scratch Programming or Computer Basics with your preferred class slot.</small></div></li>
+          <li><span>1</span><div><b>Choose course &amp; time</b><small>Pick Scratch Programming or Computer Basics with your preferred class slot.</small></div></li>
           <li><span>2</span><div><b>Transfer fee &amp; attach receipt</b><small>Send the applicable fee via Easypaisa and upload the screenshot.</small></div></li>
           <li><span>3</span><div><b>Send on WhatsApp for verification</b><small>Your registration is marked pending until our team verifies your receipt and confirms your seat.</small></div></li>
         </ol>
@@ -404,7 +404,7 @@ export default function EnrollForm() {
             <div><dt>Course</dt><dd id="sumCourse">{course.name} ({course.code})</dd></div>
             <div><dt>Duration</dt><dd id="sumDuration">{course.duration}</dd></div>
             <div><dt>Class Days</dt><dd id="sumDays">{course.schedule.days}</dd></div>
-            <div><dt>Selected Batch</dt><dd id="sumBatch">{batch ? `${batch.label} · ${batch.time}` : "Please select a batch"}</dd></div>
+            <div><dt>Class Time</dt><dd id="sumBatch">{batch ? `${batch.label} · ${batch.time}` : "Please select a time"}</dd></div>
             <div><dt>Payment Plan</dt><dd id="sumPlan">{pricing ? pricing.planName : "Please select a plan"}</dd></div>
             <div><dt>Status</dt><dd>Pending Payment Verification</dd></div>
           </dl>
@@ -419,7 +419,7 @@ export default function EnrollForm() {
       {/* Right Column: Unified Multi-Course Form */}
       <div className="form-card">
         <form id="enrollForm" ref={formRef} noValidate aria-describedby="formIntro" onSubmit={onSubmit} hidden={!!result}>
-          <p id="formIntro" className="form-intro">Select your course first — schedules, batches, and fees update automatically.</p>
+          <p id="formIntro" className="form-intro">Select your course first — class times and fees update automatically.</p>
 
           {/* 1. Course */}
           <fieldset className={`field choice-group${errors.courseId ? " invalid" : ""}`} aria-describedby="courseId-err">

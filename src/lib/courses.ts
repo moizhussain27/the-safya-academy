@@ -128,10 +128,10 @@ export const COURSES: Record<string, Course> = {
       days: "Tuesday & Thursday",
       shortDays: "Tue & Thu",
       activeDayIndices: [1, 3],
-      batchFieldLabel: "Select Your Batch (Tue & Thu)",
+      batchFieldLabel: "Preferred Time Slot",
       batches: [
-        { id: "batch-1", label: "Batch 1", time: "3:00 PM – 4:00 PM", days: "Tuesday & Thursday", shortDays: "Tue & Thu", icon: "sun" },
-        { id: "batch-2", label: "Batch 2", time: "8:00 PM – 9:00 PM", days: "Tuesday & Thursday", shortDays: "Tue & Thu", icon: "moon" },
+        { id: "batch-1", label: "Afternoon", time: "3:00 PM – 4:00 PM", days: "Tuesday & Thursday", shortDays: "Tue & Thu", icon: "sun" },
+        { id: "batch-2", label: "Evening", time: "8:00 PM – 9:00 PM", days: "Tuesday & Thursday", shortDays: "Tue & Thu", icon: "moon" },
       ],
     },
     enrollment: {

@@ -6,7 +6,7 @@ import EnrollForm from "@/components/enroll/EnrollForm";
 export const metadata: Metadata = {
   title: "Enroll Now | The Safya Academy",
   description:
-    "Enroll in Scratch Programming (4 months) or Computer Basics (2 months) at The Safya Academy. Choose your course, preferred batch, and payment plan.",
+    "Enroll in Scratch Programming (4 months) or Computer Basics (2 months) at The Safya Academy. Choose your course, preferred class time, and payment plan.",
 };
 
 export default function EnrollPage() {
@@ -21,7 +21,7 @@ export default function EnrollPage() {
             <Link href="/">Home</Link> <span aria-hidden="true">/</span> <span>Enroll</span>
           </nav>
           <h1>Course Registration</h1>
-          <p className="lead">Select your course, choose a batch and payment plan, and submit your registration details. Our team verifies your payment and confirms your seat on WhatsApp.</p>
+          <p className="lead">Select your course, choose a class time and payment plan, and submit your registration details. Our team verifies your payment and confirms your seat on WhatsApp.</p>
         </div>
       </section>
 
