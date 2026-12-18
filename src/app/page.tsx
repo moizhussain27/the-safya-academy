@@ -153,7 +153,7 @@ export default function HomePage() {
                 <p className="hc-small">This certifies that</p>
                 <p className="hc-name">Student Name</p>
                 <p className="hc-small">has successfully completed</p>
-                <p className="hc-course">Scratch Programming</p>
+                <p className="hc-course">Scratch Programming <span>or</span> Computer Basics</p>
                 <span className="hc-seal" aria-hidden="true"><svg><use href="#i-award" /></svg></span>
               </div>
             </div>
@@ -162,13 +162,13 @@ export default function HomePage() {
           <div className="hc-copy reveal">
             <p className="kicker">Course certificate</p>
             <h2 id="certHomeTitle">A certificate your child earns</h2>
-            <p className="section-sub">At the end of Scratch Programming, students take a final exam. A score of <b>75% or above</b> earns The Safya Academy course completion certificate.</p>
+            <p className="section-sub">Both courses, <b>Scratch Programming</b> and <b>Computer Basics</b>, end with a final exam. A score of <b>75% or above</b> earns The Safya Academy course completion certificate.</p>
             <ul className="hc-points">
               <li><svg aria-hidden="true"><use href="#i-check" /></svg><span><b>Earned, not automatic.</b> It reflects what your child can really do.</span></li>
               <li><svg aria-hidden="true"><use href="#i-check" /></svg><span><b>Two retests</b> if the first attempt is below 75%, each with a week to prepare.</span></li>
-              <li><svg aria-hidden="true"><use href="#i-check" /></svg><span><b>Their own final game</b> is part of the course, so they finish with a project to show, too.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check" /></svg><span><b>Real work to show, too:</b> their own games in Scratch, and documents and designs in Computer Basics.</span></li>
             </ul>
-            <Link href="/courses/scratch#certificate" className="btn btn-ghost">How the certificate works <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
+            <Link href="/enroll" className="btn btn-ghost">Register Now <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
           </div>
         </div>
       </section>

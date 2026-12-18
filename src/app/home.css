@@ -259,6 +259,7 @@
 .hc-small { margin-top: 10px !important; font-size: .8rem; color: var(--muted); }
 .hc-name { width: min(240px, 80%); margin: 4px auto 0 !important; padding-bottom: 4px; border-bottom: 1.5px dashed #D9C08A; font-family: var(--font-display); font-size: 1.3rem; font-style: italic; color: #A3AEC6; }
 .hc-course { margin-top: 4px !important; font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; color: var(--ink); }
+.hc-course span { font-weight: 500; font-size: .85rem; color: var(--muted); }
 .hc-seal { position: absolute; right: 18px; bottom: -22px; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #F2B200; color: #fff; box-shadow: 0 0 0 4px #FFF0C2; }
 .hc-seal svg { width: 28px; height: 28px; }
 .hc-copy .section-sub { margin: 10px 0 0; }
