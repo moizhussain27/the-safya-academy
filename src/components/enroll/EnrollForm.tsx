@@ -68,6 +68,18 @@ export default function EnrollForm() {
   const [values, setValues] = useState<Record<TextField, string>>({ studentName: "", studentAge: "", parentName: "", whatsapp: "", email: "" });
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [receipt, setReceipt] = useState<Receipt>({ status: "idle", message: "", url: "", hasFile: false });
+  // Local preview of the chosen screenshot (thumbnail, name, size).
+  const [preview, setPreview] = useState<{ src: string; name: string; size: string } | null>(null);
+  const previewRef = useRef<string>("");
+  const showPreview = (file: File | null) => {
+    if (previewRef.current) URL.revokeObjectURL(previewRef.current);
+    previewRef.current = file ? URL.createObjectURL(file) : "";
+    setPreview(file ? {
+      src: previewRef.current, name: file.name,
+      size: file.size >= 1048576 ? `${(file.size / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(file.size / 1024))} KB`,
+    } : null);
+  };
+  useEffect(() => () => { if (previewRef.current) URL.revokeObjectURL(previewRef.current); }, []);
   const [result, setResult] = useState<{ message: string; url: string } | null>(null);
   const [copyLabel, setCopyLabel] = useState("Copy details");
   const [epCopyLabel, setEpCopyLabel] = useState("Copy number");
@@ -174,6 +186,7 @@ export default function EnrollForm() {
     uploadIdRef.current++;
     if (receiptInputRef.current) receiptInputRef.current.value = "";
     setReceipt({ status: "idle", message: "", url: "", hasFile: false });
+    showPreview(null);
   }
 
   /* Shrink phone screenshots (often 2–5 MB PNG) to a small JPEG before
@@ -204,16 +217,19 @@ export default function EnrollForm() {
 
     if (!file) {
       setReceipt({ status: "idle", message: "", url: "", hasFile: false });
+      showPreview(null);
       return;
     }
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
       input.value = "";
       setReceipt({ status: "error", message: "Choose a JPG, PNG or WebP image.", url: "", hasFile: false });
+      showPreview(null);
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
       input.value = "";
       setReceipt({ status: "error", message: "The screenshot must be 5 MB or smaller.", url: "", hasFile: false });
+      showPreview(null);
       return;
     }
     if (!CLOUDINARY.cloudName || !CLOUDINARY.uploadPreset) {
@@ -221,6 +237,7 @@ export default function EnrollForm() {
       return;
     }
 
+    showPreview(file);
     setReceipt({ status: "uploading", message: "Uploading screenshot…", url: "", hasFile: true });
     const small = await shrinkImage(file);
     if (uploadId !== uploadIdRef.current) return;
@@ -248,7 +265,7 @@ export default function EnrollForm() {
       if (uploadedUrl.protocol !== "https:" || !uploadedUrl.hostname.endsWith(".cloudinary.com")) {
         throw new Error("Cloudinary returned an invalid receipt link.");
       }
-      setReceipt({ status: "done", message: "Screenshot uploaded: " + file.name, url: uploadedUrl.href, hasFile: true });
+      setReceipt({ status: "done", message: "Screenshot uploaded", url: uploadedUrl.href, hasFile: true });
     } catch (error) {
       if (uploadId !== uploadIdRef.current) return;
       const err = error as Error;
@@ -574,27 +591,53 @@ export default function EnrollForm() {
               <div><span>Account title</span><b id="easypaisaTitle">{EASYPAISA.title}</b></div>
               <div><span>Account number</span><b id="easypaisaNumber">{EASYPAISA.accountNumber}</b></div>
             </div>
-            <p>Transfer the applicable fee to the Easypaisa account above and upload your payment screenshot below. Your registration remains <b>Pending Verification</b> until our team confirms receipt.</p>
+            <p>Transfer the applicable fee to the Easypaisa account above and upload your payment screenshot below.</p>
           </section>
 
           {/* 6. Receipt */}
           <div className="field receipt-field">
             <label htmlFor="paymentReceipt">Payment Screenshot <span>(Required)</span></label>
-            <div className="receipt-upload">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5" /></svg>
-              <span><b>Upload payment screenshot</b><small id="receiptHelp">Tap to choose an image (JPG, PNG or WebP · max 5 MB)</small></span>
+            <div className={`receipt-upload${preview ? " has-file is-" + receipt.status : ""}`}>
+              {preview ? (
+                <>
+                  <img className="ru-thumb" src={preview.src} alt="" />
+                  <span className="ru-info">
+                    <b className="ru-name">{preview.name}</b>
+                    <small>
+                      {preview.size} ·{" "}
+                      {receipt.status === "uploading" ? "Uploading…" : receipt.status === "done" ? "Uploaded" : receipt.status === "error" ? "Upload failed" : ""}
+                    </small>
+                    <span className="ru-bar" aria-hidden="true"><i /></span>
+                    <small className="ru-change">Tap to change</small>
+                  </span>
+                  <span className="ru-state" aria-hidden="true">
+                    {receipt.status === "done" ? <svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" /></svg>
+                      : receipt.status === "error" ? <svg viewBox="0 0 24 24"><path d="M12 7v6m0 4h.01" /></svg>
+                      : <i className="ru-spin" />}
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="ru-ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5" /></svg></span>
+                  <span className="ru-empty"><b>Click to upload <em>or drag &amp; drop</em></b><small id="receiptHelp">Payment screenshot · JPG, PNG or WebP · max 5 MB</small></span>
+                </>
+              )}
               <input
                 ref={receiptInputRef} id="paymentReceipt" name="paymentReceipt" type="file" accept="image/jpeg,image/png,image/webp" required
-                aria-label="Upload payment screenshot" aria-describedby="receiptHelp receiptStatus" onChange={onReceiptChange}
+                aria-label="Upload payment screenshot" aria-describedby="receiptStatus" onChange={onReceiptChange}
               />
+              {preview ? (
+                <button type="button" className="ru-remove" id="removeReceipt" onClick={clearReceipt} aria-label="Remove screenshot" title="Remove">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                </button>
+              ) : null}
             </div>
             <p
-              className={`receipt-status${receipt.status === "error" ? " error" : ""}${receipt.status === "uploading" ? " uploading" : ""}`}
+              className={`receipt-status${receipt.status === "error" ? " error" : ""}${preview && receipt.status !== "error" ? " sr-only" : ""}`}
               id="receiptStatus" aria-live="polite"
             >
               {receipt.message}
             </p>
-            <button type="button" className="link-btn receipt-remove" id="removeReceipt" hidden={!receipt.hasFile} onClick={clearReceipt}>Remove screenshot</button>
           </div>
 
           <button type="submit" className="btn btn-primary btn-lg btn-block" id="enrollSubmit">

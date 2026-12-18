@@ -908,21 +908,61 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
 
 .receipt-field { margin-bottom: 8px; }
 .receipt-field label span { color: var(--muted); font-weight: 500; }
+/* Upload box: dashed drop zone when empty; once a file is chosen it turns
+   into a file card (thumbnail, name, size, progress, remove). The file input
+   covers the box, so click and drag & drop both work. */
 .receipt-upload {
-  position: relative; display: flex; align-items: center; gap: 14px; min-height: 78px; padding: 14px 16px;
-  border: 1px dashed #AFC7FF; border-radius: 16px; background: #F6F9FF;
+  position: relative; display: flex; align-items: center; gap: 14px; min-height: 96px; padding: 16px 18px;
+  border: 1.5px dashed #AFC7FF; border-radius: 18px; background: #F6F9FF;
+  transition: border-color .25s, background-color .25s, box-shadow .25s;
 }
-.receipt-upload > svg { flex: none; width: 42px; height: 42px; padding: 10px; border: 1px solid #D9E4FF; border-radius: 13px; background: #fff; color: var(--blue); }
-.receipt-upload > span { display: grid; gap: 3px; }
-.receipt-upload b { color: var(--ink); font-size: .95rem; }
-.receipt-upload small { color: var(--muted); font-size: .84rem; }
-.receipt-upload input {
-  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+.receipt-upload:hover, .receipt-upload:focus-within { border-color: var(--blue); background: #EEF4FF; }
+.receipt-upload input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ru-ico {
+  display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 15px;
+  background: #fff; color: var(--blue); box-shadow: 0 0 0 1px #D9E4FF, 0 10px 20px -14px rgba(29, 91, 240, .6);
+  transition: transform .3s var(--ease);
 }
+.receipt-upload:hover .ru-ico { transform: translateY(-3px); }
+.ru-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ru-empty { display: grid; gap: 4px; }
+.ru-empty b { color: var(--ink); font-size: .98rem; }
+.ru-empty em { font-style: normal; font-weight: 500; color: var(--muted); }
+.ru-empty small { color: var(--muted); font-size: .84rem; }
+
+/* File card */
+.receipt-upload.has-file { border-style: solid; border-color: var(--line); background: #fff; box-shadow: 0 14px 30px -24px rgba(18, 58, 158, .55); padding-right: 58px; }
+.receipt-upload.has-file.is-done { border-color: #9ED8AE; background: #F4FBF6; }
+.receipt-upload.has-file.is-error { border-color: #F2A3AD; background: #FFF6F7; }
+.ru-thumb { flex: none; width: 64px; height: 64px; object-fit: cover; border-radius: 12px; background: #EEF3FB; box-shadow: 0 0 0 1px var(--line); }
+.ru-info { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.ru-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink); font-size: .95rem; }
+.ru-info small { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+.is-done .ru-info small:first-of-type { color: #1E7A34; font-weight: 600; }
+.is-error .ru-info small:first-of-type { color: #C42536; font-weight: 600; }
+.ru-change { font-size: .76rem !important; color: var(--blue) !important; font-weight: 600; }
+.ru-bar { position: relative; overflow: hidden; height: 5px; margin: 4px 0 2px; border-radius: 4px; background: #E4ECFB; }
+.ru-bar i { position: absolute; inset: 0; border-radius: inherit; background: var(--blue); transform-origin: left; }
+.is-uploading .ru-bar i { width: 40%; animation: ruLoad 1.1s ease-in-out infinite; }
+.is-done .ru-bar i { background: #22A355; }
+.is-error .ru-bar i { background: #E5384F; }
+@keyframes ruLoad { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+.ru-state { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; }
+.ru-state svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.is-done .ru-state { background: #22A355; }
+.is-error .ru-state { background: #E5384F; }
+.ru-spin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #D9E4FF; border-top-color: var(--blue); animation: ruSpin .8s linear infinite; }
+@keyframes ruSpin { to { transform: rotate(360deg); } }
+.ru-remove {
+  position: absolute; z-index: 2; right: 12px; top: 12px; display: grid; place-items: center; width: 30px; height: 30px;
+  border: 0; border-radius: 50%; background: #F1F4FA; color: var(--muted); cursor: pointer; transition: background-color .2s, color .2s;
+}
+.ru-remove:hover, .ru-remove:focus-visible { background: #FFE5E9; color: #C42536; }
+.ru-remove svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+@media (prefers-reduced-motion: reduce) { .ru-spin, .is-uploading .ru-bar i { animation-duration: 3s; } }
 .receipt-status { min-height: 1.35em; margin: 6px 0 0; color: var(--muted); font-size: .84rem; overflow-wrap: anywhere; }
 .receipt-status.error { color: #C42536; font-weight: 600; }
-.receipt-status.uploading { color: #946200; font-weight: 700; }
-.receipt-remove { margin: 0 0 6px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 #enrollSubmit { margin-top: 10px; }
 #enrollSubmit .btn-ico { width: 1.3em; height: 1.3em; }
