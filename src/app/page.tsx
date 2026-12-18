@@ -262,7 +262,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head reveal">
             <p className="kicker">Learning Outcomes</p>
-            <h2 id="outcomesTitle">What students walk away able to do</h2>
+            <h2 id="outcomesTitle">Real skills your child will take home</h2>
           </div>
           <div className="outcomes-grid">
             <article className="outcome-card reveal">
