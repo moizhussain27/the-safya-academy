@@ -187,127 +187,145 @@ export default function HomePage() {
         </div>
       </section>
       {/* ============ COURSE COMPARISON ============ */}
-      <section className="section" id="compare" aria-labelledby="compareTitle">
+      <section className="section cv-section" id="compare" aria-labelledby="compareTitle">
         <div className="container">
           <div className="section-head reveal">
             <p className="kicker">Compare Courses</p>
-            <h2 id="compareTitle">Side-by-side overview</h2>
-            <p className="section-sub">Not sure which course to start with? Compare schedules, focus areas, duration and fees at a glance.</p>
+            <h2 id="compareTitle">Which course fits your child?</h2>
+            <p className="section-sub">Schedules, focus, duration and fees side by side.</p>
           </div>
-          <div className="compare-wrap reveal">
-            <table className="compare-table">
-              <thead>
-                <tr>
-                  <th scope="col">Feature</th>
-                  <th scope="col">Scratch Programming</th>
-                  <th scope="col">Computer Basics</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Focus</th>
-                  <td>Programming logic, games &amp; animations</td>
-                  <td>Practical computer literacy, office tools &amp; design</td>
-                </tr>
-                <tr>
-                  <th scope="row">Duration</th>
-                  <td><b>4 Months</b> (new batch starts 26 Dec 2026)</td>
-                  <td><b>2 Months</b></td>
-                </tr>
-                <tr>
-                  <th scope="row">Core Modules</th>
-                  <td>8 modules: Scratch basics, characters and animation, movement, 2D games, scores and levels, stories, game practice, final platformer project</td>
-                  <td>English Typing, MS Word, MS Excel, Canva Graphic Design</td>
-                </tr>
-                <tr>
-                  <th scope="row">Class Days</th>
-                  <td>Saturday &amp; Sunday</td>
-                  <td>Tuesday &amp; Thursday</td>
-                </tr>
-                <tr>
-                  <th scope="row">Available Batches</th>
-                  <td>Slot 1: 3:00 PM – 4:00 PM<br />Slot 2: 8:00 PM – 9:00 PM</td>
-                  <td>Slot 1: 3:00 PM – 4:00 PM<br />Slot 2: 8:00 PM – 9:00 PM</td>
-                </tr>
-                <tr>
-                  <th scope="row">Monthly Fee</th>
-                  <td><s data-early-bird-only="" data-price-course="scratch" data-price-plan="monthly" data-price-part="regular">Rs. 5,000</s> <b data-price-course="scratch" data-price-plan="monthly" data-price-part="active">Rs. 4,200</b> / month</td>
-                  <td><s data-early-bird-only="" data-price-course="computer-basics" data-price-plan="monthly" data-price-part="regular">Rs. 3,500</s> <b data-price-course="computer-basics" data-price-plan="monthly" data-price-part="active">Rs. 3,000</b> / month</td>
-                </tr>
-                <tr>
-                  <th scope="row">One-Time Fee</th>
-                  <td><s data-early-bird-only="" data-price-course="scratch" data-price-plan="onetime" data-price-part="regular">Rs. 15,000</s> <b data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 10,000</b></td>
-                  <td><s data-early-bird-only="" data-price-course="computer-basics" data-price-plan="onetime" data-price-part="regular">Rs. 6,000</s> <b data-price-course="computer-basics" data-price-plan="onetime" data-price-part="active">Rs. 5,500</b></td>
-                </tr>
-              </tbody>
-            </table>
+          <div className="cv-grid">
+            <article className="cv-card is-scratch reveal">
+              <header className="cv-head">
+                <span className="cv-ico"><svg><use href="#i-gamepad" /></svg></span>
+                <div><small>Ages 7–15 · coding</small><h3>Scratch Programming</h3></div>
+              </header>
+              <ul className="cv-rows">
+                <li><span>Focus</span><div>Programming logic, games &amp; animations</div></li><li><span>Duration</span><div><b>4 months</b> · starts 26 Dec 2026</div></li><li><span>Class days</span><div>Saturday &amp; Sunday</div></li><li><span>Times</span><div><em>3:00 – 4:00 PM</em> <em>8:00 – 9:00 PM</em></div></li><li><span>Monthly</span><div><s data-early-bird-only="" data-price-course="scratch" data-price-plan="monthly" data-price-part="regular">Rs. 5,000</s> <b data-price-course="scratch" data-price-plan="monthly" data-price-part="active">Rs. 4,200</b> / month</div></li><li><span>One-time</span><div><s data-early-bird-only="" data-price-course="scratch" data-price-plan="onetime" data-price-part="regular">Rs. 15,000</s> <b data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 10,000</b></div></li>
+                <li className="cv-mods"><span>Modules</span><div className="cv-chips"><i>Scratch basics</i><i>Characters &amp; animation</i><i>Movement</i><i>2D games</i><i>Scores &amp; levels</i><i>Stories</i><i>Game practice</i><i>Final platformer</i></div></li>
+              </ul>
+              <Link href="/enroll?course=scratch" className="btn cv-btn">Enroll in Scratch <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
+            </article>
+            <span className="cv-vs" aria-hidden="true">or</span>
+            <article className="cv-card is-cb reveal">
+              <header className="cv-head">
+                <span className="cv-ico"><svg><use href="#i-laptop" /></svg></span>
+                <div><small>Ages 7+ &amp; beginners</small><h3>Computer Basics</h3></div>
+              </header>
+              <ul className="cv-rows">
+                <li><span>Focus</span><div>Computer literacy, office tools &amp; design</div></li><li><span>Duration</span><div><b>2 months</b></div></li><li><span>Class days</span><div>Tuesday &amp; Thursday</div></li><li><span>Times</span><div><em>3:00 – 4:00 PM</em> <em>8:00 – 9:00 PM</em></div></li><li><span>Monthly</span><div><s data-early-bird-only="" data-price-course="computer-basics" data-price-plan="monthly" data-price-part="regular">Rs. 3,500</s> <b data-price-course="computer-basics" data-price-plan="monthly" data-price-part="active">Rs. 3,000</b> / month</div></li><li><span>One-time</span><div><s data-early-bird-only="" data-price-course="computer-basics" data-price-plan="onetime" data-price-part="regular">Rs. 6,000</s> <b data-price-course="computer-basics" data-price-plan="onetime" data-price-part="active">Rs. 5,500</b></div></li>
+                <li className="cv-mods"><span>Modules</span><div className="cv-chips"><i>English typing</i><i>MS Word</i><i>MS Excel</i><i>Canva design</i></div></li>
+              </ul>
+              <Link href="/enroll?course=computer-basics" className="btn cv-btn">Enroll in Computer Basics <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
+            </article>
           </div>
         </div>
       </section>
       {/* ============ WHY CHOOSE THE SAFYA ACADEMY ============ */}
-      <section className="section section-tint" aria-labelledby="whyAcademyTitle">
-        <div className="container">
-          <div className="section-head reveal">
+      <section className="section wy-section" aria-labelledby="whyAcademyTitle">
+        <div className="container wy-grid">
+          <div className="wy-intro reveal">
             <p className="kicker">Why Choose Us</p>
             <h2 id="whyAcademyTitle">Built around real understanding, not passive watching</h2>
-            <p className="section-sub">Every class at The Safya Academy follows our four-step philosophy: Learn it. Understand it. Prepare it. Present it.</p>
+            <p className="section-sub">Every class follows our four-step philosophy.</p>
+            <ol className="wy-steps" aria-label="Our four steps">
+              <li>Learn it</li><li>Understand it</li><li>Prepare it</li><li>Present it</li>
+            </ol>
+            <div className="wy-cat" aria-hidden="true">
+              <span className="wy-bubble">Here&apos;s why parents pick us!</span>
+              <img src="/images/scratch-cat.webp" alt="" width="320" height="320" loading="lazy" />
+            </div>
           </div>
-          <div className="pillars-grid">
-            <article className="pillar-card reveal">
-              <span className="pillar-ico"><svg><use href="#i-video"></use></svg></span>
-              <h3>Live Interactive Teaching</h3>
-              <p>No pre-recorded video playlists. Students attend live online sessions, ask questions freely, and share their screens for immediate guidance.</p>
+          <div className="wy-script reveal" role="list">
+            <article className="wy-block is-event" role="listitem">
+              <span className="wy-ico"><svg><use href="#i-video" /></svg></span>
+              <div><h3>Live interactive teaching</h3><p>No pre-recorded playlists. Students join live, ask questions freely and share their screen for instant help.</p></div>
             </article>
-            <article className="pillar-card reveal">
-              <span className="pillar-ico orange"><svg><use href="#i-star"></use></svg></span>
-              <h3>Practical Project-Based Classes</h3>
-              <p>Every concept turns into real output — from playable Scratch games to formatted Word reports, Excel sheets and Canva designs.</p>
+            <article className="wy-block is-motion" role="listitem">
+              <span className="wy-ico"><svg><use href="#i-star" /></svg></span>
+              <div><h3>Practical, project-based classes</h3><p>Every concept becomes real work: playable Scratch games, Word reports, Excel sheets and Canva designs.</p></div>
             </article>
-            <article className="pillar-card reveal">
-              <span className="pillar-ico green"><svg><use href="#i-whatsapp"></use></svg></span>
-              <h3>24/7 Learning Support</h3>
-              <p>Stuck on homework or a project between classes? Students can message for help on WhatsApp at any time, so they don’t stay stuck until the next class.</p>
+            <article className="wy-block is-ops" role="listitem">
+              <span className="wy-ico"><svg><use href="#i-whatsapp" /></svg></span>
+              <div><h3>24/7 learning support</h3><p>Stuck between classes? Students can message us on WhatsApp any time, so they never stay stuck until the next class.</p></div>
             </article>
           </div>
         </div>
       </section>
       {/* ============ LEARNING OUTCOMES ============ */}
-      <section className="section" aria-labelledby="outcomesTitle">
+      <section className="section ho-section" aria-labelledby="outcomesTitle">
         <div className="container">
           <div className="section-head reveal">
             <p className="kicker">Learning Outcomes</p>
-            <h2 id="outcomesTitle">Real skills your child will<br /> take home</h2>
+            <h2 id="outcomesTitle">Real skills your child will <span className="ho-hl">take home</span></h2>
           </div>
-          <div className="outcomes-grid">
-            <article className="outcome-card reveal">
-              <h3>After Scratch Programming (4 Months)</h3>
-              <p>By the end of the 4 months, students can:</p>
-              <ul className="outcome-list">
-                <li><svg><use href="#i-check"></use></svg>Build interactive games with controls, scores, levels and sound</li>
-                <li><svg><use href="#i-check"></use></svg>Create animated stories with dialogue, scenes and timing</li>
-                <li><svg><use href="#i-check"></use></svg>Understand loops, conditions, events and variables</li>
-                <li><svg><use href="#i-check"></use></svg>Find and fix mistakes in their own projects</li>
+          <div className="ho-grid">
+            <article className="ho-card is-scratch reveal">
+              <header className="ho-head">
+                <span className="ho-badge"><svg><use href="#i-gamepad" /></svg></span>
+                <div>
+                  <h3>Scratch Programming</h3>
+                  <p>Ages 7–15 · by the end of the course, they can:</p>
+                </div>
+                <span className="ho-chip">4 months</span>
+              </header>
+              <ul className="ho-list">
+                <li><span className="ho-ico"><svg><use href="#i-gamepad" /></svg></span><b>Build games</b><small>Controls, scores, levels and sound</small></li>
+                <li><span className="ho-ico"><svg><use href="#i-film" /></svg></span><b>Animate stories</b><small>Dialogue, scenes and timing</small></li>
+                <li><span className="ho-ico"><svg><use href="#i-repeat" /></svg></span><b>Think like a coder</b><small>Loops, conditions, events, variables</small></li>
+                <li><span className="ho-ico"><svg><use href="#i-bulb" /></svg></span><b>Fix their own bugs</b><small>Find and solve mistakes alone</small></li>
               </ul>
+              <Link href="/courses/scratch" className="ho-link">See the Scratch course <svg><use href="#i-arrow" /></svg></Link>
             </article>
-            <article className="outcome-card is-cb reveal">
-              <h3>After Computer Basics (2 Months)</h3>
-              <p>By the end of the 2 months, students can:</p>
-              <ul className="outcome-list">
-                <li><svg><use href="#i-check"></use></svg>Type English faster and more accurately with proper technique</li>
-                <li><svg><use href="#i-check"></use></svg>Create clean, well-formatted documents and reports in MS Word</li>
-                <li><svg><use href="#i-check"></use></svg>Organize data, use formulas and build charts in MS Excel</li>
-                <li><svg><use href="#i-check"></use></svg>Design posters, slides and social graphics in Canva</li>
+            <article className="ho-card is-cb reveal">
+              <header className="ho-head">
+                <span className="ho-badge"><svg><use href="#i-laptop" /></svg></span>
+                <div>
+                  <h3>Computer Basics</h3>
+                  <p>Ages 7+ and beginners · by the end, they can:</p>
+                </div>
+                <span className="ho-chip">2 months</span>
+              </header>
+              <ul className="ho-list">
+                <li><span className="ho-ico"><svg><use href="#i-hand" /></svg></span><b>Type faster</b><small>Accurate English typing technique</small></li>
+                <li><span className="ho-ico"><svg><use href="#i-book" /></svg></span><b>MS Word</b><small>Clean documents and reports</small></li>
+                <li><span className="ho-ico"><svg><use href="#i-code" /></svg></span><b>MS Excel</b><small>Data, formulas and charts</small></li>
+                <li><span className="ho-ico"><svg><use href="#i-sparkle" /></svg></span><b>Canva design</b><small>Posters, slides and graphics</small></li>
               </ul>
+              <Link href="/courses/computer-basics" className="ho-link">See Computer Basics <svg><use href="#i-arrow" /></svg></Link>
             </article>
           </div>
         </div>
       </section>
       {/* ============ FINAL CTA ============ */}
-      <section className="final-cta" aria-labelledby="ctaTitle">
-        <div className="container final-inner reveal">
-          <h2 id="ctaTitle">Ready to start learning with us?</h2>
-          <p>Register online for Scratch Programming or Computer Basics, or message us on WhatsApp if you’d like to ask something first.</p>
-          <div className="hero-ctas" style={{ justifyContent: "center", marginTop: "0" } as React.CSSProperties}><Link href="/enroll" className="btn btn-accent btn-lg">Enroll Now <svg className="btn-ico"><use href="#i-arrow"></use></svg></Link> <Link href="/contact" className="btn btn-ghost btn-lg">Ask a Question</Link></div>
+      <section className="hc-cta" aria-labelledby="ctaTitle">
+        <div className="container">
+          <div className="hc-box reveal">
+            <div className="hc-copy">
+              <p className="hc-kicker">New batch · 26 December</p>
+              <h2 id="ctaTitle">Ready to start learning with us?</h2>
+              <p className="hc-lead">Register online for Scratch Programming or Computer Basics, or message us on WhatsApp if you&apos;d like to ask something first.</p>
+              <div className="hc-ctas">
+                <Link href="/enroll" className="btn btn-accent btn-lg">Enroll Now <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
+                <Link href="/contact" className="btn hc-ghost btn-lg">Ask a Question</Link>
+              </div>
+            </div>
+            <div className="hc-stage" aria-hidden="true">
+              <div className="hc-scene">
+                <span className="hc-block hc-b1"><svg><use href="#i-flag" /></svg> when clicked</span>
+                <span className="hc-block hc-b2">move 10 steps</span>
+                <span className="hc-block hc-b3">repeat 10</span>
+                <span className="hc-star hc-s1"><svg><use href="#i-star-fill" /></svg></span>
+                <span className="hc-star hc-s2"><svg><use href="#i-star-fill" /></svg></span>
+                <div className="hc-platform"><i /></div>
+                <div className="hc-cat">
+                  <span className="hc-bubble">Let&apos;s code!</span>
+                  <img src="/images/scratch-cat.webp" alt="" width="320" height="320" loading="lazy" />
+                </div>
+                <span className="hc-shadow" />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </PageShell>
