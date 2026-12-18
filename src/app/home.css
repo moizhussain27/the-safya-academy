@@ -380,3 +380,11 @@
   .home-courses .cc-media > img, .home-courses .cc-media > .cc-seats { grid-area: 1 / 1; }
   .home-courses .cc-media > .cc-seats { position: relative; right: auto; bottom: auto; justify-self: end; align-self: end; margin: 0 -14px -22px 0; }
 }
+
+/* When the navbar slides away, pinned course cards and heading move up to the
+   top of the screen instead of leaving an empty strip. */
+@media (min-width: 1000px) and (min-height: 700px) {
+  .home-courses .cc-card, .home-courses .section-head { transition: top .4s var(--ease); }
+  .nav-hidden .home-courses .cc-card { top: 0; height: 100svh; }
+  .nav-hidden .home-courses .section-head { top: 20px; }
+}

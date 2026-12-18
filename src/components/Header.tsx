@@ -26,16 +26,30 @@ export default function Header({
   cta?: HeaderCta;
 }) {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    /* Hide the navbar while scrolling down, bring it back on any scroll up. */
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      if (y < 120) setHidden(false);
+      else if (y > lastY + 6) setHidden(true);
+      else if (y < lastY - 6) setHidden(false);
+      if (Math.abs(y - lastY) > 6) lastY = y;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("nav-hidden", hidden && !open);
+  }, [hidden, open]);
 
   useEffect(() => {
     if (!open) return;
@@ -54,7 +68,7 @@ export default function Header({
   }, [open]);
 
   return (
-    <header className={`site-header${scrolled ? " scrolled" : ""}`} id="siteHeader">
+    <header className={`site-header${scrolled ? " scrolled" : ""}${hidden && !open ? " is-hidden" : ""}`} id="siteHeader">
       <div className="container header-inner">
         <Link href="/" className="brand" aria-label="The Safya Academy — Home">
           <span className="brand-badge" aria-hidden="true">

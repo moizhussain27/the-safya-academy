@@ -133,8 +133,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid transparent;
-  transition: border-color .3s, box-shadow .3s;
+  transition: border-color .3s, box-shadow .3s, transform .4s var(--ease);
 }
+.site-header.is-hidden { transform: translateY(-100%); }
 .site-header.scrolled { border-color: var(--line); box-shadow: 0 6px 24px -18px rgba(15,27,61,.35); }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 
@@ -945,14 +946,14 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
 /* =========================================================
    FOOTER
    ========================================================= */
-.site-footer { position: relative; background: radial-gradient(90% 60% at 50% 0%, rgba(255,255,255,.16), transparent 70%), linear-gradient(180deg, #1D5BF0 0%, #1749C7 100%); color: rgba(255,255,255,.82); padding: clamp(28px, 4vw, 48px) 0 0; margin-top: clamp(40px, 6vw, 80px); overflow: hidden; }
+.site-footer { display: flex; flex-direction: column; min-height: 100svh; position: relative; background: radial-gradient(90% 60% at 50% 0%, rgba(255,255,255,.16), transparent 70%), linear-gradient(180deg, #1D5BF0 0%, #1749C7 100%); color: rgba(255,255,255,.82); padding: clamp(28px, 4vw, 48px) 0 0; margin-top: clamp(40px, 6vw, 80px); overflow: hidden; }
 /* Big wordmark across the top of the footer: thin, low-opacity outline
    letters. On hover a soft spotlight follows the cursor and fills the
    letters beneath it (position set by FooterMark). */
 .f-mark {
   --mx: 50%; --my: 50%; --spot: 0px;
   display: flex; justify-content: center; white-space: nowrap;
-  padding: 0 2vw; margin-bottom: clamp(28px, 5vw, 72px);
+  flex: 1; align-items: center; padding: 0 2vw; margin-bottom: clamp(28px, 5vw, 72px);
   font-family: var(--font-display); font-weight: 800; font-size: 10.6vw; line-height: .9; letter-spacing: -.06em; word-spacing: .08em;
   user-select: none;
 }
