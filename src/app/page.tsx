@@ -176,13 +176,13 @@ export default function HomePage() {
                 </tr>
                 <tr>
                   <th scope="row">Class Days</th>
-                  <td>Saturday &amp; Sunday (1 hour/class)</td>
-                  <td>Tuesday &amp; Thursday (1 hour/class)</td>
+                  <td>Saturday &amp; Sunday</td>
+                  <td>Tuesday &amp; Thursday</td>
                 </tr>
                 <tr>
                   <th scope="row">Available Batches</th>
-                  <td>3:00 PM – 4:00 PM or 8:00 PM – 9:00 PM</td>
-                  <td>Batch 1: 3:00 PM – 4:00 PM · Batch 2: 8:00 PM – 9:00 PM</td>
+                  <td>Slot 1: 3:00 PM – 4:00 PM · Slot 2: 8:00 PM – 9:00 PM</td>
+                  <td>Slot 1: 3:00 PM – 4:00 PM · Slot 2: 8:00 PM – 9:00 PM</td>
                 </tr>
                 <tr>
                   <th scope="row">Monthly Fee</th>
@@ -191,8 +191,8 @@ export default function HomePage() {
                 </tr>
                 <tr>
                   <th scope="row">One-Time Fee</th>
-                  <td><s data-early-bird-only="" data-price-course="scratch" data-price-plan="onetime" data-price-part="regular">Rs. 15,000</s> <b data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 10,000</b> (all 4 months)</td>
-                  <td><s data-early-bird-only="" data-price-course="computer-basics" data-price-plan="onetime" data-price-part="regular">Rs. 6,000</s> <b data-price-course="computer-basics" data-price-plan="onetime" data-price-part="active">Rs. 5,500</b> (2 months)</td>
+                  <td><s data-early-bird-only="" data-price-course="scratch" data-price-plan="onetime" data-price-part="regular">Rs. 15,000</s> <b data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 10,000</b></td>
+                  <td><s data-early-bird-only="" data-price-course="computer-basics" data-price-plan="onetime" data-price-part="regular">Rs. 6,000</s> <b data-price-course="computer-basics" data-price-plan="onetime" data-price-part="active">Rs. 5,500</b></td>
                 </tr>
               </tbody>
             </table>
