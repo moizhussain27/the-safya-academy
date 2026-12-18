@@ -7,9 +7,11 @@
    WhatsApp registration message.
    ========================================================= */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { SAFYA_CONFIG, WA_NUMBER } from "@/lib/config";
+import { useRouter } from "next/navigation";
+import { SAFYA_CONFIG } from "@/lib/config";
+import { DONE_KEY } from "./RegistrationDone";
 import {
-  formatPKR, getAllCourses, getBatch, getCourse, getKarachiTimestamp, getPlanPricing, type PlanId,
+  formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, type PlanId,
 } from "@/lib/courses";
 import { useEarlyBird } from "@/lib/useEarlyBird";
 import { FIELD_ORDER as ORDER, fieldError, type FieldName, type TextField } from "@/lib/registration";
@@ -52,7 +54,7 @@ function copyText(text: string): Promise<void> {
 export default function EnrollForm() {
   const { now } = useEarlyBird();
   const formRef = useRef<HTMLFormElement>(null);
-  const resultRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
   const receiptInputRef = useRef<HTMLInputElement>(null);
   const uploadIdRef = useRef(0);
 
@@ -74,12 +76,9 @@ export default function EnrollForm() {
     } : null);
   };
   useEffect(() => () => { if (previewRef.current) URL.revokeObjectURL(previewRef.current); }, []);
-  // reference set = saved in the database; empty = WhatsApp-only fallback.
-  const [result, setResult] = useState<{ message: string; url: string; reference: string } | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [honeypot, setHoneypot] = useState("");
-  const [copyLabel, setCopyLabel] = useState("Copy details");
   const [epCopyLabel, setEpCopyLabel] = useState("Copy number");
 
   /* ---------- Initialize from URL query (?course=&batch=&plan=) ---------- */
@@ -237,56 +236,6 @@ export default function EnrollForm() {
     }
   }
 
-  /* ---------- WhatsApp message ---------- */
-  function buildMessage(reference = ""): string {
-    const submittedAt = new Date();
-    const b = getBatch(courseId, batchId)!;
-    const p = getPlanPricing(courseId, planId, submittedAt)!; // re-evaluated at the exact submission instant
-    const r = {
-      courseName: course.name,
-      courseDuration: course.duration,
-      studentName: values.studentName.trim().replace(/\s+/g, " "),
-      studentAge: values.studentAge.trim(),
-      parentName: values.parentName.trim().replace(/\s+/g, " "),
-      whatsapp: values.whatsapp.trim(),
-      email: values.email.trim(),
-    };
-    const lines = reference ? [
-      "Hello The Safya Academy!",
-      "I just registered on your website. My reference is *" + reference + "*.",
-      "",
-      "*Course:* " + r.courseName + " (" + r.courseDuration + ")",
-      "*Student Name:* " + r.studentName,
-    ] : [
-      "Hello The Safya Academy!",
-      "I would like to register for *" + r.courseName + "*.",
-      "",
-      "*Course:* " + r.courseName + " (" + r.courseDuration + ")",
-      "*Course ID:* " + course.id,
-      "*Class Time:* " + b.label + " — " + b.time,
-      "*Class Schedule:* " + b.days,
-      "*Payment Plan:* " + p.planName,
-      "*Pricing Tier:* " + p.pricingTier,
-      "*Applicable Fee:* " + p.formattedActive + " " + p.periodLabel,
-      "",
-      "*Student Name:* " + r.studentName,
-      "*Student Age:* " + r.studentAge,
-    ];
-    if (r.parentName) lines.push("*Father/Guardian:* " + r.parentName);
-    if (reference) return lines.join("\n");
-    lines.push(
-      "*WhatsApp:* " + r.whatsapp,
-      "*Email:* " + r.email,
-      "*Easypaisa Account:* " + (EASYPAISA.title || "") + " (" + (EASYPAISA.accountNumber || "") + ")",
-      "*Payment Screenshot:* " + receipt.url,
-      "*Registration Time:* " + getKarachiTimestamp(submittedAt),
-      "*Status:* Pending Payment Verification",
-      "",
-      "Please verify my payment and confirm the seat. Thank you!",
-    );
-    return lines.join("\n");
-  }
-
   function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     const nextErrors: Partial<Record<FieldName, string>> = {};
@@ -320,16 +269,8 @@ export default function EnrollForm() {
     void save();
   }
 
-  /** WhatsApp-only route, used when the database is not set up. */
-  function sendViaWhatsApp() {
-    const message = buildMessage();
-    const url = WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}` : "";
-    setSubmitError("");
-    setResult({ message, url, reference: "" });
-    if (url) window.open(url, "_blank", "noopener");
-  }
-
   async function save() {
+    let leaving = false;
     setSubmitting(true);
     setSubmitError("");
     try {
@@ -343,14 +284,17 @@ export default function EnrollForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok && data.reference) {
-        const reference = String(data.reference);
-        const message = buildMessage(reference);
-        const url = WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}` : "";
-        setResult({ message: reference, url, reference });
-        return;
-      }
-      if (res.status === 503 && data.error === "not_configured") {
-        sendViaWhatsApp();
+        const c = getCourse(courseId);
+        try {
+          sessionStorage.setItem(DONE_KEY, JSON.stringify({
+            reference: String(data.reference),
+            studentName: values.studentName.trim().replace(/\s+/g, " "),
+            courseName: c ? c.name : "",
+            whatsapp: values.whatsapp.trim(),
+          }));
+        } catch { /* storage blocked: the page shows a general message */ }
+        leaving = true; // keep the button busy until the new page shows
+        router.push("/enroll/success");
         return;
       }
       if (res.status === 422 && data.fields) {
@@ -364,20 +308,13 @@ export default function EnrollForm() {
       }
       setSubmitError(res.status === 429
         ? "Too many attempts. Please wait a few minutes and try again."
-        : "We couldn’t save your registration right now. Please try again in a moment.");
+        : "We couldn’t submit your registration right now. Please try again in a moment.");
     } catch {
       setSubmitError("Connection problem. Check your internet and try again.");
     } finally {
-      setSubmitting(false);
+      if (!leaving) setSubmitting(false);
     }
   }
-
-  useEffect(() => {
-    if (!result || !resultRef.current) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    resultRef.current.focus({ preventScroll: true });
-    resultRef.current.closest(".form-card")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-  }, [result]);
 
   /* ---------- Derived summary ---------- */
   const summaryNote = pricing
@@ -446,7 +383,7 @@ export default function EnrollForm() {
 
       {/* Right Column: Unified Multi-Course Form */}
       <div className="form-card">
-        <form id="enrollForm" ref={formRef} noValidate aria-describedby="formIntro" onSubmit={onSubmit} hidden={!!result}>
+        <form id="enrollForm" ref={formRef} noValidate aria-describedby="formIntro" onSubmit={onSubmit}>
           <p id="formIntro" className="form-intro">Select your course first — class times and fees update automatically.</p>
 
           {/* 1. Course */}
@@ -664,86 +601,11 @@ export default function EnrollForm() {
           {submitError ? (
             <div className="submit-error" role="alert">
               <p>{submitError}</p>
-              <button type="button" className="link-btn" onClick={sendViaWhatsApp}>Send on WhatsApp instead</button>
             </div>
           ) : null}
-          <p className="form-foot">Your details go securely to The Safya Academy. We confirm your seat on WhatsApp after checking the payment.</p>
+          <p className="form-foot">Your details go securely to The Safya Academy. After checking the payment, we send your seat confirmation on WhatsApp.</p>
         </form>
 
-        {/* Result panel */}
-        <div className={`form-result${result && !result.url ? " warn" : ""}`} id="formResult" hidden={!result} tabIndex={-1} aria-live="polite" ref={resultRef}>
-          <div className="result-ico" aria-hidden="true"><svg><use href="#i-check" /></svg></div>
-          {result?.reference ? (
-            <>
-              <h3 id="resultTitle">Registration received!</h3>
-              <p id="resultText">Thank you. We have saved <b>{values.studentName.trim()}</b>’s registration for <b>{course.name}</b>. Our team will check your payment and confirm the seat on your WhatsApp number <b>{values.whatsapp.trim()}</b>.</p>
-              <div className="result-ref">
-                <small>Your reference</small>
-                <b id="resultRef">{result.reference}</b>
-              </div>
-              <div className="result-actions">
-                <button
-                  type="button" className="btn btn-primary" id="resultCopyBtn"
-                  onClick={() => {
-                    copyText(result.reference).then(
-                      () => { setCopyLabel("Copied!"); window.setTimeout(() => setCopyLabel("Copy reference"), 2000); },
-                      () => setCopyLabel("Select the text to copy"),
-                    );
-                  }}
-                >
-                  <svg className="btn-ico"><use href="#i-copy" /></svg> <span>{copyLabel === "Copy details" ? "Copy reference" : copyLabel}</span>
-                </button>
-                {result.url ? (
-                  <a className="btn btn-ghost" id="resultWaBtn" href={result.url} target="_blank" rel="noopener"><svg className="btn-ico"><use href="#i-whatsapp" /></svg> Questions? WhatsApp us</a>
-                ) : null}
-              </div>
-            </>
-          ) : (
-            <>
-              {result?.url ? (
-                <>
-                  <h3 id="resultTitle">Almost done — send your registration</h3>
-                  <p id="resultText">We opened WhatsApp with your registration summary. Press <b>Send</b> in WhatsApp so our team can verify your payment and confirm your seat. If WhatsApp did not open, use the button below.</p>
-                </>
-              ) : (
-                <>
-                  <h3 id="resultTitle">Your registration summary is ready</h3>
-                  <p id="resultText">WhatsApp is not connected yet, so this registration has NOT been sent. Please copy your summary below and send it to The Safya Academy directly.</p>
-                </>
-              )}
-              <pre className="result-msg" id="resultMsg">{result?.message}</pre>
-              <div className="result-actions">
-                {result?.url ? (
-                  <a className="btn btn-primary" id="resultWaBtn" href={result.url} target="_blank" rel="noopener"><svg className="btn-ico"><use href="#i-whatsapp" /></svg> Open WhatsApp</a>
-                ) : null}
-                <button
-                  type="button" className="btn btn-ghost" id="resultCopyBtn"
-                  onClick={() => {
-                    copyText(result?.message || "").then(
-                      () => { setCopyLabel("Copied!"); window.setTimeout(() => setCopyLabel("Copy details"), 2000); },
-                      () => setCopyLabel("Select the text to copy"),
-                    );
-                  }}
-                >
-                  <svg className="btn-ico"><use href="#i-copy" /></svg> <span>{copyLabel}</span>
-                </button>
-              </div>
-            </>
-          )}
-          <button
-            type="button" className="link-btn" id="resultEditBtn"
-            onClick={() => {
-              if (result?.reference) {
-                setValues({ ...values, studentName: "", studentAge: "" });
-                clearReceipt();
-              }
-              setResult(null);
-              window.setTimeout(() => document.getElementById("studentName")?.focus(), 0);
-            }}
-          >
-            {result?.reference ? "+ Register another student" : "← Edit details"}
-          </button>
-        </div>
       </div>
     </div>
   );

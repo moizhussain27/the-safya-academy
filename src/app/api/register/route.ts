@@ -40,8 +40,8 @@ export async function POST(request: Request) {
   const key = clean(process.env.SUPABASE_SERVICE_ROLE_KEY);
   if (!url || !key) return fail(503, "not_configured");
   // Say which setting is wrong (never its value) so it can be fixed quickly.
-  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)) {
-    console.error("register: SUPABASE_URL is not in the form https://<project>.supabase.co");
+  if (!/^(https:\/\/[a-z0-9.-]+|http:\/\/(localhost|127\.0\.0\.1))(:\d+)?$/i.test(url)) {
+    console.error("register: SUPABASE_URL is not a plain https://<project>.supabase.co address");
     return fail(502, "bad_url_setting");
   }
   if (!/^[\x21-\x7e]+$/.test(key)) {
