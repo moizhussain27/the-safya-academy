@@ -37,3 +37,6 @@ create index if not exists registrations_status_idx on public.registrations (sta
 alter table public.registrations enable row level security;
 -- No policies on purpose: anon / authenticated roles get no access.
 revoke all on public.registrations from anon, authenticated;
+-- New projects do not grant table access automatically: the website's
+-- server key (service_role) needs it explicitly.
+grant select, insert, update, delete on public.registrations to service_role;
