@@ -709,7 +709,7 @@ export default function EnrollForm() {
               </div>
               {pricing ? <small className="er-receipt-per">{pricing.periodLabel} · {payLine}</small> : null}
             </div>
-            <p className="er-receipt-foot">🔒 Secure registration · seat confirmed on WhatsApp</p>
+            <p className="er-receipt-foot">🔒 Secure registration · Seat confirmation via WhatsApp</p>
           </aside>
         </div>
       </section>
