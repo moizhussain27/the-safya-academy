@@ -322,17 +322,11 @@
   }
   /* The next course slides up like a sheet with rounded top corners. */
   .home-courses .cc-card { border-radius: 40px 40px 0 0; z-index: 1; }
-  /* The section heading holds the screen first; the Scratch course then slides
-     up over it, and Computer Basics slides up over Scratch. Pure CSS sticky,
-     so it scrolls at native speed with no JavaScript. */
-  .home-courses.section { padding-top: 0; }
-  .home-courses .section-head {
-    position: sticky; top: var(--header-h); z-index: 0;
-    height: calc(100svh - var(--header-h)); margin: 0 auto;
-    display: flex; flex-direction: column; justify-content: center; align-items: center;
-  }
-  .home-courses .section-head h2 { font-size: clamp(2.6rem, 5vw, 4.4rem); letter-spacing: -.03em; }
-  .home-courses .section-head .section-sub { font-size: 1.15rem; max-width: 560px; }
+  /* The heading stays its normal size and holds just under the header while
+     the Scratch course slides up over it; Computer Basics then slides up over
+     Scratch. Pure CSS sticky, so it moves at native scroll speed. */
+  .home-courses .section-head { position: sticky; top: calc(var(--header-h) + 24px); z-index: 0; }
+  .home-courses .cc-grid { position: relative; z-index: 1; }
   .home-courses .cc-card + .cc-card { margin-top: 32vh; }
   /* Room after the last course so it also settles in place before the page moves on. */
   .home-courses .cc-grid::after { content: ""; display: block; height: 24vh; }
