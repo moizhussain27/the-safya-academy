@@ -275,3 +275,12 @@
   .hc-grid { grid-template-columns: 1fr; }
   .hc-visual { max-width: 460px; width: 100%; margin: 0 auto; }
 }
+
+/* Early Bird saving on each fee box */
+.cc-eb { justify-self: start; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; padding: 4px 10px; border-radius: 99px; background: var(--orange); color: var(--ink); font-size: .78rem; font-weight: 800; letter-spacing: .01em; white-space: nowrap; }
+.cc-eb b { font-weight: 800; }
+.cc-eb::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .cc-eb::before { animation: ccEbBlink 1.4s ease-in-out infinite; }
+}
+@keyframes ccEbBlink { 50% { opacity: .25; } }
