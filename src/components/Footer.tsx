@@ -11,7 +11,7 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="f-mark" aria-hidden="true">
-        {"Safya".split("").map((ch, i) => <span key={i}>{ch}</span>)}
+        {"The Safya Academy".split("").map((ch, i) => (ch === " " ? <i key={i}> </i> : <span key={i}>{ch}</span>))}
       </div>
       <div className="container footer-grid">
         <div className="f-brand">
