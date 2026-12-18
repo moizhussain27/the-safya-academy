@@ -95,15 +95,6 @@ export default function EnrollForm() {
   const pricingNow = now ?? new Date("2026-12-01T12:00:00+05:00");
   const pricing = getPlanPricing(courseId, planId, pricingNow);
 
-  const isParentRequired = useCallback(
-    (age: string = values.studentAge) => {
-      if (course.enrollment.parentAlwaysRequired) return true;
-      const n = parseInt(age.trim(), 10);
-      return !isNaN(n) && n < course.enrollment.parentRequiredUnderAge;
-    },
-    [course, values.studentAge],
-  );
-
   /* ---------- Validation (same rules as before) ---------- */
   const validate = useCallback(
     (name: FieldName, vals = values, cId = courseId, bId = batchId, pId: string = planId): string => {
@@ -129,10 +120,10 @@ export default function EnrollForm() {
         case "parentName": {
           const v = vals.parentName.trim();
           if (!v) {
-            if (!c) return "Please enter the parent or guardian’s name.";
+            if (!c) return "Please enter the father’s or guardian’s name.";
             const n = parseInt(vals.studentAge.trim(), 10);
             const req = c.enrollment.parentAlwaysRequired || (!isNaN(n) && n < c.enrollment.parentRequiredUnderAge);
-            return req ? "Please enter the parent or guardian’s name." : "";
+            return req ? "Please enter the father’s or guardian’s name." : "";
           }
           if (!NAME_RE.test(v)) return "Please enter a valid name (letters only).";
           return "";
@@ -280,7 +271,7 @@ export default function EnrollForm() {
       "*Student Name:* " + r.studentName,
       "*Student Age:* " + r.studentAge,
     ];
-    if (r.parentName) lines.push("*Parent/Guardian:* " + r.parentName);
+    if (r.parentName) lines.push("*Father/Guardian:* " + r.parentName);
     lines.push(
       "*WhatsApp:* " + r.whatsapp,
       "*Email:* " + r.email,
@@ -353,7 +344,6 @@ export default function EnrollForm() {
       ].filter(Boolean).join(" ")
     : "Select a course and payment plan to see the applicable fee.";
 
-  const parentReq = isParentRequired();
   const courses = useMemo(() => getAllCourses(), []);
 
   const err = (name: FieldName) => (
@@ -467,15 +457,18 @@ export default function EnrollForm() {
                       type="radio" name="paymentPlan" value={pid} checked={planId === pid} required
                       onChange={() => { setPlanId(pid); setFieldError("paymentPlan", ""); }}
                     />
-                    <span className="pick-card">
+                    <span className="pick-card plan-card">
                       <span className="pick-copy">
+                        {p.isEarlyBird && p.savingsFromEarlyBird > 0 && (
+                          <span className="plan-eb">Early Bird · Save {formatPKR(p.savingsFromEarlyBird)}{pid === "monthly" ? " / month" : ""}</span>
+                        )}
                         <b>{p.planName}</b>
                         <span className="pick-price">
                           <strong>{p.formattedActive}</strong> <small>{p.periodLabel}</small>
                           {p.isEarlyBird && p.regularAmount > p.activeAmount && <s>{p.formattedRegular}</s>}
                         </span>
                         {p.bundleSavings > 0
-                          ? <span className="pick-save">Save {formatPKR(p.bundleSavings)} vs monthly</span>
+                          ? <span className="pick-save">{formatPKR(p.bundleSavings)} less than paying monthly</span>
                           : <span className="pick-sub">{p.courseMonths} payments · {formatPKR(p.courseTotal)} total</span>}
                       </span>
                       <span className="pick-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" /></svg></span>
@@ -491,7 +484,7 @@ export default function EnrollForm() {
           <div className="field-row" style={{ marginTop: 14 }}>
             <div className="field">
               <label htmlFor="studentName">Student Name</label>
-              <input {...textProps("studentName")} type="text" autoComplete="off" placeholder="e.g. Ali Ahmed" required minLength={2} />
+              <input {...textProps("studentName")} type="text" autoComplete="off" placeholder="Enter your full name" required minLength={2} />
               {err("studentName")}
             </div>
             <div className="field field-age">
@@ -506,15 +499,9 @@ export default function EnrollForm() {
 
           <div className="field">
             <label htmlFor="parentName">
-              Parent / Guardian Name{" "}
-              <span id="parentReqLabel" style={{ color: "var(--muted)", fontWeight: 500 }}>{parentReq ? "(Required)" : "(Optional for ages 16+)"}</span>
+              Father&apos;s / Guardian Name
             </label>
-            <p className="field-hint" id="parentHint">
-              {course.enrollment.parentAlwaysRequired
-                ? "Required for Scratch Programming (ages 7–15)."
-                : "Required for students under 16; optional for older learners."}
-            </p>
-            <input {...textProps("parentName")} type="text" autoComplete="name" placeholder="e.g. Ayesha Khan" />
+            <input {...textProps("parentName")} type="text" autoComplete="name" placeholder="Enter Father's Name" required />
             {err("parentName")}
           </div>
 
@@ -546,8 +533,14 @@ export default function EnrollForm() {
               </button>
             </div>
             <div className="fee-transfer-banner">
-              <span>Applicable fee to transfer:</span>
-              <strong id="transferAmount">{pricing ? `${pricing.formattedActive} (${pricing.pricingTier})` : "Select a plan"}</strong>
+              <span className="ftb-label">Amount to transfer{pricing?.planId === "monthly" ? " (first month)" : ""}</span>
+              <span className="ftb-amount">
+                <strong id="transferAmount">{pricing ? pricing.formattedActive : "Select a plan"}</strong>
+                {pricing?.isEarlyBird && pricing.savingsFromEarlyBird > 0 && <s>{pricing.formattedRegular}</s>}
+              </span>
+              {pricing?.isEarlyBird && pricing.savingsFromEarlyBird > 0 && (
+                <span className="ftb-save">Early Bird price · you save {formatPKR(pricing.savingsFromEarlyBird)}{pricing.planId === "monthly" ? " every month" : ""}</span>
+              )}
             </div>
             <div className="account-details">
               <div><span>Account title</span><b id="easypaisaTitle">{EASYPAISA.title}</b></div>

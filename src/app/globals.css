@@ -869,6 +869,13 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
 .choice.pick .pick-copy *, .choice.pick .pick-price * { padding: 0; border: 0; background: none; box-shadow: none; }
 .choice.pick .pick-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin-top: 2px; }
 .pick-price strong { font-family: var(--font-display); font-size: 1.12rem; color: var(--blue); }
+/* Payment plan cards: bigger price, Early Bird saving on top. */
+.choice.pick .plan-card { align-items: flex-start; padding: 16px 44px 16px 16px; }
+.choice.pick .plan-card .pick-price strong { font-size: clamp(1.5rem, 3.4vw, 1.8rem); color: var(--ink); letter-spacing: -.02em; line-height: 1.1; }
+.choice.pick .plan-card .pick-price small { color: var(--muted); }
+.choice.pick .plan-card .pick-price s { flex-basis: auto; font-size: .92rem; font-weight: 600; }
+.choice.pick .plan-card .plan-eb { justify-self: start; margin-bottom: 6px; padding: 4px 10px; border-radius: 99px; background: var(--orange); color: var(--ink); font-size: .74rem; font-weight: 800; letter-spacing: .02em; }
+.choice.pick input:checked + .plan-card .pick-price strong { color: var(--blue); }
 .pick-price small { font-size: .84rem; }
 .pick-price s { flex-basis: 100%; font-size: .8rem; color: #8A97B5; }
 .choice.pick .pick-save { justify-self: start; margin-top: 4px; padding: 3px 9px; border-radius: 99px; background: #E3F6E6; color: #1E7A34; font-size: .76rem; font-weight: 700; }
@@ -1742,19 +1749,15 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
   line-height: 1.45;
 }
 .fee-transfer-banner {
-  margin-bottom: 12px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: #fff;
-  border: 1px solid #C6EBD6;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px 12px;
-  font-size: .92rem;
+  margin-bottom: 12px; padding: 16px 18px; border-radius: 14px;
+  background: #fff; border: 1.5px solid #9EDDBA;
+  display: grid; gap: 4px;
 }
-.fee-transfer-banner strong { font-family: var(--font-display); font-size: 1.15rem; color: #127B43; }
+.ftb-label { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ftb-amount { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.ftb-amount strong { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; color: #0F7A3F; }
+.ftb-amount s { color: #8A97B5; font-weight: 600; font-size: 1.05rem; }
+.ftb-save { justify-self: start; margin-top: 4px; padding: 5px 11px; border-radius: 99px; background: #E3F6E6; color: #1E7A34; font-size: .84rem; font-weight: 700; }
 .field-hint {
   font-size: .82rem;
   color: var(--muted);
