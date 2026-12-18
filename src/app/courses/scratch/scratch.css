@@ -709,3 +709,45 @@ html { scroll-padding-top: calc(var(--header-h) + 72px); }
   .sx-lp-text { font-size: .88rem; }
 }
 @media (max-width: 640px) { .sx-live-grid { --lp-g: 16px; } }
+
+/* ===== Roadmap: scroll-driven (wide screens) ===== */
+.sx-rm-scroller.is-scroll .sx-rm { position: sticky; }
+.sx-rm-scroller.is-scroll .sx-rm-tabs { margin-bottom: 14px; }
+.sx-rm-scroller.is-scroll .sx-rm-month-head { margin-bottom: 10px; font-size: .92rem; }
+.sx-rm-scroller.is-scroll .sx-rm-panel { padding: 22px 28px; }
+.sx-rm-scroller.is-scroll .sx-rm-detail { margin-top: 16px; padding-top: 16px; }
+.sx-rm-hint { margin: 12px 0 0; text-align: center; font-size: .82rem; font-weight: 600; color: var(--muted); }
+.sx-rm-hint::after { content: " ↓"; display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .sx-rm-hint::after { animation: rmHint 1.4s ease-in-out infinite; }
+}
+@keyframes rmHint { 50% { transform: translateY(3px); } }
+
+/* ===== Roadmap: timeline (phones, short screens) ===== */
+.sx-tl { list-style: none; margin: 0 auto; padding: 0 0 0 0; max-width: 720px; display: grid; gap: 22px; position: relative; }
+.sx-tl::before { content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 3px; border-radius: 3px; background: linear-gradient(var(--blue), var(--orange)); opacity: .35; }
+.sx-tl-month { position: relative; padding-left: 58px; display: grid; gap: 12px; }
+.sx-tl-badge { position: absolute; left: 0; top: 0; width: 45px; height: 45px; border-radius: 14px; display: grid; place-items: center; background: var(--blue); color: #fff; font-family: var(--font-display); font-weight: 800; box-shadow: 0 0 0 5px var(--sky-100); }
+.sx-tl-month:last-child .sx-tl-badge { background: var(--orange); color: var(--ink); box-shadow: 0 0 0 5px #FFF1E3; }
+.sx-tl-head small { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+.sx-tl-head h3 { font-size: 1.3rem; margin-top: 2px; }
+.sx-tl-head p { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+.sx-tl-mod { padding: 16px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--line), var(--shadow-sm); display: grid; gap: 10px; }
+.sx-tl-mod.is-final { box-shadow: 0 0 0 2px var(--orange), var(--shadow-sm); }
+.sx-tl-mod-top { display: flex; gap: 12px; align-items: center; }
+.sx-tl-mod-top small { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sx-tl-mod-top h4 { margin: 2px 0 0; font-family: var(--font-display); font-size: 1.08rem; color: var(--ink); line-height: 1.25; }
+.sx-tl-mod.is-final .sx-rm-mod-ico { background: var(--orange); color: var(--ink); }
+.sx-tl-detail { margin: 0; font-size: .92rem; line-height: 1.5; color: var(--ink-2); }
+.sx-tl-mod .sx-rm-learn { margin: 0; }
+.sx-tl-mod .sx-rm-build { margin: 0; }
+/* Fit the pinned roadmap on common laptop screens. */
+.sx-rm-scroller.is-scroll .sx-rm-detail { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+@media (max-height: 980px) {
+  .sx-rm-scroller.is-scroll .sx-rm-tab-text b { display: none; }
+  .sx-rm-scroller.is-scroll .sx-rm-mod-text span { display: none; }
+}
+@media (max-height: 860px) {
+  .sx-rm-scroller.is-scroll .sx-rm-detail { grid-template-columns: 1fr; }
+  .sx-rm-scroller.is-scroll .sx-rm-detail > :first-child { display: none; }
+}
