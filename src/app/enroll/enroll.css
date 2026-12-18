@@ -199,14 +199,18 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
   border-radius: 22px; overflow: hidden; margin-bottom: 22px;
   background: #fff; box-shadow: 0 0 0 1.5px #BFE8CF, 0 24px 44px -30px rgba(11, 122, 67, .55);
 }
-.er-pay-head {
-  position: relative; padding: 18px 20px 20px; color: #fff;
-  background: radial-gradient(240px 140px at 90% 0%, rgba(255, 255, 255, .22), transparent 70%), linear-gradient(135deg, #0F8A4C, #0B6B3B);
+.er-pay-brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #E3F3EA; }
+.er-pay-brand img { display: block; height: 26px; width: auto; }
+.er-pay-brand span { font-size: .78rem; font-weight: 700; color: var(--muted); }
+.er-pay-due {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 18px 20px; background: linear-gradient(180deg, #F3FBF6, #fff);
 }
-.er-pay-badge { display: inline-block; padding: 4px 11px; border-radius: 99px; background: rgba(255, 255, 255, .18); font-size: .76rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-.er-pay-head h2 { margin-top: 10px; color: #fff; font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -.03em; }
-.er-pay-head small { color: #D6F5E3; font-weight: 600; }
-.er-pay-acc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; padding: 16px 20px; border-bottom: 1px dashed #CDEBD9; }
+.er-pay-due h2 { font-family: var(--font-body); font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #0B6B3B; }
+.er-pay-amount { margin: 2px 0 0; font-family: var(--font-display); font-size: clamp(2rem, 5vw, 2.6rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; color: var(--ink); font-variant-numeric: tabular-nums; }
+.er-pay-for { margin: 4px 0 0; font-size: .88rem; font-weight: 600; color: var(--muted); }
+.er-pay-eb { padding: 5px 10px; border-radius: 99px; background: #E5F6EC; color: #0B6B3B; font-size: .76rem; font-weight: 800; }
+.er-pay-acc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; padding: 16px 20px; border-top: 1px dashed #CDEBD9; border-bottom: 1px dashed #CDEBD9; }
 .er-pay-acc span { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .er-pay-acc b { display: block; margin-top: 2px; font-size: 1.08rem; color: var(--ink); white-space: nowrap; }
 .er-pay-num { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: end; }

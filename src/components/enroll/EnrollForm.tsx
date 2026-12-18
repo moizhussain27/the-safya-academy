@@ -568,10 +568,21 @@ export default function EnrollForm() {
               {/* ===== Step 3: Easypaisa + screenshot ===== */}
               <div className="er-step" hidden={step !== 3}>
                 <section className="er-pay" aria-labelledby="easypaisaHeading">
-                  <div className="er-pay-head">
-                    <span className="er-pay-badge">Easypaisa</span>
-                    <h2 id="easypaisaHeading">Send {pricing ? pricing.formattedActive : "the fee"}</h2>
-                    <small>{pricing?.planId === "monthly" ? "First month's fee" : "Full course fee"}</small>
+                  <div className="er-pay-brand">
+                    <img src="/images/brand/easypaisa.svg" alt="easypaisa" width="124" height="29" />
+                    <span>Pay by mobile wallet</span>
+                  </div>
+                  <div className="er-pay-due">
+                    <div>
+                      <h2 id="easypaisaHeading">Amount due now</h2>
+                      <p className="er-pay-amount">{pricing ? pricing.formattedActive : "—"}</p>
+                      <p className="er-pay-for">
+                        {pricing?.planId === "monthly"
+                          ? `Month 1 of ${pricing.courseMonths} · Monthly plan`
+                          : pricing ? `Full ${pricing.courseMonths}-month course · One-time payment` : ""}
+                      </p>
+                    </div>
+                    {pricing?.isEarlyBird && <span className="er-pay-eb">Early Bird price applied</span>}
                   </div>
                   <div className="er-pay-acc">
                     <div><span>Account title</span><b id="easypaisaTitle">{EASYPAISA.title}</b></div>
