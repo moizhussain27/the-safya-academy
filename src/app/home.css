@@ -44,7 +44,7 @@
 /* ---------- Flagship Scratch ---------- */
 .home-flagship {
   position: relative; isolation: isolate; overflow: hidden;
-  padding: clamp(72px, 9vw, 128px) 0;
+  padding: clamp(72px, 9vw, 128px) 0 clamp(48px, 5vw, 72px);
   color: #fff;
   background: linear-gradient(160deg, #0B1F5C 0%, #123A9E 58%, #1749C7 100%);
 }
@@ -353,9 +353,12 @@
   /* Second course: image on the right. */
   .home-courses .cc-card.is-cb { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
   .home-courses .cc-card.is-cb .cc-media { order: 2; }
-  .home-courses .cc-body { justify-content: center; overflow: hidden; padding: clamp(32px, 4vw, 72px) clamp(32px, 5vw, 96px); }
+  .home-courses .cc-body { justify-content: flex-start; overflow: hidden; padding: clamp(32px, 4vw, 72px) clamp(32px, 5vw, 96px); }
   .home-courses .cc-body > * { max-width: 600px; }
-  .home-courses .cc-media { padding: clamp(40px, 5vw, 96px); }
+  .home-courses .cc-media { padding: clamp(40px, 5vw, 96px); place-items: start center; padding-top: clamp(80px, 7vw, 104px); }
+  /* Content starts at the top of the card (not centred in its full height),
+     so the course is readable as soon as the card edge comes into view. */
+  .home-courses .cc-body { padding-top: clamp(40px, 4vw, 64px); }
   .home-courses .cc-media img { max-width: 760px; }
   .home-courses .cc-badge { left: clamp(28px, 3vw, 56px); top: clamp(28px, 3vw, 48px); }
   .home-courses .cc-card h3 { font-size: clamp(2rem, 3.2vw, 2.8rem); }
