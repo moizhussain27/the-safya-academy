@@ -211,7 +211,7 @@ export default function ProjectShowcase() {
 
       <div className="proj-panels">
         {panel("game", "Platform Games", "Game",
-          <Window name="Pip’s Jump Adventure">
+          <Window name="Cat’s Jump Adventure">
             <div className="sw-stage">
               <svg viewBox="0 0 480 280" className="scene" role="img" aria-label="A platform game where a robot jumps over crates">
                 <rect width="480" height="280" fill="#CFE3FF" />
@@ -221,7 +221,7 @@ export default function ProjectShowcase() {
                 <rect y="226" width="480" height="8" fill="#5DB35A" />
                 <g className="crate"><rect x="0" y="194" width="32" height="32" rx="4" fill="#C98A4B" stroke="#9A6430" strokeWidth="3" /><path d="M4 198l24 24M28 198L4 222" stroke="#9A6430" strokeWidth="3" /></g>
                 <g className="coin-row"><use href="#i-star-fill" x="250" y="110" width="26" height="26" /><use href="#i-star-fill" x="300" y="110" width="26" height="26" /><use href="#i-star-fill" x="350" y="110" width="26" height="26" /></g>
-                <g className="jumper"><use href="#pip" x="80" y="160" width="56" height="66" /></g>
+                <g className="jumper"><use href="#cat" x="80" y="160" width="56" height="66" /></g>
               </svg>
               <span className="stage-hud">Lives ♥♥♥</span>
             </div>
@@ -245,7 +245,7 @@ export default function ProjectShowcase() {
                 <g className="twinkle"><circle cx="40" cy="40" r="2" fill="#fff" /><circle cx="120" cy="80" r="1.6" fill="#fff" /><circle cx="210" cy="30" r="2.2" fill="#fff" /><circle cx="420" cy="60" r="1.8" fill="#fff" /><circle cx="300" cy="100" r="1.4" fill="#fff" /><circle cx="460" cy="130" r="2" fill="#fff" /></g>
                 <circle cx="380" cy="70" r="34" fill="#FFE7A3" /><circle cx="368" cy="62" r="6" fill="#F1D27E" /><circle cx="392" cy="82" r="4" fill="#F1D27E" />
                 <ellipse cx="240" cy="290" rx="320" ry="70" fill="#3A4C86" />
-                <use href="#pip" x="110" y="160" width="62" height="74" />
+                <use href="#cat" x="110" y="160" width="62" height="74" />
                 <use href="#nova" x="300" y="166" width="62" height="70" />
                 <g className="bubble b1"><rect x="40" y="96" width="170" height="46" rx="14" fill="#fff" /><path d="M130 140l12 16 4-16z" fill="#fff" /><text x="125" y="125" textAnchor="middle" fontSize="15" fontFamily="var(--font-body), sans-serif" fontWeight="600" fill="#0F1B3D">Hi Nova! Where to?</text></g>
                 <g className="bubble b2"><rect x="250" y="100" width="190" height="46" rx="14" fill="#fff" /><path d="M320 144l12 16 4-16z" fill="#fff" /><text x="345" y="129" textAnchor="middle" fontSize="15" fontFamily="var(--font-body), sans-serif" fontWeight="600" fill="#0F1B3D">Let’s visit the moon!</text></g>
@@ -272,7 +272,7 @@ export default function ProjectShowcase() {
                 <rect x="70" y="70" width="320" height="140" rx="24" fill="none" stroke="#fff" strokeWidth="3" strokeDasharray="4 12" opacity=".8" />
                 <circle cx="230" cy="140" r="34" fill="#8FD07F" /><circle cx="214" cy="128" r="9" fill="#FF8A9B" /><circle cx="246" cy="136" r="9" fill="#FFC531" /><circle cx="228" cy="156" r="9" fill="#9F8CFF" />
                 <circle cx="440" cy="40" r="16" fill="#8FD07F" /><circle cx="30" cy="250" r="20" fill="#8FD07F" />
-                <g className="walker"><use href="#pip" x="-22" y="-28" width="44" height="52" /></g>
+                <g className="walker"><use href="#cat" x="-22" y="-28" width="44" height="52" /></g>
               </svg>
               <div className="keys" aria-hidden="true">
                 <span className="key k-up">↑</span>

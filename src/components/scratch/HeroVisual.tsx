@@ -30,7 +30,7 @@ export default function HeroVisual() {
     return () => { wrap.removeEventListener("mousemove", move); wrap.removeEventListener("mouseleave", leave); cancelAnimationFrame(raf); };
   }, []);
 
-  // Score ticks each time Pip reaches the star.
+  // Score ticks each time the cat reaches the star.
   const onStarAnim = () => {
     window.setTimeout(() => setScore((s) => (s >= 99 ? 1 : s + 1)), 1550);
   };
@@ -83,13 +83,13 @@ export default function HeroVisual() {
                 <g className="hero-star" onAnimationStart={onStarAnim} onAnimationIteration={onStarAnim}>
                   <use href="#i-star-fill" x="150" y="92" width="32" height="32" />
                 </g>
-                <g className="hero-pip"><use href="#pip" x="8" y="82" width="46" height="55" /></g>
+                <g className="hero-pip"><use href="#cat" x="8" y="82" width="46" height="55" /></g>
               </svg>
             </div>
             <div className="sprite-pane">
               <span className="sp-label">Sprites</span>
               <div className="sp-list">
-                <span className="sp active"><svg><use href="#pip" /></svg><small>Pip</small></span>
+                <span className="sp active"><svg><use href="#cat" /></svg><small>Cat</small></span>
                 <span className="sp"><svg><use href="#i-star-fill" /></svg><small>Star</small></span>
                 <span className="sp add"><svg><use href="#i-plus" /></svg></span>
               </div>

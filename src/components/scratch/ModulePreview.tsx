@@ -40,11 +40,11 @@ function MiniStage({ anim }: { anim: Anim }) {
 
       {anim === "costume" ? (
         <g className="sx-m-costume">
-          <use className="c-a" href="#pip" x="136" y="80" width="48" height="58" />
+          <use className="c-a" href="#cat" x="136" y="80" width="48" height="58" />
           <use className="c-b" href="#nova" x="136" y="84" width="48" height="54" />
         </g>
       ) : (
-        <g className="sx-m-actor"><use href="#pip" x="40" y="82" width="46" height="56" /></g>
+        <g className="sx-m-actor"><use href="#cat" x="40" y="82" width="46" height="56" /></g>
       )}
 
       {anim === "wave" && (

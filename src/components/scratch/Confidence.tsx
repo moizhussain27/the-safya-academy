@@ -24,7 +24,7 @@ function ShowAndTell() {
           <rect width="320" height="150" fill="#1B2A5C" />
           <g className="twinkle"><circle cx="30" cy="24" r="1.6" fill="#fff" /><circle cx="140" cy="18" r="1.3" fill="#fff" /><circle cx="250" cy="30" r="1.8" fill="#fff" /><circle cx="300" cy="80" r="1.3" fill="#fff" /></g>
           <circle cx="262" cy="46" r="20" fill="#FFE7A3" />
-          <g className="mg-pip"><use href="#pip" x="40" y="70" width="44" height="52" /></g>
+          <g className="mg-pip"><use href="#cat" x="40" y="70" width="44" height="52" /></g>
           <use href="#i-star-fill" x="150" y="60" width="22" height="22" />
           <use href="#i-star-fill" x="196" y="84" width="18" height="18" />
           <rect x="8" y="8" width="64" height="18" rx="5" fill="#FF8C1A" /><text x="40" y="21" textAnchor="middle" fontSize="10" fontWeight="700" fill="#fff" fontFamily="sans-serif">lives 3</text>

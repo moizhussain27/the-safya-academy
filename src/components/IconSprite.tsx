@@ -36,24 +36,9 @@ export default function IconSprite() {
         <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></symbol>
         <symbol id="i-lock-open" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M8 10.5V7a4 4 0 0 1 7.6-1.7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></symbol>
 
-        {/* Pip: friendly robot sprite */}
-        <symbol id="pip" viewBox="0 0 64 76">
-          <line x1="32" y1="4" x2="32" y2="14" stroke="#0F1B3D" strokeWidth="2.5" strokeLinecap="round" />
-          <circle cx="32" cy="5" r="4" fill="#FF8A1F" />
-          <rect x="8" y="13" width="48" height="36" rx="13" fill="#FF8A1F" />
-          <rect x="8" y="13" width="48" height="36" rx="13" fill="none" stroke="#D96A08" strokeWidth="2" />
-          <rect x="15" y="20" width="34" height="22" rx="9" fill="#FFF" />
-          <circle cx="25" cy="30" r="3.4" fill="#0F1B3D" />
-          <circle cx="39" cy="30" r="3.4" fill="#0F1B3D" />
-          <circle cx="26.2" cy="28.8" r="1.1" fill="#FFF" />
-          <circle cx="40.2" cy="28.8" r="1.1" fill="#FFF" />
-          <path d="M27 36c3 2.6 7 2.6 10 0" fill="none" stroke="#0F1B3D" strokeWidth="2.2" strokeLinecap="round" />
-          <rect x="18" y="50" width="28" height="15" rx="6" fill="#1D5BF0" />
-          <circle cx="32" cy="57.5" r="3" fill="#FFC531" />
-          <rect x="9" y="52" width="8" height="5" rx="2.5" fill="#1D5BF0" />
-          <rect x="47" y="52" width="8" height="5" rx="2.5" fill="#1D5BF0" />
-          <rect x="20" y="65" width="9" height="9" rx="3" fill="#0F1B3D" />
-          <rect x="35" y="65" width="9" height="9" rx="3" fill="#0F1B3D" />
+        {/* Scratch cat sprite */}
+        <symbol id="cat" viewBox="0 0 64 76">
+          <image href="/images/scratch-cat.webp" x="0" y="2" width="64" height="74" preserveAspectRatio="xMidYMax meet" />
         </symbol>
 
         {/* Nova: friendly alien sprite */}
