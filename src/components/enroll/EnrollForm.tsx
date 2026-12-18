@@ -534,7 +534,7 @@ export default function EnrollForm() {
                   <div className="field">
                     <label htmlFor="studentName">Student name</label>
                     <input {...textProps("studentName")} type="text" autoComplete="off" placeholder="Enter student&apos;s name" required minLength={2} maxLength={60} />
-                    <small className="er-field-hint">Printed on the certificate exactly like this.</small>
+                    <small className="er-field-hint">This name will appear on the course certificate.</small>
                     {err("studentName")}
                   </div>
                   <div className="field field-age">
