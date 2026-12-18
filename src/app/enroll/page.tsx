@@ -15,11 +15,11 @@ export default function EnrollPage() {
       active="enroll"
       waText="Hello The Safya Academy! I need help with course registration."
       ebBar={
-        <>
-          <span className="eb-tag">Early Bird Active</span>
-          <span>Early Bird fees are automatically applied to registrations completed by <strong>19 December 2026</strong> (<span data-eb-countdown="">Limited-time offer</span>).</span>
-        </>
-      }
+      <>
+        <span className="eb-tag">Early Bird</span>
+        <span>Early Bird prices are already applied below. Save up to <strong>Rs. 5,000</strong>. <b className="eb-count" data-eb-countdown="">Ends 19 December 2026</b></span>
+      </>
+    }
     >
       <section className="page-hero">
         <div className="container">

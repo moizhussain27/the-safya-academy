@@ -44,8 +44,8 @@ export default function ComputerBasicsPage() {
       waText="Hello The Safya Academy! I have a question about the Computer Basics course."
       ebBar={
       <>
-        <span className="eb-tag">Early Bird Offer</span>
-        <span>Computer Basics starts at <strong>Rs. 3,000/mo</strong> or <strong>Rs. 5,500 one-time</strong> until <strong>19 December 2026</strong>.</span>
+        <span className="eb-tag">Early Bird</span>
+        <span>Pay <strong>Rs. 3,000/month</strong> <s>Rs. 3,500</s> and save <strong>Rs. 1,000</strong> on the course. <b className="eb-count" data-eb-countdown="">Ends 19 December 2026</b></span>
         <Link className="eb-bar-link" href="/enroll?course=computer-basics">Enroll Now →</Link>
       </>
     }

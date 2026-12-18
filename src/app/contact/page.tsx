@@ -14,9 +14,9 @@ export default function ContactPage() {
       active="contact"
       ebBar={
       <>
-        <span className="eb-tag">Early Bird Open</span>
-        <span>Register by <strong>19 December 2026</strong> to save on Scratch Programming &amp; Computer Basics.</span>
-        <Link className="eb-bar-link" href="/enroll">Enroll Now →</Link>
+        <span className="eb-tag">Early Bird</span>
+        <span>Save up to <strong>Rs. 5,000</strong> on your child&apos;s course. <b className="eb-count" data-eb-countdown="">Ends 19 December 2026</b></span>
+        <Link className="eb-bar-link" href="/enroll">Claim Early Bird Fee →</Link>
       </>
     }
     >
