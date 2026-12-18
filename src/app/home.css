@@ -327,6 +327,11 @@
      Scratch. Pure CSS sticky, so it moves at native scroll speed. */
   .home-courses .section-head { position: sticky; top: calc(var(--header-h) + 24px); z-index: 0; }
   .home-courses .cc-grid { position: relative; z-index: 1; }
+  /* Bring the first course right up under the heading, so it starts rising as
+     soon as the blue Scratch section scrolls away. */
+  .home-courses.section { padding-top: 36px; }
+  .home-courses .section-head { margin-bottom: 20px; }
+  .home-courses .section-head .section-sub { display: none; }
   .home-courses .cc-card + .cc-card { margin-top: 32vh; }
   /* Room after the last course so it also settles in place before the page moves on. */
   .home-courses .cc-grid::after { content: ""; display: block; height: 24vh; }
