@@ -14,7 +14,7 @@ import {
 import { useEarlyBird } from "@/lib/useEarlyBird";
 
 const COURSE_THUMBS: Record<string, string> = {
-  scratch: "/assets/home/course-scratch-thumb-700.webp",
+  scratch: "/assets/home/course-scratch-build-700.webp",
   "computer-basics": "/assets/home/course-computer-basics-thumb-700.webp",
 };
 

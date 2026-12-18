@@ -88,7 +88,7 @@ export default function HomePage() {
             {/* COURSE 01: SCRATCH PROGRAMMING */}
             <article className="cc-card reveal" style={{ "--d": "0ms" } as React.CSSProperties}>
               <Link href="/courses/scratch" className="cc-media" tabIndex={-1} aria-hidden="true">
-                <img src="/assets/home/course-scratch-thumb-1200.webp" srcSet="/assets/home/course-scratch-thumb-700.webp 700w, /assets/home/course-scratch-thumb-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 600px" alt="" loading="lazy" decoding="async" />
+                <img src="/assets/home/course-scratch-build-1200.webp" srcSet="/assets/home/course-scratch-build-700.webp 700w, /assets/home/course-scratch-build-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 600px" alt="" loading="lazy" decoding="async" />
                 <span className="cc-badge">Flagship</span>
               </Link>
               <div className="cc-body">
