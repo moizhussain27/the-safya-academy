@@ -54,11 +54,11 @@ const FAQS = [
   },
   {
     q: "How long is the course, and how do payments work?",
-    a: <>The course runs for <b>4 months</b> and the new batch starts on <b>19 December 2026</b>. You can pay monthly, or pay once for all 4 months and save compared with paying month by month.</>,
+    a: <>The course runs for <b>4 months</b> and the new batch starts on <b>26 December 2026</b>. You can pay monthly, or pay once for all 4 months and save compared with paying month by month.</>,
   },
   {
     q: "How does Early Bird pricing work?",
-    a: <>Registrations completed by <b>19 December 2026</b> (Pakistan time) qualify for Early Bird fees: <b>Rs. 10,000</b> one-time for all 4 months, or <b>Rs. 4,200/month</b>. After 19 December 2026, regular fees apply automatically: Rs. 15,000 one-time, or Rs. 5,000/month.</>,
+    a: <>Registrations completed by <b>20 December 2026</b> (Pakistan time) qualify for Early Bird fees: <b>Rs. 10,000</b> one-time for all 4 months, or <b>Rs. 4,200/month</b>. After 20 December 2026, regular fees apply automatically: Rs. 15,000 one-time, or Rs. 5,000/month.</>,
   },
   {
     q: "Is support available outside class hours?",
@@ -75,7 +75,7 @@ export default function ScratchCoursePage() {
       ebBar={
       <>
         <span className="eb-tag">Early Bird</span>
-        <span>Full 4-month course for <strong>Rs. 10,000</strong> <s>Rs. 15,000</s>. You save <strong>Rs. 5,000</strong>. <b className="eb-count" data-eb-countdown="">Ends 19 December 2026</b></span>
+        <span>Full 4-month course for <strong>Rs. 10,000</strong> <s>Rs. 15,000</s>. You save <strong>Rs. 5,000</strong>. <b className="eb-count" data-eb-countdown="">Ends 20 December 2026</b></span>
         <Link className="eb-bar-link" href="/enroll?course=scratch">Register Now →</Link>
       </>
     }
@@ -100,7 +100,7 @@ export default function ScratchCoursePage() {
 
               {/* Key facts, kept to one quiet list. The duration detail lives in the roadmap. */}
               <ul className="sx-hero-points" aria-label="Course highlights">
-                <li><svg><use href="#i-check" /></svg><span><b>4-month course</b> · new batch starts <b>19 Dec 2026</b></span></li>
+                <li><svg><use href="#i-check" /></svg><span><b>4-month course</b> · new batch starts <b>26 Dec 2026</b></span></li>
                 <li><svg><use href="#i-check" /></svg><span><b>{PROJECT_RANGE}</b> practical projects</span></li>
                 <li><svg><use href="#i-check" /></svg><span><b>100% live</b> online classes · Sat &amp; Sun</span></li>
               </ul>
@@ -111,7 +111,7 @@ export default function ScratchCoursePage() {
               </div>
               <p className="sx-hero-price">
                 From <b data-price-course="scratch" data-price-plan="monthly" data-price-part="active">Rs. 4,200</b> / month
-                <span data-early-bird-only=""> · Early Bird until 19 Dec 2026</span>
+                <span data-early-bird-only=""> · Early Bird until 20 Dec 2026</span>
               </p>
             </div>
 
@@ -171,7 +171,7 @@ export default function ScratchCoursePage() {
             <div className="sx-mid-inner reveal">
               <div>
                 <h2 id="midCtaTitle">Ready to start coding?</h2>
-                <p>4 months · live online · Sat &amp; Sun · ages 7–15 · new batch starts 19 December 2026.</p>
+                <p>4 months · live online · Sat &amp; Sun · ages 7–15 · new batch starts 26 December 2026.</p>
               </div>
               <div className="sx-mid-actions">
                 <Link href="/enroll?course=scratch" className="btn btn-accent btn-lg">Register Now <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
@@ -194,7 +194,7 @@ export default function ScratchCoursePage() {
 
             <div className="eb-notice reveal" data-early-bird-only="">
               <span className="eb-tag">Early Bird Discount</span>
-              <span>Register by <strong>19 December 2026</strong> to lock in Early Bird pricing. Regular fees apply automatically after the deadline.</span>
+              <span>Register by <strong>20 December 2026</strong> to lock in Early Bird pricing. Regular fees apply automatically after the deadline.</span>
             </div>
 
             <div className="price-grid sx-price-grid">
@@ -258,7 +258,7 @@ export default function ScratchCoursePage() {
             <div className="sx-included reveal" aria-labelledby="includedTitle">
               <h3 id="includedTitle">Included in the 4-month course</h3>
               <div className="sx-included-stages" style={{ gridTemplateColumns: "1fr" }}>
-                <div><span className="sx-inc-tag">Months 1–4 · starts 19 Dec 2026</span><b>Scratch Fundamentals</b><small>8 modules, from the first block to their own 2D platformer game.</small></div>
+                <div><span className="sx-inc-tag">Months 1–4 · starts 26 Dec 2026</span><b>Scratch Fundamentals</b><small>8 modules, from the first block to their own 2D platformer game.</small></div>
               </div>
               <ul className="sx-included-list">
                 <li><svg><use href="#i-video" /></svg>2 live classes a week, 1 hour each (Sat &amp; Sun)</li>
@@ -298,7 +298,7 @@ export default function ScratchCoursePage() {
               <div className="blk hat events">when <svg className="flag-ico"><use href="#i-flag" /></svg> clicked</div>
               <div className="blk looks">say <span className="pill">I made this!</span></div>
             </div>
-            <h2 id="ctaTitle">Join the batch starting 19 December</h2>
+            <h2 id="ctaTitle">Join the batch starting 26 December</h2>
             <p>Register now and pick the afternoon or evening slot. Have a question first? Message us on WhatsApp.</p>
             <Link href="/enroll?course=scratch" className="btn btn-accent btn-lg">Register for Scratch Coding <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
           </div>

@@ -18,7 +18,7 @@ export default function EnrollPage() {
       ebBar={
       <>
         <span className="eb-tag">Early Bird</span>
-        <span>Early Bird prices are already applied below. Save up to <strong>Rs. 5,000</strong>. <b className="eb-count" data-eb-countdown="">Ends 19 December 2026</b></span>
+        <span>Early Bird prices are already applied below. Save up to <strong>Rs. 5,000</strong>. <b className="eb-count" data-eb-countdown="">Ends 20 December 2026</b></span>
       </>
     }
     >

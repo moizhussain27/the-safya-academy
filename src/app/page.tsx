@@ -44,7 +44,7 @@ export default function HomePage() {
       ebBar={
       <>
         <span className="eb-tag">Early Bird</span>
-        <span>Save up to <strong>Rs. 5,000</strong> on your child&apos;s course. <b className="eb-count" data-eb-countdown="">Ends 19 December 2026</b></span>
+        <span>Save up to <strong>Rs. 5,000</strong> on your child&apos;s course. <b className="eb-count" data-eb-countdown="">Ends 20 December 2026</b></span>
         <Link className="eb-bar-link" href="/enroll">Claim Early Bird Fee →</Link>
       </>
     }
@@ -211,7 +211,7 @@ export default function HomePage() {
                 </tr>
                 <tr>
                   <th scope="row">Duration</th>
-                  <td><b>4 Months</b> (new batch starts 19 Dec 2026)</td>
+                  <td><b>4 Months</b> (new batch starts 26 Dec 2026)</td>
                   <td><b>2 Months</b></td>
                 </tr>
                 <tr>
