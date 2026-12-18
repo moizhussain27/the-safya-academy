@@ -10,6 +10,9 @@ export default function Footer() {
 
   return (
     <footer className="site-footer">
+      <div className="f-mark" aria-hidden="true">
+        {"Safya".split("").map((ch, i) => <span key={i}>{ch}</span>)}
+      </div>
       <div className="container footer-grid">
         <div className="f-brand">
           <Link href="/" className="brand brand-light" aria-label="The Safya Academy — Home">
@@ -18,8 +21,9 @@ export default function Footer() {
             </span>
             <span className="brand-text"><b>THE SAFYA</b><small>ACADEMY</small></span>
           </Link>
-          <p>Live online classes in Scratch Programming (ages 7–15) and Computer Basics.</p>
+          <p>Live online classes in Scratch Programming and Computer Basics for ages 7–15.</p>
           <p className="f-tagline">Learn it. Understand it. Prepare it. Present it.</p>
+          <Link href="/enroll" className="btn btn-accent f-cta">Register Now <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
         </div>
 
         <div className="f-col">
@@ -61,6 +65,8 @@ export default function Footer() {
                 </a>
               </li>
             ) : null}
+            <li className="f-hours"><b>Scratch</b> Sat &amp; Sun · 3–4 PM / 8–9 PM</li>
+            <li className="f-hours"><b>Computer Basics</b> Tue &amp; Thu · 3–4 PM / 8–9 PM</li>
             {!WA_NUMBER && !SAFYA_CONFIG.email ? (
               <li><Link href="/enroll"><svg><use href="#i-arrow" /></svg>Enrollment form</Link></li>
             ) : null}
