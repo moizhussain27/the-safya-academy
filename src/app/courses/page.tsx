@@ -27,6 +27,7 @@ type Open = {
   chips: string[];
   starts: string;
   offMonthly: number;
+  seats: number;
   details: string;
 };
 
@@ -35,13 +36,13 @@ const OPEN: Open[] = [
     id: "scratch", tone: "blue", title: "Scratch Programming", kind: "Course 01 · Programming",
     desc: `Children learn real programming ideas by building their own games, animations and stories. ${PROJECT_RANGE} projects, ending with a 2D platformer of their own.`,
     img: "course-scratch-2k", chips: ["Ages 7–15", "4 months", "Sat & Sun", "Live online"],
-    starts: `New batch starts ${SCRATCH_BATCH_START_LABEL}`, offMonthly: 16, details: "/courses/scratch",
+    starts: `New batch starts ${SCRATCH_BATCH_START_LABEL}`, offMonthly: 16, seats: 3, details: "/courses/scratch",
   },
   {
     id: "computer-basics", tone: "orange", title: "Computer Basics", kind: "Course 02 · Practical skills",
     desc: "Hands-on everyday computer skills: typing with speed and accuracy, Microsoft Word and Excel, plus graphic design with Canva.",
     img: "course-computer-basics-2k", chips: ["Ages 7–15", "2 months", "Tue & Thu", "Live online"],
-    starts: "Enrollment open now", offMonthly: 14, details: "/courses/computer-basics",
+    starts: "Enrollment open now", offMonthly: 14, seats: 5, details: "/courses/computer-basics",
   },
 ];
 
@@ -100,6 +101,11 @@ export default function CoursesPage() {
                   <Link href={c.details} className="oc-media" tabIndex={-1} aria-hidden="true">
                     <img src={`/assets/home/${c.img}-1200.webp`} srcSet={`/assets/home/${c.img}-700.webp 700w, /assets/home/${c.img}-1200.webp 1200w, /assets/home/${c.img}-2000.webp 2000w`} sizes="(max-width: 900px) 100vw, 560px" width={1200} height={675} alt="" loading="lazy" decoding="async" />
                   </Link>
+                  <span className="oc-seats" aria-label={`Only ${c.seats} seats left`}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 3.2 4.8 5.4 4.8 10.2A4.8 4.8 0 0 1 12 17a4.8 4.8 0 0 1-4.8-4.8c0-2 1-3.4 2-4.4.2 1.6 1 2.6 2.2 2.6C11 7.6 11.2 4.6 12 2z" fill="#FFE27A" stroke="#fff" strokeWidth="1.2" strokeLinejoin="round" /><path d="M12 22a6 6 0 0 0 6-6c0 1-1 2-2 2-.3-2-2-3.2-4-5 0 2.4-4 3.2-4 6a4 4 0 0 0 4 3z" fill="#fff" opacity=".9" /></svg>
+                    <b>{c.seats}</b>
+                    <span>seats<br />left</span>
+                  </span>
                 </div>
                 <div className="oc-body">
                   <ul className="oc-chips">{c.chips.map((t) => <li key={t}>{t}</li>)}</ul>
@@ -132,7 +138,7 @@ export default function CoursesPage() {
         <div className="container">
           <div className="oc-head reveal">
             <p className="oc-tag">In class now</p>
-            <h2 id="runTitle">Scratch batches already coding</h2>
+            <h2 id="runTitle">Scratch batches in full swing</h2>
             <p className="oc-sub">Two Scratch batches are in progress. These batches are full; new students join the batch starting {SCRATCH_BATCH_START_LABEL}.</p>
           </div>
           <div className="oc-batches">
@@ -145,11 +151,11 @@ export default function CoursesPage() {
                       <p className="oc-batch-name">Scratch Programming · {b.name}</p>
                       <h3>Started {b.started}</h3>
                     </div>
-                    <span className="oc-live is-on"><i aria-hidden="true" />Live</span>
+                    <span className="oc-live is-on"><i aria-hidden="true" />Running</span>
                   </header>
                   <div className="oc-progress" aria-label={`Month ${b.month} of 4`}>
                     {MONTHS.map((m) => (
-                      <span key={m.n} className={m.n < b.month ? "is-done" : m.n === b.month ? "is-now" : ""}>
+                      <span key={m.n} className={m.n < b.month ? "is-done" : m.n === b.month ? "is-now" : ""} style={{ "--i": m.n - 1 } as React.CSSProperties}>
                         <b>M{m.n}</b>
                         <em>{m.theme}</em>
                       </span>
