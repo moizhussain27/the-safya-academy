@@ -1,14 +1,18 @@
 // Converted from legacy-static/index.html. Content is unchanged from the static site.
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import FlagshipScratch from "@/components/home/FlagshipScratch";
+import SeatsSticker from "@/components/SeatsSticker";
 import "./home.css";
 
-export const metadata: Metadata = {
-  title: "The Safya Academy | Live Online Courses in Scratch Programming & Computer Basics",
-  description: "The Safya Academy is an online educational institution offering practical, live interactive courses in Scratch Programming and Computer Basics (Typing, MS Office & Canva).",
-};
+export const metadata: Metadata = pageMeta(
+  "/",
+  "The Safya Academy | Live Online Courses in Scratch Programming & Computer Basics",
+  "Live online classes for ages 7–15 in Scratch Programming and Computer Basics (Typing, MS Office & Canva), taught live by an instructor with hands-on projects.",
+  "The Safya Academy | Scratch Programming & Computer Basics",
+);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -39,8 +43,8 @@ export default function HomePage() {
       active="home"
       ebBar={
       <>
-        <span className="eb-tag">Early Bird Open</span>
-        <span>Save on both courses when you register by <strong>19 December 2026</strong> (<span data-eb-countdown="">Limited-time offer</span>).</span>
+        <span className="eb-tag">Early Bird</span>
+        <span>Save up to <strong>Rs. 5,000</strong> on your child&apos;s course. <b className="eb-count" data-eb-countdown="">Ends 19 December 2026</b></span>
         <Link className="eb-bar-link" href="/enroll">Claim Early Bird Fee →</Link>
       </>
     }
@@ -67,7 +71,7 @@ export default function HomePage() {
               <h1 id="heroTitle">Practical Digital Skills, <span className="hl">Taught With Care.</span></h1>
             </div>
             <div className="home-hero-rest">
-              <p className="lead">An online educational academy helping students build real-world confidence through live, project-based classes in <strong>Scratch Programming</strong> and <strong>Computer Basics</strong>.</p>
+              <p className="lead">Live online classes in <strong>Scratch Programming</strong> for ages 7–15 and <strong>Computer Basics</strong> for beginners. Every class is taught live by an instructor, with practice in every session.</p>
               <ul className="hero-facts" aria-label="Academy highlights">
                 <li><span className="fact-ico"><svg><use href="#i-video"></use></svg></span>Live Interactive Classes</li>
                 <li><span className="fact-ico"><svg><use href="#i-seed"></use></svg></span>Beginner Friendly</li>
@@ -87,24 +91,24 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head reveal">
             <p className="kicker">Our Courses</p>
-            <h2 id="coursesTitle">Choose the right path for your learning goals</h2>
-            <p className="section-sub">Whether your child wants to start coding games or a learner wants practical everyday computer and design skills, both courses are taught live with step-by-step guidance.</p>
+            <h2 id="coursesTitle">Two courses, both taught live</h2>
+            <p className="section-sub">Scratch Programming teaches children to code by making games. Computer Basics teaches typing, Word, Excel and Canva.</p>
           </div>
-          <div className="eb-notice reveal" data-early-bird-only=""><span className="eb-tag">Early Bird Pricing Active</span> <span>Discounted fees apply to registrations completed by <strong>19 December 2026</strong> (Pakistan Standard Time).</span></div>
           <div className="cc-grid">
             {/* COURSE 01: SCRATCH PROGRAMMING */}
             <article className="cc-card reveal" style={{ "--d": "0ms" } as React.CSSProperties}>
               <Link href="/courses/scratch" className="cc-media" tabIndex={-1} aria-hidden="true">
-                <img src="/assets/home/course-scratch-1200.webp" srcSet="/assets/home/course-scratch-700.webp 700w, /assets/home/course-scratch-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 600px" alt="" loading="lazy" decoding="async" />
+                <img src="/assets/home/course-scratch-2k-1200.webp" srcSet="/assets/home/course-scratch-2k-700.webp 700w, /assets/home/course-scratch-2k-1200.webp 1200w, /assets/home/course-scratch-2k-2000.webp 2000w" sizes="(max-width: 999px) 100vw, 55vw" width={1200} height={675} alt="" loading="lazy" decoding="async" />
                 <span className="cc-badge">Flagship</span>
+                <SeatsSticker course="scratch" className="cc-seats" />
               </Link>
               <div className="cc-body">
                 <p className="cc-eyebrow"><span>Course 01 · Programming</span><span>4 Months · Ages 7–15</span></p>
                 <h3><Link href="/courses/scratch">Scratch Programming</Link></h3>
-                <p className="cc-desc">A fun, structured introduction to real programming fundamentals where kids build games, animations and interactive projects.</p>
+                <p className="cc-desc">Children learn real programming ideas by building their own games, animations and stories, ending with a 2D platformer of their own.</p>
                 <ul className="cc-meta">
                   <li><svg><use href="#i-calendar"></use></svg>Sat &amp; Sun</li>
-                  <li><svg><use href="#i-video"></use></svg>Live online · 1 hr</li>
+                  <li><svg><use href="#i-video"></use></svg>Live online</li>
                 </ul>
                 <ul className="cc-list">
                   <li><svg><use href="#i-check"></use></svg>Visual block programming fundamentals (loops, events, variables)</li>
@@ -113,8 +117,9 @@ export default function HomePage() {
                   <li><svg><use href="#i-check"></use></svg>Logical thinking, debugging &amp; problem-solving habits</li>
                 </ul>
                 <div className="cc-pricing">
-                  <div><small>Monthly Fee</small> <strong><s data-early-bird-only="" data-price-course="scratch" data-price-plan="monthly" data-price-part="regular">Rs. 5,000</s> <span data-price-course="scratch" data-price-plan="monthly" data-price-part="active">Rs. 4,200</span></strong></div>
-                  <div><small>One-Time (All 4 Months)</small> <strong><s data-early-bird-only="" data-price-course="scratch" data-price-plan="onetime" data-price-part="regular">Rs. 15,000</s> <span data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 10,000</span></strong></div>
+                  <span className="cc-sticker" data-early-bird-only="" aria-hidden="true"><svg className="cc-horn" viewBox="0 0 40 32"><defs><linearGradient id="hornG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FF8A5C" /><stop offset="1" stopColor="#E0342B" /></linearGradient></defs><path d="M6 12h7l15-9v26L13 20H6a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3Z" fill="url(#hornG)" /><path d="M9 20l3 8h5l-2-8" fill="#C42A22" /><path d="M33 10c2 1.5 3 3.5 3 6s-1 4.5-3 6" stroke="#FFD23F" strokeWidth="2.6" strokeLinecap="round" fill="none" /></svg><b>Early Bird</b></span>
+                  <div><small>Monthly fee</small> <strong><span data-price-course="scratch" data-price-plan="monthly" data-price-part="active">Rs. 4,200</span> <em>/ month</em></strong> <span className="cc-was" data-early-bird-only=""><s data-price-course="scratch" data-price-plan="monthly" data-price-part="regular">Rs. 5,000</s> <span className="cc-save">Save <span data-price-course="scratch" data-price-plan="monthly" data-price-part="savings">Rs. 800</span>/mo</span></span></div>
+                  <div><small>One-time fee</small> <strong><span data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 10,000</span> <em>full course</em></strong> <span className="cc-was" data-early-bird-only=""><s data-price-course="scratch" data-price-plan="onetime" data-price-part="regular">Rs. 15,000</s> <span className="cc-save">Save <span data-price-course="scratch" data-price-plan="onetime" data-price-part="savings">Rs. 5,000</span></span></span></div>
                 </div>
                 <div className="cc-actions"><Link href="/courses/scratch" className="btn btn-ghost">Course Details</Link> <Link href="/enroll?course=scratch" className="btn btn-primary">Enroll Now <svg className="btn-ico"><use href="#i-arrow"></use></svg></Link></div>
               </div>
@@ -122,7 +127,8 @@ export default function HomePage() {
             {/* COURSE 02: COMPUTER BASICS */}
             <article className="cc-card is-cb reveal" style={{ "--d": "180ms" } as React.CSSProperties}>
               <Link href="/courses/computer-basics" className="cc-media" tabIndex={-1} aria-hidden="true">
-                <img src="/assets/home/course-computer-basics-1200.webp" srcSet="/assets/home/course-computer-basics-700.webp 700w, /assets/home/course-computer-basics-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 600px" alt="" loading="lazy" decoding="async" />
+                <img src="/assets/home/course-computer-basics-2k-1200.webp" srcSet="/assets/home/course-computer-basics-2k-700.webp 700w, /assets/home/course-computer-basics-2k-1200.webp 1200w, /assets/home/course-computer-basics-2k-2000.webp 2000w" sizes="(max-width: 999px) 100vw, 55vw" width={1200} height={675} alt="" loading="lazy" decoding="async" />
+                <SeatsSticker course="computer-basics" className="cc-seats is-warm" />
               </Link>
               <div className="cc-body">
                 <p className="cc-eyebrow"><span>Course 02 · Practical Skills</span><span>2 Months · All Beginners</span></p>
@@ -130,7 +136,7 @@ export default function HomePage() {
                 <p className="cc-desc">Hands-on everyday computer literacy focused on typing accuracy, Microsoft Office documents and spreadsheets, plus graphic design with Canva.</p>
                 <ul className="cc-meta">
                   <li><svg><use href="#i-calendar"></use></svg>Tue &amp; Thu</li>
-                  <li><svg><use href="#i-clock"></use></svg>3–4 PM or 8–9 PM</li>
+                  <li><svg><use href="#i-video"></use></svg>Live online</li>
                 </ul>
                 <ul className="cc-list">
                   <li><svg><use href="#i-check"></use></svg>English typing practice for speed, posture &amp; accuracy</li>
@@ -139,12 +145,44 @@ export default function HomePage() {
                   <li><svg><use href="#i-check"></use></svg>Canva graphic design for posters, slides &amp; creative projects</li>
                 </ul>
                 <div className="cc-pricing">
-                  <div><small>Monthly Fee</small> <strong><s data-early-bird-only="" data-price-course="computer-basics" data-price-plan="monthly" data-price-part="regular">Rs. 3,500</s> <span data-price-course="computer-basics" data-price-plan="monthly" data-price-part="active">Rs. 3,000</span></strong></div>
-                  <div><small>One-Time (2 Months)</small> <strong><s data-early-bird-only="" data-price-course="computer-basics" data-price-plan="onetime" data-price-part="regular">Rs. 6,000</s> <span data-price-course="computer-basics" data-price-plan="onetime" data-price-part="active">Rs. 5,500</span></strong></div>
+                  <span className="cc-sticker" data-early-bird-only="" aria-hidden="true"><svg className="cc-horn" viewBox="0 0 40 32"><defs><linearGradient id="hornG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FF8A5C" /><stop offset="1" stopColor="#E0342B" /></linearGradient></defs><path d="M6 12h7l15-9v26L13 20H6a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3Z" fill="url(#hornG)" /><path d="M9 20l3 8h5l-2-8" fill="#C42A22" /><path d="M33 10c2 1.5 3 3.5 3 6s-1 4.5-3 6" stroke="#FFD23F" strokeWidth="2.6" strokeLinecap="round" fill="none" /></svg><b>Early Bird</b></span>
+                  <div><small>Monthly fee</small> <strong><span data-price-course="computer-basics" data-price-plan="monthly" data-price-part="active">Rs. 3,000</span> <em>/ month</em></strong> <span className="cc-was" data-early-bird-only=""><s data-price-course="computer-basics" data-price-plan="monthly" data-price-part="regular">Rs. 3,500</s> <span className="cc-save">Save <span data-price-course="computer-basics" data-price-plan="monthly" data-price-part="savings">Rs. 500</span>/mo</span></span></div>
+                  <div><small>One-time fee</small> <strong><span data-price-course="computer-basics" data-price-plan="onetime" data-price-part="active">Rs. 5,500</span> <em>full course</em></strong> <span className="cc-was" data-early-bird-only=""><s data-price-course="computer-basics" data-price-plan="onetime" data-price-part="regular">Rs. 6,000</s> <span className="cc-save">Save <span data-price-course="computer-basics" data-price-plan="onetime" data-price-part="savings">Rs. 500</span></span></span></div>
                 </div>
                 <div className="cc-actions"><Link href="/courses/computer-basics" className="btn btn-ghost">Course Details</Link> <Link href="/enroll?course=computer-basics" className="btn btn-accent">Enroll Now <svg className="btn-ico"><use href="#i-arrow"></use></svg></Link></div>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+      {/* ============ CERTIFICATE ============ */}
+      <section className="section home-cert" aria-labelledby="certHomeTitle">
+        <div className="container hc-grid">
+          <figure className="hc-visual reveal" aria-label="Sample layout of the course completion certificate">
+            <div className="hc-paper">
+              <div className="hc-border">
+                <img src="/assets/logo-mark.webp" width={44} height={44} alt="" className="hc-logo" loading="lazy" decoding="async" />
+                <p className="hc-org">The Safya Academy</p>
+                <p className="hc-type">Certificate of Course Completion</p>
+                <p className="hc-small">This certifies that</p>
+                <p className="hc-name">Student Name</p>
+                <p className="hc-small">has successfully completed</p>
+                <p className="hc-course">Scratch Programming <span>or</span> Computer Basics</p>
+                <span className="hc-seal" aria-hidden="true"><svg><use href="#i-award" /></svg></span>
+              </div>
+            </div>
+            <figcaption>Sample layout</figcaption>
+          </figure>
+          <div className="hc-copy reveal">
+            <p className="kicker">Course certificate</p>
+            <h2 id="certHomeTitle">A certificate your child earns</h2>
+            <p className="section-sub">Both courses, <b>Scratch Programming</b> and <b>Computer Basics</b>, end with a final exam. A score of <b>75% or above</b> earns The Safya Academy course completion certificate.</p>
+            <ul className="hc-points">
+              <li><svg aria-hidden="true"><use href="#i-check" /></svg><span><b>Earned, not automatic.</b> It reflects what your child can really do.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check" /></svg><span><b>Two retests</b> if the first attempt is below 75%, each with a week to prepare.</span></li>
+              <li><svg aria-hidden="true"><use href="#i-check" /></svg><span><b>Real work to show, too:</b> their own games in Scratch, and documents and designs in Computer Basics.</span></li>
+            </ul>
+            <Link href="/courses/scratch#certificate" className="btn btn-ghost">How the certificate works <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
           </div>
         </div>
       </section>
@@ -178,18 +216,18 @@ export default function HomePage() {
                 </tr>
                 <tr>
                   <th scope="row">Core Modules</th>
-                  <td>Scratch blocks, game design, animations, interactive projects, problem-solving</td>
+                  <td>8 modules: Scratch basics, characters and animation, movement, 2D games, scores and levels, stories, game practice, final platformer project</td>
                   <td>English Typing, MS Word, MS Excel, Canva Graphic Design</td>
                 </tr>
                 <tr>
                   <th scope="row">Class Days</th>
-                  <td>Saturday &amp; Sunday (1 hour/class)</td>
-                  <td>Tuesday &amp; Thursday (1 hour/class)</td>
+                  <td>Saturday &amp; Sunday</td>
+                  <td>Tuesday &amp; Thursday</td>
                 </tr>
                 <tr>
                   <th scope="row">Available Batches</th>
-                  <td>3:00 PM – 4:00 PM or 8:00 PM – 9:00 PM</td>
-                  <td>Batch 1: 3:00 PM – 4:00 PM · Batch 2: 8:00 PM – 9:00 PM</td>
+                  <td>Slot 1: 3:00 PM – 4:00 PM<br />Slot 2: 8:00 PM – 9:00 PM</td>
+                  <td>Slot 1: 3:00 PM – 4:00 PM<br />Slot 2: 8:00 PM – 9:00 PM</td>
                 </tr>
                 <tr>
                   <th scope="row">Monthly Fee</th>
@@ -198,8 +236,8 @@ export default function HomePage() {
                 </tr>
                 <tr>
                   <th scope="row">One-Time Fee</th>
-                  <td><s data-early-bird-only="" data-price-course="scratch" data-price-plan="onetime" data-price-part="regular">Rs. 15,000</s> <b data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 10,000</b> (all 4 months)</td>
-                  <td><s data-early-bird-only="" data-price-course="computer-basics" data-price-plan="onetime" data-price-part="regular">Rs. 6,000</s> <b data-price-course="computer-basics" data-price-plan="onetime" data-price-part="active">Rs. 5,500</b> (2 months)</td>
+                  <td><s data-early-bird-only="" data-price-course="scratch" data-price-plan="onetime" data-price-part="regular">Rs. 15,000</s> <b data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 10,000</b></td>
+                  <td><s data-early-bird-only="" data-price-course="computer-basics" data-price-plan="onetime" data-price-part="regular">Rs. 6,000</s> <b data-price-course="computer-basics" data-price-plan="onetime" data-price-part="active">Rs. 5,500</b></td>
                 </tr>
               </tbody>
             </table>
@@ -228,7 +266,7 @@ export default function HomePage() {
             <article className="pillar-card reveal">
               <span className="pillar-ico green"><svg><use href="#i-whatsapp"></use></svg></span>
               <h3>24/7 Learning Support</h3>
-              <p>Stuck on homework or a project between classes? Students can message for guidance anytime so progress never stalls.</p>
+              <p>Stuck on homework or a project between classes? Students can message for help on WhatsApp at any time, so they don’t stay stuck until the next class.</p>
             </article>
           </div>
         </div>
@@ -238,22 +276,22 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head reveal">
             <p className="kicker">Learning Outcomes</p>
-            <h2 id="outcomesTitle">What students walk away able to do</h2>
+            <h2 id="outcomesTitle">Real skills your child will<br /> take home</h2>
           </div>
           <div className="outcomes-grid">
             <article className="outcome-card reveal">
               <h3>After Scratch Programming (4 Months)</h3>
-              <p>Students gain a strong foundation in programming logic and creative problem-solving.</p>
+              <p>By the end of the 4 months, students can:</p>
               <ul className="outcome-list">
                 <li><svg><use href="#i-check"></use></svg>Build interactive games with controls, scores, levels and sound</li>
                 <li><svg><use href="#i-check"></use></svg>Create animated stories with dialogue, scenes and timing</li>
                 <li><svg><use href="#i-check"></use></svg>Understand loops, conditions, events and variables</li>
-                <li><svg><use href="#i-check"></use></svg>Debug mistakes independently with confidence</li>
+                <li><svg><use href="#i-check"></use></svg>Find and fix mistakes in their own projects</li>
               </ul>
             </article>
             <article className="outcome-card is-cb reveal">
               <h3>After Computer Basics (2 Months)</h3>
-              <p>Students build practical computer fluency useful for school, work and personal projects.</p>
+              <p>By the end of the 2 months, students can:</p>
               <ul className="outcome-list">
                 <li><svg><use href="#i-check"></use></svg>Type English faster and more accurately with proper technique</li>
                 <li><svg><use href="#i-check"></use></svg>Create clean, well-formatted documents and reports in MS Word</li>
@@ -268,7 +306,7 @@ export default function HomePage() {
       <section className="final-cta" aria-labelledby="ctaTitle">
         <div className="container final-inner reveal">
           <h2 id="ctaTitle">Ready to start learning with us?</h2>
-          <p>Reserve your seat in Scratch Programming or Computer Basics in less than a minute — or reach out on WhatsApp if you have any questions.</p>
+          <p>Register online for Scratch Programming or Computer Basics, or message us on WhatsApp if you’d like to ask something first.</p>
           <div className="hero-ctas" style={{ justifyContent: "center", marginTop: "0" } as React.CSSProperties}><Link href="/enroll" className="btn btn-accent btn-lg">Enroll Now <svg className="btn-ico"><use href="#i-arrow"></use></svg></Link> <Link href="/contact" className="btn btn-ghost btn-lg">Ask a Question</Link></div>
         </div>
       </section>

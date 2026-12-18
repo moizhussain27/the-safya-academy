@@ -11,6 +11,9 @@ export const EARLY_BIRD_DEADLINE = "2026-12-19"; // Inclusive: valid through 19 
 export const EARLY_BIRD_LABEL = "19 December 2026";
 export const SCRATCH_BATCH_START_LABEL = "19 December 2026"; // first class of the new Scratch batch
 
+/** Seats still open in the current intake. Update these as seats fill. */
+export const SEATS_LEFT: Record<string, number> = { scratch: 3, "computer-basics": 5 };
+
 export type PlanId = "monthly" | "onetime";
 
 export interface Batch {
@@ -93,7 +96,7 @@ export const COURSES: Record<string, Course> = {
     enrollment: {
       minAge: 7,
       maxAge: 15,
-      agePlaceholder: "7–15",
+      agePlaceholder: "Enter your Age",
       ageError: "Scratch Programming is designed for ages 7–15.",
       parentAlwaysRequired: true,
       parentRequiredUnderAge: 16,
@@ -128,18 +131,18 @@ export const COURSES: Record<string, Course> = {
       days: "Tuesday & Thursday",
       shortDays: "Tue & Thu",
       activeDayIndices: [1, 3],
-      batchFieldLabel: "Select Your Batch (Tue & Thu)",
+      batchFieldLabel: "Preferred Time Slot",
       batches: [
-        { id: "batch-1", label: "Batch 1", time: "3:00 PM – 4:00 PM", days: "Tuesday & Thursday", shortDays: "Tue & Thu", icon: "sun" },
-        { id: "batch-2", label: "Batch 2", time: "8:00 PM – 9:00 PM", days: "Tuesday & Thursday", shortDays: "Tue & Thu", icon: "moon" },
+        { id: "batch-1", label: "Afternoon", time: "3:00 PM – 4:00 PM", days: "Tuesday & Thursday", shortDays: "Tue & Thu", icon: "sun" },
+        { id: "batch-2", label: "Evening", time: "8:00 PM – 9:00 PM", days: "Tuesday & Thursday", shortDays: "Tue & Thu", icon: "moon" },
       ],
     },
     enrollment: {
       minAge: 7,
-      maxAge: 70,
-      agePlaceholder: "e.g. 14",
-      ageError: "Please enter a valid student age (7–70).",
-      parentAlwaysRequired: false,
+      maxAge: 15,
+      agePlaceholder: "Enter your Age",
+      ageError: "Computer Basics is designed for ages 7–15.",
+      parentAlwaysRequired: true,
       parentRequiredUnderAge: 16,
     },
     pricing: {

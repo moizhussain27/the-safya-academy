@@ -1,14 +1,17 @@
 // Converted from legacy-static/courses/computer-basics.html. Content is unchanged from the static site.
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
+import { waLink } from "@/lib/config";
 import "./computer-basics.css";
 import { CanvaLogo, ExcelLogo, WordLogo } from "@/components/BrandLogos";
 
-export const metadata: Metadata = {
-  title: "Computer Basics Course (Typing, MS Office & Canva) | The Safya Academy",
-  description: "2-month live online Computer Basics course covering English typing, Microsoft Word, Microsoft Excel, and Canva graphic design. Classes every Tuesday & Thursday with two batch timings.",
-};
+export const metadata: Metadata = pageMeta(
+  "/courses/computer-basics",
+  "Computer Basics Course (Typing, MS Office & Canva) | The Safya Academy",
+  "2-month live online Computer Basics course covering English typing, Microsoft Word, Microsoft Excel, and Canva graphic design. Classes every Tuesday & Thursday with two time options.",
+);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -44,8 +47,8 @@ export default function ComputerBasicsPage() {
       waText="Hello The Safya Academy! I have a question about the Computer Basics course."
       ebBar={
       <>
-        <span className="eb-tag">Early Bird Offer</span>
-        <span>Computer Basics starts at <strong>Rs. 3,000/mo</strong> or <strong>Rs. 5,500 one-time</strong> until <strong>19 December 2026</strong>.</span>
+        <span className="eb-tag">Early Bird</span>
+        <span>Pay <strong>Rs. 3,000/month</strong> <s>Rs. 3,500</s> and save <strong>Rs. 1,000</strong> on the course. <b className="eb-count" data-eb-countdown="">Ends 19 December 2026</b></span>
         <Link className="eb-bar-link" href="/enroll?course=computer-basics">Enroll Now →</Link>
       </>
     }
@@ -54,19 +57,19 @@ export default function ComputerBasicsPage() {
       {/* ============ HERO ============ */}
       <section className="hero" aria-labelledby="heroTitle">
         <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/#courses">Our Courses</Link> <span aria-hidden="true">/</span> <span>Computer Basics</span></nav>
+          <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/courses">Our Courses</Link> <span aria-hidden="true">/</span> <span>Computer Basics</span></nav>
         </div>
         <div className="container hero-grid">
           <div className="hero-copy">
             <p className="eyebrow"><span className="eyebrow-block" aria-hidden="true"></span>Course 02 · Practical Digital Skills</p>
-            <h1 id="heroTitle">Everyday Computer Skills, <span className="hl">Mastered Practically.</span></h1>
-            <p className="lead">A focused 2-month live online course built for real-world productivity — covering <strong>English Typing</strong>, <strong>Microsoft Word</strong>, <strong>Microsoft Excel</strong>, and <strong>Canva Graphic Design</strong>.</p>
+            <h1 id="heroTitle">Typing, Word, Excel and Canva, <span className="hl">taught live.</span></h1>
+            <p className="lead">A 2-month live online course for beginners: <strong>English typing</strong>, <strong>Microsoft Word</strong>, <strong>Microsoft Excel</strong> and <strong>Canva</strong> graphic design.</p>
             <ul className="hero-facts" aria-label="Course highlights">
               <li><span className="fact-ico"><svg><use href="#i-hourglass"></use></svg></span>2 Months</li>
               <li><span className="fact-ico"><svg><use href="#i-calendar"></use></svg></span>Tue &amp; Thu Classes</li>
               <li><span className="fact-ico"><svg><use href="#i-laptop"></use></svg></span>Hands-On Practice</li>
             </ul>
-            <div className="hero-ctas"><Link href="/enroll?course=computer-basics" className="btn btn-accent btn-lg">Enroll in Computer Basics <svg className="btn-ico"><use href="#i-arrow"></use></svg></Link> <a href="#schedule" className="btn btn-ghost btn-lg">See Batches &amp; Fees</a></div>
+            <div className="hero-ctas"><Link href="/enroll?course=computer-basics" className="btn btn-accent btn-lg">Enroll in Computer Basics <svg className="btn-ico"><use href="#i-arrow"></use></svg></Link> <a href="#schedule" className="btn btn-ghost btn-lg">See Timings &amp; Fees</a></div>
           </div>
           {/* Computer Basics hero visual: typing, documents, spreadsheets and design around one laptop */}
           <figure className="cb-hero-art">
@@ -182,7 +185,7 @@ export default function ComputerBasicsPage() {
               <div className="cbm-body">
                 <p className="cbm-num">Module 04 · Graphic Design</p>
                 <h3>Canva Graphic Design</h3>
-                <p className="cbm-desc">Practical design basics (colour, fonts and alignment) to turn ideas into eye-catching visuals.</p>
+                <p className="cbm-desc">Practical design basics (colour, fonts and alignment) to turn ideas into clear, good-looking designs.</p>
                 <ul className="cbm-chips">
                   <li>Templates &amp; elements</li><li>Colour &amp; typography</li><li>Posters &amp; slides</li><li>Print &amp; digital export</li>
                 </ul>
@@ -197,9 +200,9 @@ export default function ComputerBasicsPage() {
       <section className="section" id="schedule" aria-labelledby="schedHeading">
         <div className="container">
           <div className="section-head reveal">
-            <p className="kicker">Schedule &amp; Batches</p>
-            <h2 id="schedHeading">Two convenient Tuesday &amp; Thursday batches</h2>
-            <p className="section-sub">Both batches cover the exact same 2-month Computer Basics curriculum. Choose the timing that fits your routine.</p>
+            <p className="kicker">Schedule &amp; Timings</p>
+            <h2 id="schedHeading">Tuesday &amp; Thursday, two time options</h2>
+            <p className="section-sub">Both timings cover the exact same 2-month Computer Basics curriculum. Choose the one that fits your routine.</p>
           </div>
           <div className="course-grid">
             <article className="course-card reveal">
@@ -249,8 +252,8 @@ export default function ComputerBasicsPage() {
                 <li>Sat</li>
                 <li>Sun</li>
               </ol>
-              <p className="slot-label">Select your preferred batch (Tue &amp; Thu)</p>
-              <div className="slots"><Link href="/enroll?course=computer-basics&batch=batch-1" className="slot"><span className="slot-ico sun" aria-hidden="true"></span> <span><b>Batch 1 · 3:00 PM – 4:00 PM</b><small>Tuesday &amp; Thursday</small></span> <svg className="slot-arrow"><use href="#i-arrow"></use></svg></Link> <Link href="/enroll?course=computer-basics&batch=batch-2" className="slot"><span className="slot-ico moon" aria-hidden="true"></span> <span><b>Batch 2 · 8:00 PM – 9:00 PM</b><small>Tuesday &amp; Thursday</small></span> <svg className="slot-arrow"><use href="#i-arrow"></use></svg></Link></div>
+              <p className="slot-label">Select your preferred time (Tue &amp; Thu)</p>
+              <div className="slots"><Link href="/enroll?course=computer-basics&batch=batch-1" className="slot"><span className="slot-ico sun" aria-hidden="true"></span> <span><b>3:00 PM – 4:00 PM</b><small>Tuesday &amp; Thursday</small></span> <svg className="slot-arrow"><use href="#i-arrow"></use></svg></Link> <Link href="/enroll?course=computer-basics&batch=batch-2" className="slot"><span className="slot-ico moon" aria-hidden="true"></span> <span><b>8:00 PM – 9:00 PM</b><small>Tuesday &amp; Thursday</small></span> <svg className="slot-arrow"><use href="#i-arrow"></use></svg></Link></div>
             </aside>
           </div>
         </div>
@@ -260,7 +263,7 @@ export default function ComputerBasicsPage() {
         <div className="container">
           <div className="section-head reveal">
             <p className="kicker">Computer Basics Fees</p>
-            <h2 id="priceTitle">Transparent pricing for the complete 2-month course</h2>
+            <h2 id="priceTitle">Fees for the complete 2-month course</h2>
             <p className="section-sub">Choose monthly payments or save more with a single one-time payment for all 4 modules.</p>
           </div>
           <div className="eb-notice reveal" data-early-bird-only=""><span className="eb-tag">Early Bird Discount</span> <span>Register by <strong>19 December 2026</strong> (Asia/Karachi time) to get Early Bird pricing. Regular pricing applies automatically after the deadline.</span></div>
@@ -273,7 +276,7 @@ export default function ComputerBasicsPage() {
               <ul className="price-list">
                 <li><svg><use href="#i-check"></use></svg>Flexible monthly payments across 2 months</li>
                 <li><svg><use href="#i-check"></use></svg>Includes Typing, MS Word, MS Excel &amp; Canva</li>
-                <li><svg><use href="#i-check"></use></svg>Live Tue &amp; Thu classes (Batch 1 or Batch 2)</li>
+                <li><svg><use href="#i-check"></use></svg>Live Tue &amp; Thu classes (3–4 PM or 8–9 PM)</li>
               </ul>
               <Link href="/enroll?course=computer-basics&plan=monthly" className="btn btn-outline btn-block">Enroll Monthly</Link>
             </article>
@@ -299,20 +302,20 @@ export default function ComputerBasicsPage() {
           <div className="faq-intro reveal">
             <p className="kicker">FAQs</p>
             <h2 id="faqTitle">Computer Basics questions</h2>
-            <p className="section-sub">Have another question about batches, software or enrollment? Reach out directly on WhatsApp.</p>
-            <a href="/contact" className="btn btn-ghost" data-wa-link="Hello The Safya Academy! I have a question about the Computer Basics course.">Ask on WhatsApp <svg className="btn-ico"><use href="#i-arrow"></use></svg></a>
+            <p className="section-sub">Have another question about timings, software or enrollment? Reach out directly on WhatsApp.</p>
+            <a href={waLink("Hello The Safya Academy! I have a question about the Computer Basics course.")} target="_blank" rel="noopener" className="btn btn-ghost">Ask on WhatsApp <svg className="btn-ico"><use href="#i-arrow"></use></svg></a>
           </div>
           <div className="faq-list reveal">
             <details className="faq" open>
               <summary>Is Computer Basics a programming course?<span className="faq-ico" aria-hidden="true"></span></summary>
               <div className="faq-body">
-                <p>No. Computer Basics focuses strictly on practical everyday computer skills: English typing, Microsoft Word, Microsoft Excel, and Canva graphic design. If you are looking for coding, explore our <Link href="/scratch" style={{ color: "var(--blue)", fontWeight: "700" } as React.CSSProperties}>Scratch Programming</Link> course.</p>
+                <p>No. Computer Basics focuses strictly on practical everyday computer skills: English typing, Microsoft Word, Microsoft Excel, and Canva graphic design. If you are looking for coding, explore our <Link href="/courses/scratch" style={{ color: "var(--blue)", fontWeight: "700" } as React.CSSProperties}>Scratch Programming</Link> course.</p>
               </div>
             </details>
             <details className="faq">
               <summary>What days and times are classes held?<span className="faq-ico" aria-hidden="true"></span></summary>
               <div className="faq-body">
-                <p>Computer Basics classes run every <b>Tuesday and Thursday</b>. You can pick <b>Batch 1 (3:00 PM – 4:00 PM)</b> or <b>Batch 2 (8:00 PM – 9:00 PM)</b> during registration.</p>
+                <p>Computer Basics classes run every <b>Tuesday and Thursday</b>. You can pick <b>3:00 PM – 4:00 PM</b> or <b>8:00 PM – 9:00 PM</b> during registration.</p>
               </div>
             </details>
             <details className="faq">
@@ -333,8 +336,8 @@ export default function ComputerBasicsPage() {
       {/* ============ FINAL CTA ============ */}
       <section className="final-cta" aria-labelledby="ctaTitle">
         <div className="container final-inner reveal">
-          <h2 id="ctaTitle">Build Practical Computer Confidence in 2 Months.</h2>
-          <p>Select Batch 1 (3:00 PM – 4:00 PM) or Batch 2 (8:00 PM – 9:00 PM) on Tuesday &amp; Thursday and reserve your seat today.</p>
+          <h2 id="ctaTitle">Pick a time and register</h2>
+          <p>Choose 3:00 PM – 4:00 PM or 8:00 PM – 9:00 PM on Tuesday &amp; Thursday and register online.</p>
           <Link href="/enroll?course=computer-basics" className="btn btn-accent btn-lg">Enroll in Computer Basics <svg className="btn-ico"><use href="#i-arrow"></use></svg></Link>
         </div>
       </section>

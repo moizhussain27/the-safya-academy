@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import IconSprite from "@/components/IconSprite";
 import SiteEffects from "@/components/SiteEffects";
+import EarlyBirdPopup from "@/components/EarlyBirdPopup";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -9,6 +11,16 @@ const bricolage = Bricolage_Grotesque({
   weight: ["600", "700", "800"],
   variable: "--font-bricolage",
   display: "swap",
+});
+
+// Clash Display (Fontshare, ITF Free Font License, self-hosted): used only
+// for the big scatter wordmark in the footer.
+const clash = localFont({
+  src: "../fonts/ClashDisplay-Bold.woff2",
+  weight: "700",
+  variable: "--font-clash",
+  display: "swap",
+  preload: false,
 });
 
 const jakarta = Plus_Jakarta_Sans({
@@ -19,6 +31,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://the-safya-academy.vercel.app"),
   title: "The Safya Academy | Live Online Courses in Scratch Programming & Computer Basics",
   description:
     "The Safya Academy is an online educational institution offering practical, live interactive courses in Scratch Programming and Computer Basics (Typing, MS Office & Canva).",
@@ -40,7 +53,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${bricolage.variable} ${jakarta.variable} ${clash.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js");' }} />
       </head>
@@ -49,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
         <SiteEffects />
+        <EarlyBirdPopup />
       </body>
     </html>
   );

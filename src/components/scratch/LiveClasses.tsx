@@ -206,7 +206,7 @@ export default function LiveClasses() {
       <div className="container">
         <div className="section-head reveal">
           <p className="kicker">How classes work</p>
-          <h2 id="liveTitle">Real teacher. Real time. Real interaction.</h2>
+          <h2 id="liveTitle">Live classes with a real instructor</h2>
           <p className="sx-live-banner">
             <span>100% Online</span><i aria-hidden="true">•</i><span>Live</span><i aria-hidden="true">•</i><span>Interactive</span>
           </p>

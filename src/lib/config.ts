@@ -17,12 +17,12 @@ export const SAFYA_CONFIG = {
     cloudName: "wvlcxg6w",
     uploadPreset: "moiz hussain",
   },
-  email: "", // e.g. "hello@safyaacademy.com"
+  email: "thesafyaacademy@gmail.com",
 
   // Social links — only add accounts that really exist.
   social: {
-    facebook: "",
-    instagram: "",
+    facebook: "https://www.facebook.com/profile.php?id=61568079719387",
+    instagram: "https://www.instagram.com/thesafyaacademy/",
     youtube: "",
     tiktok: "",
   } as Record<string, string>,
