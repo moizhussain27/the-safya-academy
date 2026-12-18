@@ -13,7 +13,7 @@ const POINTS: { id: Mode; icon: string; title: string; text: string; caption: st
     text: "Every class happens in real time with an instructor. There are no pre-recorded video playlists.",
     caption: "Instructor is teaching live",
     chat: [
-      { from: "out", text: <>Today we’re making a game where Pip collects stars ⭐ Open Scratch with me!</> },
+      { from: "out", text: <>Today we’re making a game where the cat collects stars ⭐ Open Scratch with me!</> },
       { from: "in", who: "Student", text: "Ready!" },
     ],
   },
@@ -42,7 +42,7 @@ const POINTS: { id: Mode; icon: string; title: string; text: string; caption: st
     caption: "Instructor is sharing screen · build along",
     chat: [
       { from: "out", text: <>Watch: I’m putting <b>“change x by 5”</b> inside <b>forever</b>. Now you try!</> },
-      { from: "in", who: "Student", text: "Done! Pip is moving 🎉" },
+      { from: "in", who: "Student", text: "Done! My cat is moving 🎉" },
     ],
   },
   {
@@ -50,7 +50,7 @@ const POINTS: { id: Mode; icon: string; title: string; text: string; caption: st
     text: "Short challenges, discussions and show-and-tell keep children active for the whole hour.",
     caption: "2-minute class challenge",
     chat: [
-      { from: "out", text: <>⏱ Challenge: make the star spin when Pip touches it!</> },
+      { from: "out", text: <>⏱ Challenge: make the star spin when the cat touches it!</> },
       { from: "in", who: "Student", text: "Finished! Can I show mine?" },
     ],
   },
@@ -85,7 +85,7 @@ function Classroom({ mode }: { mode: (typeof POINTS)[number] }) {
             <svg className="sx-share-stage" viewBox="0 0 160 120">
               <rect width="160" height="120" rx="8" fill="#DCEBFF" />
               <rect y="92" width="160" height="28" fill="#7FCB7A" />
-              <g className="mg-pip"><use href="#pip" x="20" y="56" width="30" height="36" /></g>
+              <g className="mg-pip"><use href="#cat" x="20" y="56" width="30" height="36" /></g>
               <g className="sx-star"><use href="#i-star-fill" x="112" y="40" width="20" height="20" /></g>
             </svg>
             <span className="sx-cursor"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#0F1B3D" stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" /></svg></span>
@@ -94,7 +94,7 @@ function Classroom({ mode }: { mode: (typeof POINTS)[number] }) {
         </div>
         <div className="sx-people">
           <div className="sx-tile is-teacher"><span className="sx-avatar t">T</span><small>Instructor</small><svg className="sx-mic"><use href="#i-mic" /></svg></div>
-          <div className="sx-tile s1"><span className="sx-avatar"><svg><use href="#pip" /></svg></span><small>Student</small><span className="sx-hand"><svg><use href="#i-hand" /></svg></span><svg className="sx-mic"><use href="#i-mic" /></svg></div>
+          <div className="sx-tile s1"><span className="sx-avatar"><svg><use href="#cat" /></svg></span><small>Student</small><span className="sx-hand"><svg><use href="#i-hand" /></svg></span><svg className="sx-mic"><use href="#i-mic" /></svg></div>
           <div className="sx-tile s2"><span className="sx-avatar g"><svg><use href="#nova" /></svg></span><small>Student</small><svg className="sx-mic"><use href="#i-mic" /></svg></div>
           <div className="sx-tile s3"><span className="sx-avatar o">S</span><small>Student</small></div>
         </div>

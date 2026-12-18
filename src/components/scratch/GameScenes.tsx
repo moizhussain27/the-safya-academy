@@ -22,7 +22,7 @@ export function PlatformerScene() {
       <g transform="translate(296 40)"><rect x="0" y="0" width="3" height="30" fill="#fff" /><path d="M3 2 h16 l-5 6 l5 6 h-16z" fill="#FF8A1F" /></g>
       <use href="#i-star-fill" x="150" y="104" width="16" height="16" className="coin-row" />
       <use href="#i-star-fill" x="224" y="76" width="16" height="16" className="coin-row" />
-      <g className="sx-plat-jumper"><use href="#pip" x="36" y="120" width="30" height="36" /></g>
+      <g className="sx-plat-jumper"><use href="#cat" x="36" y="120" width="30" height="36" /></g>
       {/* HUD: timer, level, menu */}
       <rect x="8" y="8" width="64" height="20" rx="6" fill="#9966FF" /><text x="40" y="22" textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff" fontFamily="sans-serif">LEVEL 3</text>
       <rect x="78" y="8" width="60" height="20" rx="6" fill="#FFAB19" /><text x="108" y="22" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0F1B3D" fontFamily="sans-serif">⏱ 0:42</text>

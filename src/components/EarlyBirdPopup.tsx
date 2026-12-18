@@ -140,7 +140,7 @@ export default function EarlyBirdPopup() {
               ? <>Live online · ages 7–15 · new batch starts {SCRATCH_BATCH_START_LABEL}</>
               : <>Live online · {course.schedule.shortDays} · {course.duration.toLowerCase()}</>}
           </p>
-          <svg className="ebp-pip" viewBox="0 0 64 76" aria-hidden="true"><use href="#pip" /></svg>
+          <svg className="ebp-pip" viewBox="0 0 64 76" aria-hidden="true"><use href="#cat" /></svg>
         </div>
 
         <div className="ebp-body">
