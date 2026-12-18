@@ -310,14 +310,18 @@
    Each course fills the screen and pins; scrolling slides the next course
    up over it. Phones and short screens keep the normal stacked cards. */
 @media (min-width: 1000px) and (min-height: 700px) {
-  .home-courses .cc-grid { display: block; max-width: 1180px; margin-inline: auto; }
+  /* Let the course cards run edge to edge; keep the heading in the normal column. */
+  .home-courses > .container { width: 100%; }
+  .home-courses .cc-grid { display: block; max-width: none; margin-inline: 0; }
   .home-courses .cc-card {
-    position: sticky; top: calc(var(--header-h) + 20px);
-    height: min(calc(100svh - var(--header-h) - 44px), 780px);
-    display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-    border-radius: 36px;
-    box-shadow: 0 0 0 1px var(--line), 0 40px 80px -40px rgba(15, 27, 61, .45);
+    position: sticky; top: var(--header-h);
+    height: calc(100svh - var(--header-h));
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    border-radius: 0;
+    box-shadow: 0 -30px 60px -30px rgba(15, 27, 61, .35);
   }
+  /* The next course slides up like a sheet with rounded top corners. */
+  .home-courses .cc-card + .cc-card { border-radius: 40px 40px 0 0; }
   .home-courses .cc-card + .cc-card { margin-top: 32vh; }
   /* Room after the last course so it also settles in place before the page moves on. */
   .home-courses .cc-grid::after { content: ""; display: block; height: 24vh; }
@@ -339,7 +343,11 @@
   /* Second course: image on the right. */
   .home-courses .cc-card.is-cb { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
   .home-courses .cc-card.is-cb .cc-media { order: 2; }
-  .home-courses .cc-body { justify-content: center; overflow: hidden; padding: clamp(28px, 3.4vw, 52px); }
+  .home-courses .cc-body { justify-content: center; overflow: hidden; padding: clamp(32px, 4vw, 72px) clamp(32px, 5vw, 96px); }
+  .home-courses .cc-body > * { max-width: 600px; }
+  .home-courses .cc-media { padding: clamp(40px, 5vw, 96px); }
+  .home-courses .cc-media img { max-width: 760px; }
+  .home-courses .cc-badge { left: clamp(28px, 3vw, 56px); top: clamp(28px, 3vw, 48px); }
   .home-courses .cc-card h3 { font-size: clamp(2rem, 3.2vw, 2.8rem); }
   .home-courses .cc-list { margin-top: 16px; padding-top: 16px; gap: 8px; }
   .home-courses .cc-pricing { margin-top: 22px; }
