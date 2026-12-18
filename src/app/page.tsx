@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import FlagshipScratch from "@/components/home/FlagshipScratch";
+import CoursesPin from "@/components/home/CoursesPin";
 import "./home.css";
 
 export const metadata: Metadata = {
@@ -80,6 +81,8 @@ export default function HomePage() {
       </section>
 
       {/* ============ FLAGSHIP: SCRATCH ============ */}
+      <div className="hf-stack">
+      <CoursesPin />
       <FlagshipScratch />
 
       {/* ============ OUR COURSES SHOWCASE ============ */}
@@ -149,6 +152,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      </div>
       {/* ============ CERTIFICATE ============ */}
       <section className="section home-cert" aria-labelledby="certHomeTitle">
         <div className="container hc-grid">

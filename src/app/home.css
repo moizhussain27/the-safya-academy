@@ -325,7 +325,16 @@
   /* The heading stays its normal size and holds just under the header while
      the Scratch course slides up over it; Computer Basics then slides up over
      Scratch. Pure CSS sticky, so it moves at native scroll speed. */
-  .home-courses .section-head { position: sticky; top: calc(var(--header-h) + 24px); z-index: 0; }
+  /* Blue Scratch section and the Our Courses heading pin in place the moment
+     the first course card reaches the bottom of the screen; scrolling then
+     slides the cards up over them. Plain CSS sticky, native scroll. */
+  .hf-stack { position: relative; background: var(--sky-50); }
+  .hf-stack .home-flagship {
+    position: sticky; z-index: 0;
+    top: calc(100svh - var(--pin-flag, 100svh) - 36px - var(--pin-head, 0px) - 20px);
+  }
+  .home-courses.section { position: relative; z-index: 1; background: transparent; padding-bottom: 0; }
+  .home-courses .section-head { position: sticky; z-index: 0; top: calc(100svh - var(--pin-head, 0px) - 20px); }
   .home-courses .cc-grid { position: relative; z-index: 1; }
   /* Bring the first course right up under the heading, so it starts rising as
      soon as the blue Scratch section scrolls away. */
