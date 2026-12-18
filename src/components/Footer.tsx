@@ -14,24 +14,21 @@ export default function Footer() {
       <FooterMark />
       <div className="container footer-grid">
         <div className="f-brand">
-          <Link href="/" className="brand brand-light" aria-label="The Safya Academy — Home">
-            <span className="brand-badge" aria-hidden="true">
-              <img src="/assets/logo-mark.webp" width={44} height={44} alt="" />
-            </span>
-            <span className="brand-text"><b>THE SAFYA</b><small>ACADEMY</small></span>
+          <Link href="/" className="f-logo" aria-label="The Safya Academy — Home">
+            <img src="/assets/logo-mark.webp" width={72} height={72} alt="" />
           </Link>
-          <p>Live online classes in Scratch Programming and Computer Basics for ages 7–15.</p>
-          <Link href="/enroll" className="btn btn-accent f-cta">Register Now <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
-        </div>
-
-        <div className="f-col">
-          <h3>Our Courses</h3>
-          <ul>
-            <li><Link href="/courses/scratch">Scratch Programming (4 Months)</Link></li>
-            <li><Link href="/courses/computer-basics">Computer Basics (2 Months)</Link></li>
-            <li><Link href="/#compare">Compare Courses</Link></li>
-            <li><Link href="/enroll">Enroll Now</Link></li>
-          </ul>
+          <div className="f-icons">
+            {WA_NUMBER ? (
+              <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp" /></svg></a>
+            ) : null}
+            {SAFYA_CONFIG.email ? (
+              <a href={`mailto:${encodeURI(SAFYA_CONFIG.email)}`} aria-label="Email"><svg aria-hidden="true"><use href="#i-mail" /></svg></a>
+            ) : null}
+            {socials.map((k) => (
+              <a key={k} href={encodeURI(social[k])} target="_blank" rel="noopener">{SOCIAL_NAMES[k]}</a>
+            ))}
+            <Link href="/enroll" aria-label="Register"><svg aria-hidden="true"><use href="#i-arrow" /></svg></Link>
+          </div>
         </div>
 
         <div className="f-col">
@@ -41,39 +38,35 @@ export default function Footer() {
             <li><Link href="/contact">Contact Us</Link></li>
             <li><Link href="/courses/scratch#faqs">Scratch FAQs</Link></li>
             <li><Link href="/courses/computer-basics#faqs">Computer Basics FAQs</Link></li>
+            <li><Link href="/enroll">Enroll Now</Link></li>
+          </ul>
+        </div>
+
+        <div className="f-col">
+          <h3>Courses</h3>
+          <ul>
+            <li><Link href="/courses/scratch">Scratch Programming</Link></li>
+            <li><Link href="/courses/computer-basics">Computer Basics</Link></li>
+            <li><Link href="/courses">All Courses</Link></li>
+            <li><Link href="/#compare">Compare Courses</Link></li>
           </ul>
         </div>
 
         <div className="f-col" id="footerContact">
           <h3>Contact</h3>
           <ul id="contactList">
+            <li className="f-line"><b>Scratch: Sat &amp; Sun</b> 3–4 PM / 8–9 PM</li>
+            <li className="f-line"><b>Computer Basics: Tue &amp; Thu</b> 3–4 PM / 8–9 PM</li>
             {WA_NUMBER ? (
-              <li>
-                <a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener">
-                  <svg><use href="#i-whatsapp" /></svg>
-                  {SAFYA_CONFIG.whatsappDisplay || "+" + WA_NUMBER}
-                </a>
-              </li>
+              <li><a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener">WhatsApp {SAFYA_CONFIG.whatsappDisplay || "+" + WA_NUMBER}</a></li>
             ) : null}
             {SAFYA_CONFIG.email ? (
-              <li>
-                <a href={`mailto:${encodeURI(SAFYA_CONFIG.email)}`}>
-                  <svg><use href="#i-mail" /></svg>
-                  {SAFYA_CONFIG.email}
-                </a>
-              </li>
+              <li><a href={`mailto:${encodeURI(SAFYA_CONFIG.email)}`}>{SAFYA_CONFIG.email}</a></li>
             ) : null}
-            <li className="f-hours"><b>Scratch</b> Sat &amp; Sun · 3–4 PM / 8–9 PM</li>
-            <li className="f-hours"><b>Computer Basics</b> Tue &amp; Thu · 3–4 PM / 8–9 PM</li>
             {!WA_NUMBER && !SAFYA_CONFIG.email ? (
-              <li><Link href="/enroll"><svg><use href="#i-arrow" /></svg>Enrollment form</Link></li>
+              <li><Link href="/enroll">Enrollment form</Link></li>
             ) : null}
           </ul>
-          <div className="socials" id="socialList">
-            {socials.map((k) => (
-              <a key={k} href={encodeURI(social[k])} target="_blank" rel="noopener">{SOCIAL_NAMES[k]}</a>
-            ))}
-          </div>
         </div>
       </div>
       <div className="container f-bottom">
