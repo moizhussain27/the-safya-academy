@@ -31,23 +31,22 @@ export default function Footer() {
         </div>
 
         <div className="f-col">
-          <h3>Academy</h3>
-          <ul>
-            <li><Link href="/about">About Us</Link></li>
-            <li><Link href="/contact">Contact Us</Link></li>
-            <li><Link href="/courses/scratch#faqs">Scratch FAQs</Link></li>
-            <li><Link href="/courses/computer-basics#faqs">Computer Basics FAQs</Link></li>
-            <li><Link href="/enroll">Enroll Now</Link></li>
-          </ul>
-        </div>
-
-        <div className="f-col">
           <h3>Courses</h3>
           <ul>
             <li><Link href="/courses/scratch">Scratch Programming</Link></li>
             <li><Link href="/courses/computer-basics">Computer Basics</Link></li>
             <li><Link href="/courses">All Courses</Link></li>
             <li><Link href="/#compare">Compare Courses</Link></li>
+          </ul>
+        </div>
+
+        <div className="f-col">
+          <h3>Academy</h3>
+          <ul>
+            <li><Link href="/about">About Us</Link></li>
+            <li><Link href="/contact">Contact Us</Link></li>
+            <li><Link href="/courses#faqs">FAQs</Link></li>
+            <li><Link href="/enroll">Enroll Now</Link></li>
           </ul>
         </div>
 

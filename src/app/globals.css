@@ -2046,3 +2046,24 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
   .site-footer .footer-grid { grid-template-columns: 1fr; }
   .site-footer .f-brand { flex-direction: column; align-items: flex-start; }
 }
+
+/* Footer bottom row, measured from the reference: the logo lines up with the
+   wordmark's left edge; the three columns start at 47%, 66% and 77% of the
+   width, with roomy ~49px rows. */
+@media (min-width: 1001px) {
+  .site-footer .footer-grid {
+    width: 100%; max-width: none; margin: 0; padding-inline: 3.4vw;
+    grid-template-columns: 44fr 18.3fr 11.2fr 19.7fr; column-gap: 0;
+  }
+  .site-footer .f-col { padding-right: 24px; }
+  .site-footer .f-col h3 { font-size: 1.05rem; margin-bottom: 32px; }
+  .site-footer .f-col ul { gap: 22px; }
+  .site-footer .f-col a, .site-footer .f-line { font-size: 1.12rem; line-height: 1.5; }
+  .site-footer .f-brand { margin-top: -30px; }
+  .site-footer .f-logo img { width: 80px; height: 80px; }
+  .site-footer .f-bottom { width: 100%; max-width: none; margin: 0; padding-inline: 3.4vw; }
+}
+@media (min-width: 1001px) {
+  .site-footer .f-col a { white-space: nowrap; }
+  .site-footer .f-line b { display: block; }
+}
