@@ -951,26 +951,18 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
    letters. On hover a soft spotlight follows the cursor and fills the
    letters beneath it (position set by FooterMark). */
 .f-mark {
-  display: flex; justify-content: center; align-items: center; white-space: nowrap;
-  flex: 1; padding: 0 2vw; margin-bottom: clamp(28px, 5vw, 72px);
-  font-family: var(--font-anton), "Arial Narrow", sans-serif; font-weight: 400;
-  font-size: 12.3vw; line-height: 1; letter-spacing: .005em; text-transform: uppercase;
-  user-select: none;
+  display: flex; align-items: center; flex: 1;
+  padding: 0 2.4vw; margin-bottom: clamp(28px, 5vw, 72px); user-select: none;
 }
-.f-mark span {
-  padding: .04em 0; color: transparent;
-  -webkit-text-stroke: 1.2px rgba(255, 255, 255, .34);
-  background: radial-gradient(circle var(--spot) at var(--mx) var(--my), rgba(255, 255, 255, .95) 0%, rgba(214, 230, 255, .6) 45%, rgba(255, 255, 255, 0) 100%) no-repeat;
-  -webkit-background-clip: text; background-clip: text;
-  /* Slow, calm spotlight: it opens over 2s and drifts after the cursor. */
-  transition: --spot 2s var(--ease), --mx 1.2s var(--ease), --my 1.2s var(--ease);
-}
-@property --spot { syntax: "<length>"; inherits: true; initial-value: 0px; }
-@property --mx { syntax: "<length>"; inherits: true; initial-value: 0px; }
-@property --my { syntax: "<length>"; inherits: true; initial-value: 0px; }
+/* SVG wordmark: vector outline, so it stays sharp on every screen. */
+.f-mark svg { display: block; width: 100%; height: auto; overflow: visible; }
+.f-mark text { font-family: var(--font-anton), "Arial Narrow", sans-serif; font-size: 100px; letter-spacing: .5px; }
+.fm-line { fill: none; stroke: rgba(255, 255, 255, .5); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+.fm-fill { fill: #F2F7FF; }
+/* Spotlight: opens slowly (2s) and drifts after the cursor (1.2s). */
+.fm-spot { r: 0px; transition: r 2s var(--ease), cx 1.2s var(--ease), cy 1.2s var(--ease); }
 @media (hover: hover) and (pointer: fine) {
-  /* Small radius: just the letter under the cursor and its neighbours. */
-  .f-mark:hover { --spot: clamp(70px, 8vw, 130px); }
+  .f-mark svg:hover .fm-spot { r: 62px; }
 }
 .f-cta { margin-top: 22px; }
 /* On the blue footer the button is white with brand-blue text. */
