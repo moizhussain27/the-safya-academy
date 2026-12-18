@@ -12,6 +12,7 @@ import {
   formatPKR, getAllCourses, getBatch, getCourse, getKarachiTimestamp, getPlanPricing, type PlanId,
 } from "@/lib/courses";
 import { useEarlyBird } from "@/lib/useEarlyBird";
+import { FIELD_ORDER as ORDER, fieldError, type FieldName, type TextField } from "@/lib/registration";
 
 const COURSE_THUMBS: Record<string, string> = {
   scratch: "/assets/home/course-scratch-2k-700.webp",
@@ -25,13 +26,6 @@ function shortTime(t: string) {
 
 const EASYPAISA = SAFYA_CONFIG.easypaisa;
 const CLOUDINARY = SAFYA_CONFIG.cloudinary;
-const NAME_RE = /^[\p{L}][\p{L}\s.'-]{1,59}$/u;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-type TextField = "studentName" | "studentAge" | "parentName" | "whatsapp" | "email";
-type ChoiceField = "courseId" | "batchId" | "paymentPlan";
-type FieldName = TextField | ChoiceField;
-const ORDER: FieldName[] = ["courseId", "batchId", "paymentPlan", "studentName", "studentAge", "parentName", "whatsapp", "email"];
 
 type Receipt = { status: "idle" | "uploading" | "done" | "error"; message: string; url: string; hasFile: boolean };
 
@@ -80,7 +74,11 @@ export default function EnrollForm() {
     } : null);
   };
   useEffect(() => () => { if (previewRef.current) URL.revokeObjectURL(previewRef.current); }, []);
-  const [result, setResult] = useState<{ message: string; url: string } | null>(null);
+  // reference set = saved in the database; empty = WhatsApp-only fallback.
+  const [result, setResult] = useState<{ message: string; url: string; reference: string } | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [honeypot, setHoneypot] = useState("");
   const [copyLabel, setCopyLabel] = useState("Copy details");
   const [epCopyLabel, setEpCopyLabel] = useState("Copy number");
 
@@ -107,53 +105,10 @@ export default function EnrollForm() {
   const pricingNow = now ?? new Date("2026-12-01T12:00:00+05:00");
   const pricing = getPlanPricing(courseId, planId, pricingNow);
 
-  /* ---------- Validation (same rules as before) ---------- */
+  /* ---------- Validation (shared with the /api/register endpoint) ---------- */
   const validate = useCallback(
-    (name: FieldName, vals = values, cId = courseId, bId = batchId, pId: string = planId): string => {
-      const c = getCourse(cId);
-      switch (name) {
-        case "courseId": return c ? "" : "Please select a course.";
-        case "batchId": return getBatch(cId, bId) ? "" : "Please select your preferred class time.";
-        case "paymentPlan": return getPlanPricing(cId, pId) ? "" : "Please choose a payment plan.";
-        case "studentName": {
-          const v = vals.studentName.trim();
-          if (!v) return "Please enter the student’s name.";
-          if (!NAME_RE.test(v)) return "Please enter a valid name (letters only).";
-          return "";
-        }
-        case "studentAge": {
-          const v = vals.studentAge.trim();
-          if (!v) return "Please enter the student’s age.";
-          if (!/^\d{1,2}$/.test(v)) return "Please enter the age as a number.";
-          const n = parseInt(v, 10);
-          if (c && (n < c.enrollment.minAge || n > c.enrollment.maxAge)) return c.enrollment.ageError;
-          return "";
-        }
-        case "parentName": {
-          const v = vals.parentName.trim();
-          if (!v) {
-            if (!c) return "Please enter the father’s or guardian’s name.";
-            const n = parseInt(vals.studentAge.trim(), 10);
-            const req = c.enrollment.parentAlwaysRequired || (!isNaN(n) && n < c.enrollment.parentRequiredUnderAge);
-            return req ? "Please enter the father’s or guardian’s name." : "";
-          }
-          if (!NAME_RE.test(v)) return "Please enter a valid name (letters only).";
-          return "";
-        }
-        case "whatsapp": {
-          const clean = vals.whatsapp.replace(/[\s\-().]/g, "");
-          if (!clean) return "Please enter a WhatsApp number.";
-          if (!/^\+?\d{10,15}$/.test(clean)) return "Please enter a valid WhatsApp number (e.g. 0300 1234567).";
-          return "";
-        }
-        case "email": {
-          const v = vals.email.trim();
-          if (!v) return "Please enter an email address.";
-          if (!EMAIL_RE.test(v)) return "Please enter a valid email address.";
-          return "";
-        }
-      }
-    },
+    (name: FieldName, vals = values, cId = courseId, bId = batchId, pId: string = planId): string =>
+      fieldError(name, { ...vals, courseId: cId, batchId: bId, planId: pId }),
     [values, courseId, batchId, planId],
   );
 
@@ -283,7 +238,7 @@ export default function EnrollForm() {
   }
 
   /* ---------- WhatsApp message ---------- */
-  function buildMessage(): string {
+  function buildMessage(reference = ""): string {
     const submittedAt = new Date();
     const b = getBatch(courseId, batchId)!;
     const p = getPlanPricing(courseId, planId, submittedAt)!; // re-evaluated at the exact submission instant
@@ -296,7 +251,13 @@ export default function EnrollForm() {
       whatsapp: values.whatsapp.trim(),
       email: values.email.trim(),
     };
-    const lines = [
+    const lines = reference ? [
+      "Hello The Safya Academy!",
+      "I just registered on your website. My reference is *" + reference + "*.",
+      "",
+      "*Course:* " + r.courseName + " (" + r.courseDuration + ")",
+      "*Student Name:* " + r.studentName,
+    ] : [
       "Hello The Safya Academy!",
       "I would like to register for *" + r.courseName + "*.",
       "",
@@ -312,6 +273,7 @@ export default function EnrollForm() {
       "*Student Age:* " + r.studentAge,
     ];
     if (r.parentName) lines.push("*Father/Guardian:* " + r.parentName);
+    if (reference) return lines.join("\n");
     lines.push(
       "*WhatsApp:* " + r.whatsapp,
       "*Email:* " + r.email,
@@ -355,10 +317,59 @@ export default function EnrollForm() {
       return;
     }
 
+    void save();
+  }
+
+  /** WhatsApp-only route, used when the database is not set up. */
+  function sendViaWhatsApp() {
     const message = buildMessage();
     const url = WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}` : "";
-    setResult({ message, url });
+    setSubmitError("");
+    setResult({ message, url, reference: "" });
     if (url) window.open(url, "_blank", "noopener");
+  }
+
+  async function save() {
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      const res = await fetch("/api/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          courseId, batchId, planId, ...values, receiptUrl: receipt.url, website: honeypot,
+        }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.ok && data.reference) {
+        const reference = String(data.reference);
+        const message = buildMessage(reference);
+        const url = WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}` : "";
+        setResult({ message: reference, url, reference });
+        return;
+      }
+      if (res.status === 503 && data.error === "not_configured") {
+        sendViaWhatsApp();
+        return;
+      }
+      if (res.status === 422 && data.fields) {
+        const f = data.fields as Record<string, string>;
+        setErrors((e) => ({ ...e, ...f }));
+        if (f.receipt) setReceipt((r) => ({ ...r, status: "error", message: f.receipt }));
+        const first = ORDER.find((n) => f[n]);
+        if (first) formRef.current?.querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus();
+        else receiptInputRef.current?.focus();
+        return;
+      }
+      setSubmitError(res.status === 429
+        ? "Too many attempts. Please wait a few minutes and try again."
+        : "We couldn’t save your registration right now. Please try again in a moment.");
+    } catch {
+      setSubmitError("Connection problem. Check your internet and try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   useEffect(() => {
@@ -409,7 +420,7 @@ export default function EnrollForm() {
         <ol className="steps">
           <li><span>1</span><div><b>Choose course &amp; time</b><small>Pick Scratch Programming or Computer Basics with your preferred class slot.</small></div></li>
           <li><span>2</span><div><b>Transfer fee &amp; attach receipt</b><small>Send the applicable fee via Easypaisa and upload the screenshot.</small></div></li>
-          <li><span>3</span><div><b>Send on WhatsApp for verification</b><small>Your registration is marked pending until our team verifies your receipt and confirms your seat.</small></div></li>
+          <li><span>3</span><div><b>Submit &amp; get confirmed</b><small>Submit the form. Our team verifies your receipt and confirms your seat on WhatsApp.</small></div></li>
         </ol>
 
         <div className="summary-card" id="summaryCard" aria-live="polite">
@@ -640,48 +651,97 @@ export default function EnrollForm() {
             </p>
           </div>
 
-          <button type="submit" className="btn btn-primary btn-lg btn-block" id="enrollSubmit">
-            <svg className="btn-ico"><use href="#i-check" /></svg> Confirm Registration
+          {/* Hidden from people; bots that fill every field are ignored. */}
+          <div className="hp-field" aria-hidden="true">
+            <label htmlFor="website">Website</label>
+            <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(ev) => setHoneypot(ev.target.value)} />
+          </div>
+          <button type="submit" className="btn btn-primary btn-lg btn-block" id="enrollSubmit" disabled={submitting} aria-busy={submitting}>
+            {submitting
+              ? <><span className="btn-spin" aria-hidden="true" /> Submitting…</>
+              : <><svg className="btn-ico"><use href="#i-check" /></svg> Confirm Registration</>}
           </button>
-          <p className="form-foot">This opens WhatsApp with your details filled in. Press <b>Send</b>, and we will confirm your seat after checking the payment.</p>
+          {submitError ? (
+            <div className="submit-error" role="alert">
+              <p>{submitError}</p>
+              <button type="button" className="link-btn" onClick={sendViaWhatsApp}>Send on WhatsApp instead</button>
+            </div>
+          ) : null}
+          <p className="form-foot">Your details go securely to The Safya Academy. We confirm your seat on WhatsApp after checking the payment.</p>
         </form>
 
         {/* Result panel */}
         <div className={`form-result${result && !result.url ? " warn" : ""}`} id="formResult" hidden={!result} tabIndex={-1} aria-live="polite" ref={resultRef}>
           <div className="result-ico" aria-hidden="true"><svg><use href="#i-check" /></svg></div>
-          {result?.url ? (
+          {result?.reference ? (
             <>
-              <h3 id="resultTitle">Almost done — send your registration</h3>
-              <p id="resultText">We opened WhatsApp with your registration summary. Your registration is <b>not sent yet</b>: press <b>Send</b> in WhatsApp so our team can verify your payment and confirm your seat. If WhatsApp did not open, use the button below. Status remains <b>Pending Verification</b> until confirmed.</p>
+              <h3 id="resultTitle">Registration received!</h3>
+              <p id="resultText">Thank you. We have saved <b>{values.studentName.trim()}</b>’s registration for <b>{course.name}</b>. Our team will check your payment and confirm the seat on your WhatsApp number <b>{values.whatsapp.trim()}</b>.</p>
+              <div className="result-ref">
+                <small>Your reference</small>
+                <b id="resultRef">{result.reference}</b>
+              </div>
+              <div className="result-actions">
+                <button
+                  type="button" className="btn btn-primary" id="resultCopyBtn"
+                  onClick={() => {
+                    copyText(result.reference).then(
+                      () => { setCopyLabel("Copied!"); window.setTimeout(() => setCopyLabel("Copy reference"), 2000); },
+                      () => setCopyLabel("Select the text to copy"),
+                    );
+                  }}
+                >
+                  <svg className="btn-ico"><use href="#i-copy" /></svg> <span>{copyLabel === "Copy details" ? "Copy reference" : copyLabel}</span>
+                </button>
+                {result.url ? (
+                  <a className="btn btn-ghost" id="resultWaBtn" href={result.url} target="_blank" rel="noopener"><svg className="btn-ico"><use href="#i-whatsapp" /></svg> Questions? WhatsApp us</a>
+                ) : null}
+              </div>
             </>
           ) : (
             <>
-              <h3 id="resultTitle">Your registration summary is ready</h3>
-              <p id="resultText">WhatsApp is not connected yet, so this registration has NOT been sent. Please copy your summary below and send it to The Safya Academy directly.</p>
+              {result?.url ? (
+                <>
+                  <h3 id="resultTitle">Almost done — send your registration</h3>
+                  <p id="resultText">We opened WhatsApp with your registration summary. Press <b>Send</b> in WhatsApp so our team can verify your payment and confirm your seat. If WhatsApp did not open, use the button below.</p>
+                </>
+              ) : (
+                <>
+                  <h3 id="resultTitle">Your registration summary is ready</h3>
+                  <p id="resultText">WhatsApp is not connected yet, so this registration has NOT been sent. Please copy your summary below and send it to The Safya Academy directly.</p>
+                </>
+              )}
+              <pre className="result-msg" id="resultMsg">{result?.message}</pre>
+              <div className="result-actions">
+                {result?.url ? (
+                  <a className="btn btn-primary" id="resultWaBtn" href={result.url} target="_blank" rel="noopener"><svg className="btn-ico"><use href="#i-whatsapp" /></svg> Open WhatsApp</a>
+                ) : null}
+                <button
+                  type="button" className="btn btn-ghost" id="resultCopyBtn"
+                  onClick={() => {
+                    copyText(result?.message || "").then(
+                      () => { setCopyLabel("Copied!"); window.setTimeout(() => setCopyLabel("Copy details"), 2000); },
+                      () => setCopyLabel("Select the text to copy"),
+                    );
+                  }}
+                >
+                  <svg className="btn-ico"><use href="#i-copy" /></svg> <span>{copyLabel}</span>
+                </button>
+              </div>
             </>
           )}
-          <pre className="result-msg" id="resultMsg">{result?.message}</pre>
-          <div className="result-actions">
-            {result?.url ? (
-              <a className="btn btn-primary" id="resultWaBtn" href={result.url} target="_blank" rel="noopener"><svg className="btn-ico"><use href="#i-whatsapp" /></svg> Open WhatsApp</a>
-            ) : null}
-            <button
-              type="button" className="btn btn-ghost" id="resultCopyBtn"
-              onClick={() => {
-                copyText(result?.message || "").then(
-                  () => { setCopyLabel("Copied!"); window.setTimeout(() => setCopyLabel("Copy details"), 2000); },
-                  () => setCopyLabel("Select the text to copy"),
-                );
-              }}
-            >
-              <svg className="btn-ico"><use href="#i-copy" /></svg> <span>{copyLabel}</span>
-            </button>
-          </div>
           <button
             type="button" className="link-btn" id="resultEditBtn"
-            onClick={() => { setResult(null); window.setTimeout(() => document.getElementById("studentName")?.focus(), 0); }}
+            onClick={() => {
+              if (result?.reference) {
+                setValues({ ...values, studentName: "", studentAge: "" });
+                clearReceipt();
+              }
+              setResult(null);
+              window.setTimeout(() => document.getElementById("studentName")?.focus(), 0);
+            }}
           >
-            ← Edit details
+            {result?.reference ? "+ Register another student" : "← Edit details"}
           </button>
         </div>
       </div>

@@ -981,6 +981,20 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
   font-family: var(--font-body); font-size: .9rem; line-height: 1.6; color: var(--ink-2);
   box-shadow: 0 0 0 1px var(--line);
 }
+.result-ref {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+  margin: 20px auto 22px; padding: 12px 26px; border-radius: 16px;
+  background: var(--sky-50); border: 1px dashed #9DB7EE;
+}
+.result-ref small { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.result-ref b { font-family: var(--font-display); font-size: 1.55rem; letter-spacing: .06em; color: var(--ink); }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.submit-error { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #FDECEC; color: #A12121; font-size: .92rem; text-align: center; }
+.submit-error p { margin: 0 0 4px; }
+.submit-error .link-btn { color: #A12121; text-decoration: underline; }
+#enrollSubmit[disabled] { opacity: .8; cursor: progress; }
+.btn-spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.4); border-top-color: #fff; animation: btnSpin .8s linear infinite; }
+@keyframes btnSpin { to { transform: rotate(360deg); } }
 .result-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 12px; }
 
 /* =========================================================
