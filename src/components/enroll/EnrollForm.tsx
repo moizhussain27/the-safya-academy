@@ -176,6 +176,27 @@ export default function EnrollForm() {
     setReceipt({ status: "idle", message: "", url: "", hasFile: false });
   }
 
+  /* Shrink phone screenshots (often 2–5 MB PNG) to a small JPEG before
+     upload, so the upload takes a second instead of a long wait. */
+  async function shrinkImage(file: File): Promise<Blob> {
+    try {
+      const bmp = await createImageBitmap(file);
+      const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
+      const canvas = document.createElement("canvas");
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return file;
+      ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(bmp, 0, 0, w, h);
+      bmp.close();
+      const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", 0.82));
+      return blob && blob.size < file.size ? blob : file;
+    } catch {
+      return file;
+    }
+  }
+
   async function onReceiptChange(e: React.ChangeEvent<HTMLInputElement>) {
     const input = e.currentTarget;
     const file = input.files && input.files[0];
@@ -190,9 +211,9 @@ export default function EnrollForm() {
       setReceipt({ status: "error", message: "Choose a JPG, PNG or WebP image.", url: "", hasFile: false });
       return;
     }
-    if (file.size > 5 * 1024 * 1024) {
+    if (file.size > 15 * 1024 * 1024) {
       input.value = "";
-      setReceipt({ status: "error", message: "The screenshot must be 5 MB or smaller.", url: "", hasFile: false });
+      setReceipt({ status: "error", message: "The screenshot must be 15 MB or smaller.", url: "", hasFile: false });
       return;
     }
     if (!CLOUDINARY.cloudName || !CLOUDINARY.uploadPreset) {
@@ -200,9 +221,11 @@ export default function EnrollForm() {
       return;
     }
 
-    setReceipt({ status: "uploading", message: "UPLOADING...", url: "", hasFile: true });
+    setReceipt({ status: "uploading", message: "Uploading screenshot…", url: "", hasFile: true });
+    const small = await shrinkImage(file);
+    if (uploadId !== uploadIdRef.current) return;
     const body = new FormData();
-    body.append("file", file);
+    body.append("file", small, small === file ? file.name : file.name.replace(/\.\w+$/, "") + ".jpg");
     body.append("upload_preset", CLOUDINARY.uploadPreset);
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 30000);
@@ -559,7 +582,7 @@ export default function EnrollForm() {
             <label htmlFor="paymentReceipt">Payment Screenshot <span>(Required)</span></label>
             <div className="receipt-upload">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5" /></svg>
-              <span><b>Upload payment screenshot</b><small id="receiptHelp">Tap to choose an image (JPG, PNG or WebP · max 5 MB)</small></span>
+              <span><b>Upload payment screenshot</b><small id="receiptHelp">Tap to choose an image (JPG, PNG or WebP · max 15 MB)</small></span>
               <input
                 ref={receiptInputRef} id="paymentReceipt" name="paymentReceipt" type="file" accept="image/jpeg,image/png,image/webp" required
                 aria-label="Upload payment screenshot" aria-describedby="receiptHelp receiptStatus" onChange={onReceiptChange}
