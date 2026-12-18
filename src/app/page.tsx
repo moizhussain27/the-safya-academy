@@ -104,7 +104,7 @@ export default function HomePage() {
                 <p className="cc-desc">Children learn real programming ideas by building their own games, animations and stories, ending with a 2D platformer of their own.</p>
                 <ul className="cc-meta">
                   <li><svg><use href="#i-calendar"></use></svg>Sat &amp; Sun</li>
-                  <li><svg><use href="#i-video"></use></svg>Live online · 1 hr</li>
+                  <li><svg><use href="#i-video"></use></svg>Live online</li>
                 </ul>
                 <ul className="cc-list">
                   <li><svg><use href="#i-check"></use></svg>Visual block programming fundamentals (loops, events, variables)</li>
@@ -113,8 +113,8 @@ export default function HomePage() {
                   <li><svg><use href="#i-check"></use></svg>Logical thinking, debugging &amp; problem-solving habits</li>
                 </ul>
                 <div className="cc-pricing">
-                  <div><small>Monthly Fee</small> <strong><s data-early-bird-only="" data-price-course="scratch" data-price-plan="monthly" data-price-part="regular">Rs. 5,000</s> <span data-price-course="scratch" data-price-plan="monthly" data-price-part="active">Rs. 4,200</span></strong></div>
-                  <div><small>One-Time (All 4 Months)</small> <strong><s data-early-bird-only="" data-price-course="scratch" data-price-plan="onetime" data-price-part="regular">Rs. 15,000</s> <span data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 10,000</span></strong></div>
+                  <div><small>Monthly fee</small> <strong><span data-price-course="scratch" data-price-plan="monthly" data-price-part="active">Rs. 4,200</span> <em>/ month</em></strong> <s data-early-bird-only="" data-price-course="scratch" data-price-plan="monthly" data-price-part="regular">Rs. 5,000</s></div>
+                  <div><small>One-time fee</small> <strong><span data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 10,000</span> <em>full course</em></strong> <s data-early-bird-only="" data-price-course="scratch" data-price-plan="onetime" data-price-part="regular">Rs. 15,000</s></div>
                 </div>
                 <div className="cc-actions"><Link href="/courses/scratch" className="btn btn-ghost">Course Details</Link> <Link href="/enroll?course=scratch" className="btn btn-primary">Enroll Now <svg className="btn-ico"><use href="#i-arrow"></use></svg></Link></div>
               </div>
@@ -130,7 +130,7 @@ export default function HomePage() {
                 <p className="cc-desc">Hands-on everyday computer literacy focused on typing accuracy, Microsoft Office documents and spreadsheets, plus graphic design with Canva.</p>
                 <ul className="cc-meta">
                   <li><svg><use href="#i-calendar"></use></svg>Tue &amp; Thu</li>
-                  <li><svg><use href="#i-clock"></use></svg>3–4 PM or 8–9 PM</li>
+                  <li><svg><use href="#i-video"></use></svg>Live online</li>
                 </ul>
                 <ul className="cc-list">
                   <li><svg><use href="#i-check"></use></svg>English typing practice for speed, posture &amp; accuracy</li>
@@ -139,8 +139,8 @@ export default function HomePage() {
                   <li><svg><use href="#i-check"></use></svg>Canva graphic design for posters, slides &amp; creative projects</li>
                 </ul>
                 <div className="cc-pricing">
-                  <div><small>Monthly Fee</small> <strong><s data-early-bird-only="" data-price-course="computer-basics" data-price-plan="monthly" data-price-part="regular">Rs. 3,500</s> <span data-price-course="computer-basics" data-price-plan="monthly" data-price-part="active">Rs. 3,000</span></strong></div>
-                  <div><small>One-Time (2 Months)</small> <strong><s data-early-bird-only="" data-price-course="computer-basics" data-price-plan="onetime" data-price-part="regular">Rs. 6,000</s> <span data-price-course="computer-basics" data-price-plan="onetime" data-price-part="active">Rs. 5,500</span></strong></div>
+                  <div><small>Monthly fee</small> <strong><span data-price-course="computer-basics" data-price-plan="monthly" data-price-part="active">Rs. 3,000</span> <em>/ month</em></strong> <s data-early-bird-only="" data-price-course="computer-basics" data-price-plan="monthly" data-price-part="regular">Rs. 3,500</s></div>
+                  <div><small>One-time fee</small> <strong><span data-price-course="computer-basics" data-price-plan="onetime" data-price-part="active">Rs. 5,500</span> <em>full course</em></strong> <s data-early-bird-only="" data-price-course="computer-basics" data-price-plan="onetime" data-price-part="regular">Rs. 6,000</s></div>
                 </div>
                 <div className="cc-actions"><Link href="/courses/computer-basics" className="btn btn-ghost">Course Details</Link> <Link href="/enroll?course=computer-basics" className="btn btn-accent">Enroll Now <svg className="btn-ico"><use href="#i-arrow"></use></svg></Link></div>
               </div>

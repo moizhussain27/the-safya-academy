@@ -954,7 +954,9 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
 }
 .f-mark span { transition: color .35s var(--ease), -webkit-text-stroke-color .35s; }
 .f-mark i { width: .28em; }
-.f-mark span:hover { color: var(--orange); -webkit-text-stroke-color: var(--orange); }
+@media (hover: hover) and (pointer: fine) {
+  .f-mark span:hover { color: var(--orange); -webkit-text-stroke-color: var(--orange); }
+}
 .f-cta { margin-top: 22px; }
 .f-hours { font-size: .88rem; line-height: 1.45; color: #8F9BBA; }
 .f-hours b { display: block; color: #fff; font-weight: 600; font-size: .9rem; }
