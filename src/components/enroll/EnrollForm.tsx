@@ -14,8 +14,8 @@ import {
 import { useEarlyBird } from "@/lib/useEarlyBird";
 
 const COURSE_THUMBS: Record<string, string> = {
-  scratch: "/assets/home/course-scratch-build-700.webp",
-  "computer-basics": "/assets/home/course-computer-basics-thumb-700.webp",
+  scratch: "/assets/home/course-scratch-2k-700.webp",
+  "computer-basics": "/assets/home/course-computer-basics-2k-700.webp",
 };
 
 /** "3:00 PM – 4:00 PM" -> "3:00 – 4:00 PM" when both ends share AM/PM. */
