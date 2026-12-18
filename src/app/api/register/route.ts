@@ -111,7 +111,8 @@ export async function POST(request: Request) {
         method: "POST",
         headers: {
           apikey: key,
-          Authorization: `Bearer ${key}`,
+          // New "sb_secret_..." keys go in apikey only; old JWT keys also need Bearer.
+          ...(key.startsWith("eyJ") ? { Authorization: `Bearer ${key}` } : {}),
           "Content-Type": "application/json",
           Prefer: "return=minimal",
         },
