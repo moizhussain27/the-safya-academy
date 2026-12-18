@@ -221,3 +221,40 @@
 }
 @keyframes ocSeat { 0%, 100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-4px); } }
 @keyframes ocFlame { from { transform: scale(1) rotate(-4deg); } to { transform: scale(1.12) rotate(4deg); } }
+
+/* ---------- Running batch cards: entrance zoom, gentle float, light sweep, hover lift ---------- */
+.oc-batch { overflow: hidden; isolation: isolate; transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+/* Soft coloured glow that drifts slowly behind the content. */
+.oc-batch::before {
+  content: ""; position: absolute; z-index: -1; width: 70%; aspect-ratio: 1; right: -25%; top: -45%;
+  border-radius: 50%; background: radial-gradient(circle, rgba(91, 155, 255, .35), transparent 65%);
+}
+.oc-batch + .oc-batch::before { background: radial-gradient(circle, rgba(255, 179, 71, .28), transparent 65%); }
+/* A thin band of light that sweeps across the card every few seconds. */
+.oc-batch::after {
+  content: ""; position: absolute; z-index: -1; inset: -20% auto -20% -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .09), transparent);
+  transform: skewX(-18deg) translateX(-100%);
+}
+.oc-batch:hover {
+  box-shadow: inset 0 0 0 1px rgba(143, 182, 255, .5), 0 0 0 1px rgba(143, 182, 255, .25), 0 40px 70px -30px rgba(0, 0, 0, .7), 0 0 40px -10px rgba(91, 155, 255, .45);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrance: the card zooms up into place. */
+  .js .oc-batch.reveal { transform: translateY(30px) scale(.92); transition: opacity .8s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0ms); }
+  .js .oc-batch.reveal.in { transform: none; animation: ocFloat 6s ease-in-out 1.2s infinite; }
+  .js .oc-batch.reveal.in + .oc-batch.reveal.in { animation-delay: 2.2s; }
+  .oc-batch:hover, .js .oc-batch.reveal.in:hover { animation: none; transform: translateY(-8px) scale(1.025); transition-delay: 0ms; }
+  .oc-batch::before { animation: ocGlow 9s ease-in-out infinite alternate; }
+  .oc-batch.in::after { animation: ocSweep 5.5s ease-in-out 1.8s infinite; }
+  .oc-batch + .oc-batch.in::after { animation-delay: 3.6s; }
+  /* Module tiles zoom slightly on hover. */
+  .oc-batch-mods li { transition: transform .35s var(--ease), background-color .35s; }
+  .oc-batch.in .oc-batch-mods li:hover { transform: scale(1.04); background: rgba(255, 255, 255, .1); }
+  /* The orange "now" label breathes. */
+  .oc-progress .is-now b { animation: ocNow 1.8s ease-in-out infinite; display: inline-block; }
+}
+@keyframes ocFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes ocGlow { from { transform: translate(0, 0) scale(1); } to { transform: translate(-40%, 50%) scale(1.25); } }
+@keyframes ocSweep { 0% { transform: skewX(-18deg) translateX(-100%); } 45%, 100% { transform: skewX(-18deg) translateX(420%); } }
+@keyframes ocNow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
