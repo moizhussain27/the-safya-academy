@@ -37,6 +37,13 @@ export default function HomePage() {
   return (
     <PageShell
       active="home"
+      ebBar={
+      <>
+        <span className="eb-tag">Early Bird Open</span>
+        <span>Save on both courses when you register by <strong>19 December 2026</strong> (<span data-eb-countdown="">Limited-time offer</span>).</span>
+        <Link className="eb-bar-link" href="/enroll">Claim Early Bird Fee →</Link>
+      </>
+    }
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* ============ ACADEMY HERO ============ */}

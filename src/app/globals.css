@@ -1939,3 +1939,29 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
   .plan-detail { animation: planIn .35s var(--ease) both; }
 }
 @keyframes planIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Early Bird strip above the header */
+.eb-bar {
+  background: var(--blue-900);
+  color: #E2ECFF;
+  font-size: .88rem;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+.eb-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 0;
+  text-align: center;
+}
+.eb-bar strong { color: #fff; font-weight: 700; }
+.eb-bar-link {
+  color: #FFC57A;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.eb-bar-link:hover { color: #fff; }

@@ -12,6 +12,13 @@ export default function AboutPage() {
   return (
     <PageShell
       active="about"
+      ebBar={
+      <>
+        <span className="eb-tag">Early Bird Open</span>
+        <span>Save on Scratch Programming &amp; Computer Basics when you register by <strong>19 December 2026</strong>.</span>
+        <Link className="eb-bar-link" href="/enroll">Enroll Now →</Link>
+      </>
+    }
     >
       <section className="page-hero">
         <div className="container">

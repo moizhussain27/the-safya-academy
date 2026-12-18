@@ -12,6 +12,13 @@ export default function ContactPage() {
   return (
     <PageShell
       active="contact"
+      ebBar={
+      <>
+        <span className="eb-tag">Early Bird Open</span>
+        <span>Register by <strong>19 December 2026</strong> to save on Scratch Programming &amp; Computer Basics.</span>
+        <Link className="eb-bar-link" href="/enroll">Enroll Now →</Link>
+      </>
+    }
     >
       <section className="page-hero">
         <div className="container">

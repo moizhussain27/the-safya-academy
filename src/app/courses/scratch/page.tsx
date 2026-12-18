@@ -75,6 +75,13 @@ export default function ScratchCoursePage() {
       active="courses"
       cta={{ label: "Register Now", href: "/enroll?course=scratch" }}
       waText="Hello The Safya Academy! I have a question about the Scratch Programming course."
+      ebBar={
+        <>
+          <span className="eb-tag">Early Bird Offer</span>
+          <span>Early Bird: <strong>Rs. 10,000 for the full 4-month course</strong> <s>Rs. 15,000</s> until <strong>19 December 2026</strong> (<span data-eb-countdown="">Limited-time offer</span>). New batch starts <strong>19 December 2026</strong>.</span>
+          <Link className="eb-bar-link" href="/enroll?course=scratch">Register Now →</Link>
+        </>
+      }
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <MotionRoot>

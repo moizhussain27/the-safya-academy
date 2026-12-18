@@ -42,6 +42,13 @@ export default function ComputerBasicsPage() {
       active="courses"
       cta={{"label":"Enroll in Computer Basics","href":"/enroll?course=computer-basics","variant":"accent"}}
       waText="Hello The Safya Academy! I have a question about the Computer Basics course."
+      ebBar={
+      <>
+        <span className="eb-tag">Early Bird Offer</span>
+        <span>Computer Basics starts at <strong>Rs. 3,000/mo</strong> or <strong>Rs. 5,500 one-time</strong> until <strong>19 December 2026</strong>.</span>
+        <Link className="eb-bar-link" href="/enroll?course=computer-basics">Enroll Now →</Link>
+      </>
+    }
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* ============ HERO ============ */}
