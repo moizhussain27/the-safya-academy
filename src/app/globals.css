@@ -497,7 +497,7 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
 .sw-name { font-size: .85rem; font-weight: 700; color: var(--ink-2); }
 .sw-stage { position: relative; aspect-ratio: 480 / 280; }
 .scene { width: 100%; height: 100%; }
-.stage-hud { position: absolute; top: 10px; right: 12px; background: rgba(255,255,255,.92); color: #E24C5C; font-weight: 800; font-size: .8rem; padding: 3px 10px; border-radius: 8px; }
+.stage-hud { position: absolute; top: 10px; right: 12px; background: rgba(255,255,255,.92); color: #C62E40; font-weight: 800; font-size: .8rem; padding: 3px 10px; border-radius: 8px; }
 
 .panel-info { padding: 10px 14px 10px 0; }
 .panel-info h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.015em; }
@@ -683,7 +683,7 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
 .price-card h3 { font-size: 1.3rem; font-weight: 700; }
 .price { margin-top: 18px; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.6rem, 4vw, 3.2rem); color: var(--ink); letter-spacing: -.03em; line-height: 1; }
 .price .cur { font-size: .45em; font-weight: 700; vertical-align: .9em; letter-spacing: 0; color: var(--muted); }
-.price .per { font-size: .34em; font-weight: 600; letter-spacing: 0; color: var(--muted); font-family: var(--font-body); }
+.price .per { font-size: .34em; font-weight: 600; letter-spacing: 0; color: var(--ink-2); font-family: var(--font-body); }
 .price-note { margin-top: 10px; color: var(--muted); font-weight: 500; font-size: .95rem; }
 .price-note s { color: #8A93AA; margin-right: 6px; text-decoration-thickness: 2px; text-decoration-color: rgba(226, 76, 92, .7); }
 .price-list { display: grid; gap: 12px; margin: 26px 0 30px; padding-top: 26px; border-top: 1px solid var(--line); flex: 1; }
@@ -699,7 +699,7 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
   background: radial-gradient(500px 220px at 100% 0%, rgba(255,255,255,.16), transparent 60%);
 }
 .price-card.featured h3, .price-card.featured .price { color: #fff; }
-.price-card.featured .cur, .price-card.featured .per, .price-card.featured .price-note { color: #C2D3FF; }
+.price-card.featured .cur, .price-card.featured .per, .price-card.featured .price-note { color: #E3EBFF; }
 .price-card.featured .price-note s { color: #AFC3F5; text-decoration-color: var(--orange); }
 .price-card.featured .price-list { border-color: rgba(255,255,255,.18); }
 .price-card.featured .price-list li { color: #fff; }
@@ -735,9 +735,9 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
 /* =========================================================
    FAQ
    ========================================================= */
-.faq-grid { display: grid; grid-template-columns: .85fr 1.3fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
+.faq-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.3fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
 .faq-intro { position: sticky; top: calc(var(--header-h) + 32px); }
-.faq-intro .btn { margin-top: 28px; }
+.faq-intro .btn { margin-top: 28px; white-space: normal; text-align: center; }
 .faq-list { display: grid; gap: 12px; }
 .faq { background: #fff; border-radius: 18px; box-shadow: 0 0 0 1px var(--line); transition: box-shadow .3s, background-color .3s; }
 .faq[open] { box-shadow: 0 0 0 1px var(--sky-200), var(--shadow-md); }
@@ -888,7 +888,7 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
 }
 .payment-details-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .payment-details-top h3 {
-  margin: 0; padding: 8px 12px; border-radius: 999px; background: #149F55; color: #fff;
+  margin: 0; padding: 8px 12px; border-radius: 999px; background: #0F7D43; color: #fff;
   font-size: .78rem; line-height: 1.2; text-transform: uppercase;
 }
 .copy-number {
@@ -1084,7 +1084,7 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
   .proj-panel { grid-template-columns: 1fr; }
   .panel-info { padding: 4px 8px 8px; }
 
-  .course-grid, .exp-grid, .about-grid, .faq-grid, .enroll-grid { grid-template-columns: 1fr; }
+  .course-grid, .exp-grid, .about-grid, .faq-grid, .enroll-grid { grid-template-columns: minmax(0, 1fr); }
   .exp-intro, .faq-intro, .enroll-aside { position: static; }
   .facts { grid-template-columns: repeat(2, 1fr); }
   .facts > div:nth-last-child(-n+3) { border-bottom: 1px solid var(--line); }
@@ -1497,7 +1497,23 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
 }
 .compare-table td { color: var(--ink-2); font-size: .95rem; }
 .compare-table td b { color: var(--ink); }
-.compare-table td s { color: #8A93AA; margin-right: 6px; font-size: .88rem; }
+.compare-table td s { color: #6F7A94; margin-right: 6px; font-size: .88rem; }
+/* Phones: each row becomes a small card (label on top, the two courses side
+   by side) instead of a table that has to be scrolled sideways. */
+@media (max-width: 640px) {
+  .compare-wrap { overflow: visible; border-radius: var(--r-lg); }
+  .compare-table { min-width: 0; }
+  .compare-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .compare-table tbody, .compare-table tr { display: block; }
+  .compare-table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+  .compare-table tr:last-child { border-bottom: 0; }
+  .compare-table tbody th { grid-column: 1 / -1; padding: 12px 16px 8px; border: 0; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); background: var(--sky-50); }
+  .compare-table td { padding: 10px 14px 14px; border: 0; font-size: .9rem; line-height: 1.45; }
+  .compare-table td + td { border-left: 1px solid var(--line); }
+  .compare-table td::before { display: block; margin-bottom: 4px; font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .compare-table td:nth-of-type(1)::before { content: "Scratch"; }
+  .compare-table td:nth-of-type(2)::before { content: "Computer Basics"; }
+}
 
 /* ---------- Outcomes & Academy Pillars ---------- */
 .pillars-grid {

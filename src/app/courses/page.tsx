@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import SeatsSticker from "@/components/SeatsSticker";
@@ -6,10 +7,11 @@ import { MONTHS, PROJECT_RANGE } from "@/lib/scratchProgram";
 import { SCRATCH_BATCH_START_LABEL, EARLY_BIRD_LABEL, getPlanPricing } from "@/lib/courses";
 import "./courses.css";
 
-export const metadata: Metadata = {
-  title: "Our Courses | The Safya Academy",
-  description: "Live online Scratch Programming and Computer Basics courses for ages 7–15. See the batches running now and the courses open for enrollment.",
-};
+export const metadata: Metadata = pageMeta(
+  "/courses",
+  "Our Courses | The Safya Academy",
+  "Live online Scratch Programming and Computer Basics courses for ages 7–15. See the batches running now and the courses open for enrollment.",
+);
 
 /* Scratch batches already in class. Month is the month of the 4-month course
    the batch is in now. */

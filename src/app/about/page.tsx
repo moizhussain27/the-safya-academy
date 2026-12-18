@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import { EARLY_BIRD_LABEL } from "@/lib/courses";
 import "../courses/courses.css";
 import "../info-pages.css";
 
-export const metadata: Metadata = {
-  title: "About Us | The Safya Academy",
-  description: "Learn about The Safya Academy — our mission, teaching philosophy, and live online courses in Scratch Programming and Computer Basics.",
-};
+export const metadata: Metadata = pageMeta(
+  "/about",
+  "About Us | The Safya Academy",
+  "Learn about The Safya Academy: our mission, teaching philosophy, and live online courses in Scratch Programming and Computer Basics.",
+);
 
 const STEPS = [
   { n: "01", t: "Learn it.", d: "A clear live demo of each new idea." },

@@ -529,7 +529,7 @@ export default function EnrollForm() {
           <div className="field-row" style={{ marginTop: 14 }}>
             <div className="field">
               <label htmlFor="studentName">Student Name</label>
-              <input {...textProps("studentName")} type="text" autoComplete="off" placeholder="Enter your full name" required minLength={2} />
+              <input {...textProps("studentName")} type="text" autoComplete="off" placeholder="Enter your full name" required minLength={2} maxLength={60} />
               {err("studentName")}
             </div>
             <div className="field field-age">
@@ -546,19 +546,19 @@ export default function EnrollForm() {
             <label htmlFor="parentName">
               Father&apos;s / Guardian Name
             </label>
-            <input {...textProps("parentName")} type="text" autoComplete="name" placeholder="Enter Father's Name" required />
+            <input {...textProps("parentName")} type="text" autoComplete="name" placeholder="Enter Father's Name" required maxLength={60} />
             {err("parentName")}
           </div>
 
           <div className="field-row">
             <div className="field">
               <label htmlFor="whatsapp">WhatsApp Number</label>
-              <input {...textProps("whatsapp")} type="tel" inputMode="tel" autoComplete="tel" placeholder="e.g. 0300 1234567" required />
+              <input {...textProps("whatsapp")} type="tel" inputMode="tel" autoComplete="tel" placeholder="e.g. 0300 1234567" required maxLength={20} />
               {err("whatsapp")}
             </div>
             <div className="field">
               <label htmlFor="email">Email Address</label>
-              <input {...textProps("email")} type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" required />
+              <input {...textProps("email")} type="email" inputMode="email" autoComplete="email" placeholder="you@example.com" required maxLength={254} />
               {err("email")}
             </div>
           </div>
@@ -652,7 +652,7 @@ export default function EnrollForm() {
           {result?.url ? (
             <>
               <h3 id="resultTitle">Almost done — send your registration</h3>
-              <p id="resultText">WhatsApp has opened with your registration summary. Press <b>Send</b> in WhatsApp so our team can verify your payment and confirm your seat. Status remains <b>Pending Verification</b> until confirmed.</p>
+              <p id="resultText">We opened WhatsApp with your registration summary. Your registration is <b>not sent yet</b>: press <b>Send</b> in WhatsApp so our team can verify your payment and confirm your seat. If WhatsApp did not open, use the button below. Status remains <b>Pending Verification</b> until confirmed.</p>
             </>
           ) : (
             <>
@@ -663,7 +663,7 @@ export default function EnrollForm() {
           <pre className="result-msg" id="resultMsg">{result?.message}</pre>
           <div className="result-actions">
             {result?.url ? (
-              <a className="btn btn-primary" id="resultWaBtn" href={result.url} target="_blank" rel="noopener"><svg className="btn-ico"><use href="#i-whatsapp" /></svg> Open WhatsApp again</a>
+              <a className="btn btn-primary" id="resultWaBtn" href={result.url} target="_blank" rel="noopener"><svg className="btn-ico"><use href="#i-whatsapp" /></svg> Open WhatsApp</a>
             ) : null}
             <button
               type="button" className="btn btn-ghost" id="resultCopyBtn"

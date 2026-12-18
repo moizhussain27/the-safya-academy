@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import EnrollForm from "@/components/enroll/EnrollForm";
 
-export const metadata: Metadata = {
-  title: "Enroll Now | The Safya Academy",
-  description:
-    "Enroll in Scratch Programming (4 months) or Computer Basics (2 months) at The Safya Academy. Choose your course, preferred class time, and payment plan.",
-};
+export const metadata: Metadata = pageMeta(
+  "/enroll",
+  "Enroll Now | The Safya Academy",
+  "Enroll in Scratch Programming (4 months) or Computer Basics (2 months) at The Safya Academy. Choose your course, preferred class time, and payment plan.",
+);
 
 export default function EnrollPage() {
   return (

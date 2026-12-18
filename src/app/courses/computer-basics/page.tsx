@@ -1,14 +1,17 @@
 // Converted from legacy-static/courses/computer-basics.html. Content is unchanged from the static site.
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
+import { waLink } from "@/lib/config";
 import "./computer-basics.css";
 import { CanvaLogo, ExcelLogo, WordLogo } from "@/components/BrandLogos";
 
-export const metadata: Metadata = {
-  title: "Computer Basics Course (Typing, MS Office & Canva) | The Safya Academy",
-  description: "2-month live online Computer Basics course covering English typing, Microsoft Word, Microsoft Excel, and Canva graphic design. Classes every Tuesday & Thursday with two time options.",
-};
+export const metadata: Metadata = pageMeta(
+  "/courses/computer-basics",
+  "Computer Basics Course (Typing, MS Office & Canva) | The Safya Academy",
+  "2-month live online Computer Basics course covering English typing, Microsoft Word, Microsoft Excel, and Canva graphic design. Classes every Tuesday & Thursday with two time options.",
+);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -300,7 +303,7 @@ export default function ComputerBasicsPage() {
             <p className="kicker">FAQs</p>
             <h2 id="faqTitle">Computer Basics questions</h2>
             <p className="section-sub">Have another question about timings, software or enrollment? Reach out directly on WhatsApp.</p>
-            <a href="/contact" className="btn btn-ghost" data-wa-link="Hello The Safya Academy! I have a question about the Computer Basics course.">Ask on WhatsApp <svg className="btn-ico"><use href="#i-arrow"></use></svg></a>
+            <a href={waLink("Hello The Safya Academy! I have a question about the Computer Basics course.")} target="_blank" rel="noopener" className="btn btn-ghost">Ask on WhatsApp <svg className="btn-ico"><use href="#i-arrow"></use></svg></a>
           </div>
           <div className="faq-list reveal">
             <details className="faq" open>

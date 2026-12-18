@@ -582,7 +582,7 @@ html { scroll-padding-top: calc(var(--header-h) + 72px); }
 /* Pricing: two plans, totals compared, what's included */
 .sx-price-grid { align-items: stretch; }
 .sx-plan-kicker { font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); margin-bottom: 4px; }
-.price-card.featured .sx-plan-kicker { color: #FFD9B0; }
+.price-card.featured .sx-plan-kicker { color: #FFE6CC; }
 .sx-plan-total {
   display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
   margin-top: 18px; padding: 12px 14px; border-radius: 14px; background: var(--sky-50); box-shadow: inset 0 0 0 1px var(--line);
@@ -590,9 +590,9 @@ html { scroll-padding-top: calc(var(--header-h) + 72px); }
 }
 .sx-plan-total b { font-family: var(--font-display); font-size: 1.05rem; color: var(--ink); }
 .sx-plan-total small { font-weight: 600; color: var(--muted); font-size: .8rem; }
-.price-card.featured .sx-plan-total { background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); color: #DCE7FF; }
+.price-card.featured .sx-plan-total { background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); color: #F0F5FF; }
 .price-card.featured .sx-plan-total b { color: #fff; }
-.sx-plan-total.is-save b { background: var(--orange); color: var(--ink); padding: 3px 10px; border-radius: 99px; font-size: .92rem; }
+.sx-plan-total.is-save b, .price-card.featured .sx-plan-total.is-save b { background: var(--orange); color: var(--ink); padding: 3px 10px; border-radius: 99px; font-size: .92rem; }
 .sx-price-compare {
   display: grid; grid-template-columns: repeat(3, 1fr); max-width: 904px; margin: 28px auto 0;
   border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); background: #fff;
@@ -640,11 +640,13 @@ html { scroll-padding-top: calc(var(--header-h) + 72px); }
     padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   }
   .sx-sticky-cta.is-visible { transform: none; }
+  .sx-sticky-cta > div { min-width: 0; }
   .sx-sticky-cta b { display: block; font-size: .92rem; line-height: 1.2; }
-  .sx-sticky-cta small { color: #9FB2E0; font-size: .78rem; }
+  .sx-sticky-cta b, .sx-sticky-cta small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .sx-sticky-cta small { color: #B9C7EA; font-size: .78rem; }
   .sx-sticky-cta .btn { flex: none; }
   /* keep the floating WhatsApp button clear of the bar on this page */
-  body:has(.sx-sticky-cta.is-visible) .wa-float { bottom: 92px; }
+  body:has(.sx-sticky-cta.is-visible) .wa-float { bottom: 96px; }
 }
 
 /* =========================================================

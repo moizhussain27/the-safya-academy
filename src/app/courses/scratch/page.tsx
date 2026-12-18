@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import HeroVisual from "@/components/scratch/HeroVisual";
@@ -14,16 +15,12 @@ import { PROJECT_RANGE } from "@/lib/scratchProgram";
 import { SAFYA_CONFIG, waLink } from "@/lib/config";
 import "./scratch.css";
 
-export const metadata: Metadata = {
-  title: "Scratch Coding Classes for Kids (Ages 7–15) | Live Online | The Safya Academy",
-  description:
-    "Live online Scratch coding classes for kids aged 7–15. A 4-month course with 50–70 practical projects, and a final exam certificate.",
-  openGraph: {
-    title: "Scratch Coding Classes for Kids | The Safya Academy",
-    description: "100% live, interactive online Scratch classes for ages 7–15. Build games, animations and interactive apps in a 4-month course.",
-    images: ["/assets/og-image.jpg"],
-  },
-};
+export const metadata: Metadata = pageMeta(
+  "/courses/scratch",
+  "Scratch Coding Classes for Kids (Ages 7–15) | Live Online | The Safya Academy",
+  "Live online Scratch coding classes for kids aged 7–15. A 4-month course with 50–70 practical projects, and a final exam certificate.",
+  "Scratch Coding Classes for Kids | The Safya Academy",
+);
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -178,9 +175,9 @@ export default function ScratchCoursePage() {
               </div>
               <div className="sx-mid-actions">
                 <Link href="/enroll?course=scratch" className="btn btn-accent btn-lg">Register Now <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
-                <Link href="/contact" className="btn sx-btn-glass btn-lg" data-wa-link="Hello The Safya Academy! I have a question about the Scratch Programming course.">
+                <a href={waLink("Hello The Safya Academy! I have a question about the Scratch Programming course.")} target="_blank" rel="noopener" className="btn sx-btn-glass btn-lg">
                   <svg className="btn-ico"><use href="#i-whatsapp" /></svg> Ask a question
-                </Link>
+                </a>
               </div>
             </div>
           </div>
@@ -281,7 +278,7 @@ export default function ScratchCoursePage() {
               <p className="kicker">FAQs</p>
               <h2 id="faqTitle">A few more questions</h2>
               <p className="section-sub">Course length, projects, live classes and the certificate are explained above. Here are the other questions parents often ask.</p>
-              <a href={waLink("Hello The Safya Academy! I have a question about the Scratch Programming course.")} target="_blank" rel="noopener" className="btn btn-ghost" data-wa-link="Hello The Safya Academy! I have a question about the Scratch Programming course."><svg className="btn-ico"><use href="#i-whatsapp" /></svg> Ask on WhatsApp: {SAFYA_CONFIG.whatsappDisplay}</a>
+              <a href={waLink("Hello The Safya Academy! I have a question about the Scratch Programming course.")} target="_blank" rel="noopener" className="btn btn-ghost"><svg className="btn-ico"><use href="#i-whatsapp" /></svg> Ask on WhatsApp: {SAFYA_CONFIG.whatsappDisplay}</a>
             </div>
             <div className="faq-list reveal">
               {FAQS.map((f) => (

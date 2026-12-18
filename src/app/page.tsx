@@ -1,15 +1,18 @@
 // Converted from legacy-static/index.html. Content is unchanged from the static site.
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import FlagshipScratch from "@/components/home/FlagshipScratch";
 import SeatsSticker from "@/components/SeatsSticker";
 import "./home.css";
 
-export const metadata: Metadata = {
-  title: "The Safya Academy | Live Online Courses in Scratch Programming & Computer Basics",
-  description: "The Safya Academy is an online educational institution offering practical, live interactive courses in Scratch Programming and Computer Basics (Typing, MS Office & Canva).",
-};
+export const metadata: Metadata = pageMeta(
+  "/",
+  "The Safya Academy | Live Online Courses in Scratch Programming & Computer Basics",
+  "Live online classes for ages 7–15 in Scratch Programming and Computer Basics (Typing, MS Office & Canva), taught live by an instructor with hands-on projects.",
+  "The Safya Academy | Scratch Programming & Computer Basics",
+);
 
 const jsonLd = {
   "@context": "https://schema.org",

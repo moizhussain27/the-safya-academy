@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import { EARLY_BIRD_LABEL } from "@/lib/courses";
+import { SAFYA_CONFIG, waLink } from "@/lib/config";
 import "../courses/courses.css";
 import "../info-pages.css";
 
-export const metadata: Metadata = {
-  title: "Contact Us | The Safya Academy",
-  description: "Contact The Safya Academy on WhatsApp for questions about Scratch Programming, Computer Basics, class timings, fees or enrollment.",
-};
+export const metadata: Metadata = pageMeta(
+  "/contact",
+  "Contact Us | The Safya Academy",
+  "Contact The Safya Academy on WhatsApp for questions about Scratch Programming, Computer Basics, class timings, fees or enrollment.",
+);
 
 const TOPICS = [
   { icon: "i-code", tone: "blue", title: "Scratch Programming Inquiry", sub: "Curriculum, ages 7–15, Sat & Sun timings", msg: "Hello The Safya Academy! I have a question about the Scratch Programming course (4 months)." },
@@ -55,11 +58,11 @@ export default function ContactPage() {
             <h2>Chat with us on WhatsApp</h2>
             <p className="oc-desc">Reach The Safya Academy team directly for course guidance, class timings or payment verification.</p>
             <ul className="ip-details">
-              <li><svg aria-hidden="true"><use href="#i-whatsapp" /></svg><span><small>WhatsApp Number</small><b data-wa-display="">+92 310 6534721</b></span></li>
-              <li><svg aria-hidden="true"><use href="#i-mail" /></svg><span><small>Email</small><b><a href="mailto:thesafyaacademy@gmail.com">thesafyaacademy@gmail.com</a></b></span></li>
+              <li><svg aria-hidden="true"><use href="#i-whatsapp" /></svg><span><small>WhatsApp Number</small><b>{SAFYA_CONFIG.whatsappDisplay}</b></span></li>
+              <li><svg aria-hidden="true"><use href="#i-mail" /></svg><span><small>Email</small><b><a href={`mailto:${SAFYA_CONFIG.email}`}>{SAFYA_CONFIG.email}</a></b></span></li>
               <li><svg aria-hidden="true"><use href="#i-clock" /></svg><span><small>Online Classes</small><b>Pakistan Standard Time (PKT)</b></span></li>
             </ul>
-            <a href="#" className="btn btn-primary btn-lg btn-block ip-wa-btn" data-wa-link="Hello The Safya Academy! I have a question about your courses."><svg className="btn-ico" aria-hidden="true"><use href="#i-whatsapp" /></svg> Chat on WhatsApp</a>
+            <a href={waLink("Hello The Safya Academy! I have a question about your courses.")} target="_blank" rel="noopener" className="btn btn-primary btn-lg btn-block ip-wa-btn"><svg className="btn-ico" aria-hidden="true"><use href="#i-whatsapp" /></svg> Chat on WhatsApp</a>
           </article>
 
           <article className="oc-card ip-topics-card reveal" style={{ "--d": "90ms" } as React.CSSProperties}>
@@ -68,7 +71,7 @@ export default function ContactPage() {
             <p className="oc-desc">Select a topic to open WhatsApp with a pre-filled message.</p>
             <div className="ip-topics">
               {TOPICS.map((t) => (
-                <a key={t.title} href="#" className={`ip-topic is-${t.tone}`} data-wa-link={t.msg}>
+                <a key={t.title} href={waLink(t.msg)} target="_blank" rel="noopener" className={`ip-topic is-${t.tone}`}>
                   <span className="ip-topic-ico"><svg aria-hidden="true"><use href={`#${t.icon}`} /></svg></span>
                   <span className="ip-topic-txt"><b>{t.title}</b><small>{t.sub}</small></span>
                   <svg className="ip-topic-go" aria-hidden="true"><use href="#i-arrow" /></svg>
