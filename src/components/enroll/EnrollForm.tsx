@@ -598,7 +598,7 @@ export default function EnrollForm() {
           </div>
 
           <button type="submit" className="btn btn-primary btn-lg btn-block" id="enrollSubmit">
-            <svg className="btn-ico"><use href="#i-whatsapp" /></svg> Complete Registration
+            <svg className="btn-ico"><use href="#i-check" /></svg> Confirm Registration
           </button>
           <p className="form-foot">This opens WhatsApp with your details filled in. Press <b>Send</b>, and we will confirm your seat after checking the payment.</p>
         </form>
