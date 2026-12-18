@@ -34,9 +34,20 @@ const fail = (status: number, error: string, extra: Record<string, unknown> = {}
   Response.json({ ok: false, error, ...extra }, { status });
 
 export async function POST(request: Request) {
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  // Values pasted into a dashboard often carry spaces, line breaks or quotes.
+  const clean = (v?: string) => (v || "").trim().replace(/^["']|["']$/g, "").trim();
+  const url = clean(process.env.SUPABASE_URL).replace(/\/(rest\/v1)?\/?$/, "");
+  const key = clean(process.env.SUPABASE_SERVICE_ROLE_KEY);
   if (!url || !key) return fail(503, "not_configured");
+  // Say which setting is wrong (never its value) so it can be fixed quickly.
+  if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)) {
+    console.error("register: SUPABASE_URL is not in the form https://<project>.supabase.co");
+    return fail(502, "bad_url_setting");
+  }
+  if (!/^[\x21-\x7e]+$/.test(key)) {
+    console.error("register: SUPABASE_SERVICE_ROLE_KEY contains spaces or unusual characters");
+    return fail(502, "bad_key_setting");
+  }
 
   // Only accept posts from this site's own pages.
   const origin = request.headers.get("origin");
@@ -107,7 +118,7 @@ export async function POST(request: Request) {
     const reference = makeReference(now);
     let res: Response;
     try {
-      res = await fetch(`${url.replace(/\/$/, "")}/rest/v1/registrations`, {
+      res = await fetch(`${url}/rest/v1/registrations`, {
         method: "POST",
         headers: {
           apikey: key,
@@ -120,14 +131,15 @@ export async function POST(request: Request) {
         cache: "no-store",
         signal: AbortSignal.timeout(10_000),
       });
-    } catch {
+    } catch (e) {
+      console.error("register: could not reach Supabase", (e as Error).name);
       return fail(502, "db_unreachable");
     }
     if (res.ok) return Response.json({ ok: true, reference });
     // 409 = the random reference already exists; try another one.
     if (res.status !== 409) {
       console.error("register: supabase insert failed", res.status);
-      return fail(502, "db_error");
+      return fail(502, res.status === 401 ? "bad_key" : "db_error", { status: res.status });
     }
   }
   return fail(502, "db_error");
