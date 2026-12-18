@@ -22,7 +22,6 @@ export default function Footer() {
             <span className="brand-text"><b>THE SAFYA</b><small>ACADEMY</small></span>
           </Link>
           <p>Live online classes in Scratch Programming and Computer Basics for ages 7–15.</p>
-          <p className="f-tagline">Learn it. Understand it. Prepare it. Present it.</p>
           <Link href="/enroll" className="btn btn-accent f-cta">Register Now <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
         </div>
 
@@ -80,7 +79,6 @@ export default function Footer() {
       </div>
       <div className="container f-bottom">
         <p>© <CurrentYear /> The Safya Academy. All rights reserved.</p>
-        <p>Scratch is a project of the Scratch Foundation. The Safya Academy is not affiliated with the Scratch Foundation.</p>
       </div>
     </footer>
   );

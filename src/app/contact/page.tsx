@@ -28,6 +28,7 @@ export default function ContactPage() {
             <div className="account-details" style={{ marginBottom: "20px" } as React.CSSProperties}>
               <div><span>WhatsApp Number</span> <b data-wa-display="">+92 310 6534721</b></div>
               <div><span>Online Classes</span> <b>Pakistan Standard Time (PKT)</b></div>
+              <div><span>Email</span> <b><a href="mailto:thesafyaacademy@gmail.com">thesafyaacademy@gmail.com</a></b></div>
             </div>
             <a href="#" className="btn btn-primary btn-lg btn-block" data-wa-link="Hello The Safya Academy! I have a question about your courses."><svg className="btn-ico"><use href="#i-whatsapp"></use></svg> Chat on WhatsApp</a>
           </div>

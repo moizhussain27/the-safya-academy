@@ -17,7 +17,7 @@ export const SAFYA_CONFIG = {
     cloudName: "wvlcxg6w",
     uploadPreset: "moiz hussain",
   },
-  email: "", // e.g. "hello@safyaacademy.com"
+  email: "thesafyaacademy@gmail.com",
 
   // Social links — only add accounts that really exist.
   social: {
