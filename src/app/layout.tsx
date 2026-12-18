@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import IconSprite from "@/components/IconSprite";
 import SiteEffects from "@/components/SiteEffects";
 import EarlyBirdPopup from "@/components/EarlyBirdPopup";
@@ -12,11 +13,12 @@ const bricolage = Bricolage_Grotesque({
   display: "swap",
 });
 
-// Tall condensed display face, used only for the big footer wordmark.
-const anton = Anton({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-anton",
+// Clash Display (Fontshare, ITF Free Font License, self-hosted): used only
+// for the big scatter wordmark in the footer.
+const clash = localFont({
+  src: "../fonts/ClashDisplay-Bold.woff2",
+  weight: "700",
+  variable: "--font-clash",
   display: "swap",
   preload: false,
 });
@@ -51,7 +53,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${jakarta.variable} ${anton.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${bricolage.variable} ${jakarta.variable} ${clash.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js");' }} />
       </head>
