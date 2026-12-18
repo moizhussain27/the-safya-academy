@@ -211,9 +211,9 @@ export default function EnrollForm() {
       setReceipt({ status: "error", message: "Choose a JPG, PNG or WebP image.", url: "", hasFile: false });
       return;
     }
-    if (file.size > 15 * 1024 * 1024) {
+    if (file.size > 5 * 1024 * 1024) {
       input.value = "";
-      setReceipt({ status: "error", message: "The screenshot must be 15 MB or smaller.", url: "", hasFile: false });
+      setReceipt({ status: "error", message: "The screenshot must be 5 MB or smaller.", url: "", hasFile: false });
       return;
     }
     if (!CLOUDINARY.cloudName || !CLOUDINARY.uploadPreset) {
@@ -582,7 +582,7 @@ export default function EnrollForm() {
             <label htmlFor="paymentReceipt">Payment Screenshot <span>(Required)</span></label>
             <div className="receipt-upload">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5" /></svg>
-              <span><b>Upload payment screenshot</b><small id="receiptHelp">Tap to choose an image (JPG, PNG or WebP · max 15 MB)</small></span>
+              <span><b>Upload payment screenshot</b><small id="receiptHelp">Tap to choose an image (JPG, PNG or WebP · max 5 MB)</small></span>
               <input
                 ref={receiptInputRef} id="paymentReceipt" name="paymentReceipt" type="file" accept="image/jpeg,image/png,image/webp" required
                 aria-label="Upload payment screenshot" aria-describedby="receiptHelp receiptStatus" onChange={onReceiptChange}
@@ -598,9 +598,9 @@ export default function EnrollForm() {
           </div>
 
           <button type="submit" className="btn btn-primary btn-lg btn-block" id="enrollSubmit">
-            <svg className="btn-ico"><use href="#i-whatsapp" /></svg> Submit Registration via WhatsApp
+            <svg className="btn-ico"><use href="#i-whatsapp" /></svg> Complete Registration
           </button>
-          <p className="form-foot">Submitting formats your verified course, batch, and fee summary for WhatsApp. Our team will verify your payment and confirm your seat.</p>
+          <p className="form-foot">This opens WhatsApp with your details filled in. Press <b>Send</b>, and we will confirm your seat after checking the payment.</p>
         </form>
 
         {/* Result panel */}
