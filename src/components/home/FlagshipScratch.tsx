@@ -14,7 +14,7 @@ export default function FlagshipScratch() {
         <div className="hf-copy reveal">
           <p className="hf-kicker"><svg aria-hidden="true"><use href="#i-star-fill" /></svg>Our flagship course</p>
           <h2 id="flagshipTitle">Scratch Coding for Kids</h2>
-          <p className="hf-sub">Ages 7–15 · Live online · <b>4-month course</b> · Sat &amp; Sun · starts 19 Dec 2026</p>
+          <p className="hf-sub">Ages 7–15 · Live online · <b>4-month course</b> · Sat &amp; Sun · starts 26 Dec 2026</p>
 
           <ul className="hf-points">
             <li style={{ "--d": "80ms" } as React.CSSProperties}>
@@ -37,7 +37,7 @@ export default function FlagshipScratch() {
           </div>
           <p className="hf-price">
             From <b data-price-course="scratch" data-price-plan="monthly" data-price-part="active">Rs. 4,200</b> / month
-            <span data-early-bird-only=""> · Early Bird until 19 Dec 2026</span>
+            <span data-early-bird-only=""> · Early Bird until 20 Dec 2026</span>
           </p>
         </div>
 

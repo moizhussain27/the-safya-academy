@@ -48,7 +48,7 @@ export default function ComputerBasicsPage() {
       ebBar={
       <>
         <span className="eb-tag">Early Bird</span>
-        <span>Pay <strong>Rs. 3,000/month</strong> <s>Rs. 3,500</s> and save <strong>Rs. 1,000</strong> on the course. <b className="eb-count" data-eb-countdown="">Ends 19 December 2026</b></span>
+        <span>Pay <strong>Rs. 3,000/month</strong> <s>Rs. 3,500</s> and save <strong>Rs. 1,000</strong> on the course. <b className="eb-count" data-eb-countdown="">Ends 20 December 2026</b></span>
         <Link className="eb-bar-link" href="/enroll?course=computer-basics">Enroll Now →</Link>
       </>
     }
@@ -266,7 +266,7 @@ export default function ComputerBasicsPage() {
             <h2 id="priceTitle">Fees for the complete 2-month course</h2>
             <p className="section-sub">Choose monthly payments or save more with a single one-time payment for all 4 modules.</p>
           </div>
-          <div className="eb-notice reveal" data-early-bird-only=""><span className="eb-tag">Early Bird Discount</span> <span>Register by <strong>19 December 2026</strong> (Asia/Karachi time) to get Early Bird pricing. Regular pricing applies automatically after the deadline.</span></div>
+          <div className="eb-notice reveal" data-early-bird-only=""><span className="eb-tag">Early Bird Discount</span> <span>Register by <strong>20 December 2026</strong> (Asia/Karachi time) to get Early Bird pricing. Regular pricing applies automatically after the deadline.</span></div>
           <div className="price-grid">
             <article className="price-card reveal" aria-labelledby="cbMonthly">
               <h3 id="cbMonthly">Monthly Plan</h3>
@@ -327,7 +327,7 @@ export default function ComputerBasicsPage() {
             <details className="faq">
               <summary>How long does the Early Bird discount last?<span className="faq-ico" aria-hidden="true"></span></summary>
               <div className="faq-body">
-                <p>Early Bird pricing (<b>Rs. 3,000/month</b> or <b>Rs. 5,500 one-time</b>) is valid for registrations completed by <b>19 December 2026</b> (Asia/Karachi time). Regular pricing (Rs. 3,500/month or Rs. 6,000 one-time) applies automatically afterward.</p>
+                <p>Early Bird pricing (<b>Rs. 3,000/month</b> or <b>Rs. 5,500 one-time</b>) is valid for registrations completed by <b>20 December 2026</b> (Asia/Karachi time). Regular pricing (Rs. 3,500/month or Rs. 6,000 one-time) applies automatically afterward.</p>
               </div>
             </details>
           </div>

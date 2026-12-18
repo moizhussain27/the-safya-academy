@@ -228,7 +228,7 @@ export default function LiveClasses() {
             <dl className="facts">
               <div><dt><svg><use href="#i-cake" /></svg>Age Group</dt><dd>7–15 Years</dd></div>
               <div><dt><svg><use href="#i-hourglass" /></svg>Duration</dt><dd>4 Months</dd></div>
-              <div><dt><svg><use href="#i-calendar" /></svg>Batch Starts</dt><dd>19 Dec 2026</dd></div>
+              <div><dt><svg><use href="#i-calendar" /></svg>Batch Starts</dt><dd>26 Dec 2026</dd></div>
               <div><dt><svg><use href="#i-video" /></svg>Format</dt><dd>Live Online</dd></div>
               <div><dt><svg><use href="#i-calendar" /></svg>Class Days</dt><dd>Sat &amp; Sun</dd></div>
               <div><dt><svg><use href="#i-clock" /></svg>Class Duration</dt><dd>1 Hour</dd></div>
