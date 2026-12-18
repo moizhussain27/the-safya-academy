@@ -272,42 +272,79 @@ export default function HomePage() {
         </div>
       </section>
       {/* ============ LEARNING OUTCOMES ============ */}
-      <section className="section" aria-labelledby="outcomesTitle">
+      <section className="section ho-section" aria-labelledby="outcomesTitle">
         <div className="container">
           <div className="section-head reveal">
             <p className="kicker">Learning Outcomes</p>
-            <h2 id="outcomesTitle">Real skills your child will<br /> take home</h2>
+            <h2 id="outcomesTitle">Real skills your child will <span className="ho-hl">take home</span></h2>
           </div>
-          <div className="outcomes-grid">
-            <article className="outcome-card reveal">
-              <h3>After Scratch Programming (4 Months)</h3>
-              <p>By the end of the 4 months, students can:</p>
-              <ul className="outcome-list">
-                <li><svg><use href="#i-check"></use></svg>Build interactive games with controls, scores, levels and sound</li>
-                <li><svg><use href="#i-check"></use></svg>Create animated stories with dialogue, scenes and timing</li>
-                <li><svg><use href="#i-check"></use></svg>Understand loops, conditions, events and variables</li>
-                <li><svg><use href="#i-check"></use></svg>Find and fix mistakes in their own projects</li>
+          <div className="ho-grid">
+            <article className="ho-card is-scratch reveal">
+              <header className="ho-head">
+                <span className="ho-badge"><svg><use href="#i-gamepad" /></svg></span>
+                <div>
+                  <h3>Scratch Programming</h3>
+                  <p>Ages 7–15 · by the end of the course, they can:</p>
+                </div>
+                <span className="ho-chip">4 months</span>
+              </header>
+              <ul className="ho-list">
+                <li><span className="ho-ico"><svg><use href="#i-gamepad" /></svg></span><b>Build games</b><small>Controls, scores, levels and sound</small></li>
+                <li><span className="ho-ico"><svg><use href="#i-film" /></svg></span><b>Animate stories</b><small>Dialogue, scenes and timing</small></li>
+                <li><span className="ho-ico"><svg><use href="#i-repeat" /></svg></span><b>Think like a coder</b><small>Loops, conditions, events, variables</small></li>
+                <li><span className="ho-ico"><svg><use href="#i-bulb" /></svg></span><b>Fix their own bugs</b><small>Find and solve mistakes alone</small></li>
               </ul>
+              <Link href="/courses/scratch" className="ho-link">See the Scratch course <svg><use href="#i-arrow" /></svg></Link>
             </article>
-            <article className="outcome-card is-cb reveal">
-              <h3>After Computer Basics (2 Months)</h3>
-              <p>By the end of the 2 months, students can:</p>
-              <ul className="outcome-list">
-                <li><svg><use href="#i-check"></use></svg>Type English faster and more accurately with proper technique</li>
-                <li><svg><use href="#i-check"></use></svg>Create clean, well-formatted documents and reports in MS Word</li>
-                <li><svg><use href="#i-check"></use></svg>Organize data, use formulas and build charts in MS Excel</li>
-                <li><svg><use href="#i-check"></use></svg>Design posters, slides and social graphics in Canva</li>
+            <article className="ho-card is-cb reveal">
+              <header className="ho-head">
+                <span className="ho-badge"><svg><use href="#i-laptop" /></svg></span>
+                <div>
+                  <h3>Computer Basics</h3>
+                  <p>Ages 7+ and beginners · by the end, they can:</p>
+                </div>
+                <span className="ho-chip">2 months</span>
+              </header>
+              <ul className="ho-list">
+                <li><span className="ho-ico"><svg><use href="#i-hand" /></svg></span><b>Type faster</b><small>Accurate English typing technique</small></li>
+                <li><span className="ho-ico"><svg><use href="#i-book" /></svg></span><b>MS Word</b><small>Clean documents and reports</small></li>
+                <li><span className="ho-ico"><svg><use href="#i-code" /></svg></span><b>MS Excel</b><small>Data, formulas and charts</small></li>
+                <li><span className="ho-ico"><svg><use href="#i-sparkle" /></svg></span><b>Canva design</b><small>Posters, slides and graphics</small></li>
               </ul>
+              <Link href="/courses/computer-basics" className="ho-link">See Computer Basics <svg><use href="#i-arrow" /></svg></Link>
             </article>
           </div>
         </div>
       </section>
       {/* ============ FINAL CTA ============ */}
-      <section className="final-cta" aria-labelledby="ctaTitle">
-        <div className="container final-inner reveal">
-          <h2 id="ctaTitle">Ready to start learning with us?</h2>
-          <p>Register online for Scratch Programming or Computer Basics, or message us on WhatsApp if you’d like to ask something first.</p>
-          <div className="hero-ctas" style={{ justifyContent: "center", marginTop: "0" } as React.CSSProperties}><Link href="/enroll" className="btn btn-accent btn-lg">Enroll Now <svg className="btn-ico"><use href="#i-arrow"></use></svg></Link> <Link href="/contact" className="btn btn-ghost btn-lg">Ask a Question</Link></div>
+      <section className="hc-cta" aria-labelledby="ctaTitle">
+        <div className="container">
+          <div className="hc-box reveal">
+            <div className="hc-copy">
+              <p className="hc-kicker">New batch · 26 December</p>
+              <h2 id="ctaTitle">Ready to start learning with us?</h2>
+              <p className="hc-lead">Register online for Scratch Programming or Computer Basics, or message us on WhatsApp if you&apos;d like to ask something first.</p>
+              <div className="hc-ctas">
+                <Link href="/enroll" className="btn btn-accent btn-lg">Enroll Now <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
+                <Link href="/contact" className="btn hc-ghost btn-lg">Ask a Question</Link>
+              </div>
+            </div>
+            <div className="hc-stage" aria-hidden="true">
+              <div className="hc-scene">
+                <span className="hc-block hc-b1"><svg><use href="#i-flag" /></svg> when clicked</span>
+                <span className="hc-block hc-b2">move 10 steps</span>
+                <span className="hc-block hc-b3">repeat 10</span>
+                <span className="hc-star hc-s1"><svg><use href="#i-star-fill" /></svg></span>
+                <span className="hc-star hc-s2"><svg><use href="#i-star-fill" /></svg></span>
+                <div className="hc-platform"><i /></div>
+                <div className="hc-cat">
+                  <span className="hc-bubble">Let&apos;s code!</span>
+                  <img src="/images/scratch-cat.webp" alt="" width="320" height="320" loading="lazy" />
+                </div>
+                <span className="hc-shadow" />
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </PageShell>

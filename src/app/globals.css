@@ -1444,38 +1444,6 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
 .pillar-card h3 { font-size: 1.16rem; margin-bottom: 8px; }
 .pillar-card p { color: var(--muted); font-size: .95rem; }
 
-.outcomes-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-}
-.outcome-card {
-  background: #fff;
-  border-radius: var(--r-xl);
-  padding: 28px;
-  box-shadow: 0 0 0 1px var(--line), var(--shadow-sm);
-}
-.outcome-card h3 { font-size: 1.32rem; margin-bottom: 6px; }
-.outcome-card > p { color: var(--muted); font-size: .95rem; margin-bottom: 18px; }
-.outcome-list { display: grid; gap: 11px; }
-.outcome-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: .95rem;
-  color: var(--ink-2);
-}
-.outcome-list svg {
-  width: 20px;
-  height: 20px;
-  flex: none;
-  padding: 3px;
-  border-radius: 50%;
-  background: var(--sky-100);
-  color: var(--blue);
-  margin-top: 2px;
-}
-.outcome-card.is-cb .outcome-list svg { background: #FFF1E3; color: var(--orange-ink); }
 
 /* ---------- Computer Basics Hero Workspace Mockup ---------- */
 .cb-workspace {
@@ -1743,7 +1711,6 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
 /* ---------- Responsive additions ---------- */
 @media (max-width: 920px) {
   .courses-showcase,
-  .outcomes-grid,
   .modules-grid,
   .contact-grid { grid-template-columns: 1fr; }
   .pillars-grid { grid-template-columns: 1fr 1fr; }
