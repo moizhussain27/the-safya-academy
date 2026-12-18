@@ -54,7 +54,7 @@ export default function ComputerBasicsPage() {
       {/* ============ HERO ============ */}
       <section className="hero" aria-labelledby="heroTitle">
         <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/#courses">Our Courses</Link> <span aria-hidden="true">/</span> <span>Computer Basics</span></nav>
+          <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/courses">Our Courses</Link> <span aria-hidden="true">/</span> <span>Computer Basics</span></nav>
         </div>
         <div className="container hero-grid">
           <div className="hero-copy">

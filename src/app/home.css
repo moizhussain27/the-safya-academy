@@ -335,8 +335,8 @@
   .home-courses.section { padding-top: 36px; }
   .home-courses .section-head { margin-bottom: 28px; }
   .home-courses .cc-card + .cc-card { margin-top: 32vh; }
-  /* Room after the last course so it also settles in place before the page moves on. */
-  .home-courses .cc-grid::after { content: ""; display: block; height: 24vh; }
+  /* No empty strip after the last course: the next section follows it directly. */
+  .home-courses.section { padding-bottom: 0; }
   .home-courses .cc-card:hover { transform: none; }
   /* Media panel: the course image floats on a soft colour field. */
   .home-courses .cc-media {

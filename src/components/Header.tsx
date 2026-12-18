@@ -13,7 +13,7 @@ export interface HeaderCta {
 
 const NAV: { key: NavKey; label: string; href: string }[] = [
   { key: "home", label: "Home", href: "/" },
-  { key: "courses", label: "Our Courses", href: "/#courses" },
+  { key: "courses", label: "Our Courses", href: "/courses" },
   { key: "about", label: "About Us", href: "/about" },
   { key: "contact", label: "Contact", href: "/contact" },
 ];

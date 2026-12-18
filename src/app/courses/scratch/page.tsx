@@ -89,7 +89,7 @@ export default function ScratchCoursePage() {
         <section className="hero sx-hero" aria-labelledby="heroTitle">
           <div className="container">
             <nav className="breadcrumb" aria-label="Breadcrumb">
-              <Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/#courses">Our Courses</Link> <span aria-hidden="true">/</span> <span>Scratch Programming</span>
+              <Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/courses">Our Courses</Link> <span aria-hidden="true">/</span> <span>Scratch Programming</span>
             </nav>
           </div>
           <div className="container hero-grid">
