@@ -72,10 +72,11 @@ export default function CoursesPage() {
           <p className="oc-tag reveal">Our Courses</p>
           <h1 id="ocTitle" className="reveal">Live classes your child <span>actually finishes</span></h1>
           <p className="oc-lead reveal">Small live batches, a clear month-by-month plan, and real projects at the end of every module.</p>
-          <ul className="oc-stats reveal">
-            <li><b>2</b><span>Scratch batches in class now</span></li>
-            <li><b>2</b><span>courses open for enrollment</span></li>
-            <li><b>100%</b><span>live, nothing pre-recorded</span></li>
+          <ul className="oc-perks reveal">
+            <li><svg aria-hidden="true"><use href="#i-gamepad" /></svg><span><b>{PROJECT_RANGE} real projects</b>games, stories &amp; apps</span></li>
+            <li><svg aria-hidden="true"><use href="#i-video" /></svg><span><b>Live teacher</b>never pre-recorded</span></li>
+            <li><svg aria-hidden="true"><use href="#i-award" /></svg><span><b>Certificate</b>after the final exam</span></li>
+            <li><svg aria-hidden="true"><use href="#i-clock" /></svg><span><b>Two time slots</b>3 PM or 8 PM</span></li>
           </ul>
         </div>
       </section>
