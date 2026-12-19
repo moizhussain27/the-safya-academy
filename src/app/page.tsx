@@ -231,6 +231,7 @@ export default function HomePage() {
             <ol className="wy-steps" aria-label="Our four steps">
               <li>Learn it</li><li>Understand it</li><li>Prepare it</li><li>Present it</li>
             </ol>
+            <Link href="/why-choose-us" className="wy-more">See everything that makes us different <svg><use href="#i-arrow" /></svg></Link>
             <div className="wy-cat" aria-hidden="true">
               <span className="wy-bubble">Here&apos;s why parents pick us!</span>
               <img src="/images/scratch-cat.webp" alt="" width="320" height="320" loading="lazy" />

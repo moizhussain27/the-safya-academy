@@ -44,6 +44,7 @@ export default function Footer() {
           <h3>Academy</h3>
           <ul>
             <li><Link href="/about">About Us</Link></li>
+            <li><Link href="/why-choose-us">Why Choose Us</Link></li>
             <li><Link href="/contact">Contact Us</Link></li>
             <li><Link href="/courses#faqs">FAQs</Link></li>
             <li><Link href="/enroll">Enroll Now</Link></li>

@@ -595,3 +595,6 @@
   .wy-bubble { font-size: .84rem; max-width: 170px; }
 }
 @media (prefers-reduced-motion: reduce) { .wy-cat img { animation: none; } }
+.wy-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-weight: 800; color: var(--blue); }
+.wy-more svg { width: 18px; height: 18px; transition: transform .2s; }
+.wy-more:hover svg { transform: translateX(4px); }
