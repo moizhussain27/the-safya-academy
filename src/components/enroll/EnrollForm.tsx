@@ -16,7 +16,7 @@ import SeatsSticker from "@/components/SeatsSticker";
 import {
   formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, SEATS_LEFT, type PlanId,
 } from "@/lib/courses";
-import { PROMO_ENDS_AT, type AppliedPromo } from "@/lib/promo";
+import { promoDiscount, PROMO_ENDS_AT, type AppliedPromo } from "@/lib/promo";
 import { useEarlyBird } from "@/lib/useEarlyBird";
 import { FIELD_ORDER as ORDER, fieldError, type FieldName, type TextField } from "@/lib/registration";
 
@@ -87,7 +87,7 @@ export default function EnrollForm() {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const stepTopRef = useRef<HTMLDivElement>(null);
   const [promoInput, setPromoInput] = useState("");
-  const [promo, setPromo] = useState<AppliedPromo | null>(null);
+  const [applied, setPromo] = useState<AppliedPromo | null>(null);
   const [promoError, setPromoError] = useState("");
   const [promoBusy, setPromoBusy] = useState(false);
   const [epCopyLabel, setEpCopyLabel] = useState("Copy number");
@@ -114,9 +114,11 @@ export default function EnrollForm() {
   const batch = getBatch(courseId, batchId);
   const pricingNow = now ?? new Date("2026-12-01T12:00:00+05:00");
   const pricing = getPlanPricing(courseId, planId, pricingNow);
-  // The promo code lowers the first payment only.
+  // The promo code lowers the first month only, so it needs the monthly plan.
+  const promoOff = applied && pricing ? promoDiscount(applied, pricing.planId, pricing.activeAmount) : 0;
+  const promo = applied && promoOff > 0 ? { ...applied, amount: promoOff } : null;
   const dueNow = pricing ? formatPKR(pricing.activeAmount - (promo?.amount ?? 0)) : "—";
-  const promoOpen = !!promo || !!promoError || (now !== null && now.getTime() <= Date.parse(PROMO_ENDS_AT));
+  const promoOpen = !!applied || !!promoError || (now !== null && now.getTime() <= Date.parse(PROMO_ENDS_AT));
 
   /* ---------- Validation (shared with the /api/register endpoint) ---------- */
   const validate = useCallback(
@@ -609,9 +611,15 @@ export default function EnrollForm() {
                   <div className={`er-promo${promo ? " is-on" : ""}`}>
                     {promo ? (
                       <>
-                        <p role="status"><b>{promo.code}</b> applied: {formatPKR(promo.amount)} off{pricing?.planId === "monthly" ? " your first month" : ""}</p>
+                        <p role="status"><b>{promo.code}</b> applied: {promo.percent}% off your first month</p>
                         <button type="button" className="er-promo-x" onClick={() => { setPromo(null); setPromoInput(""); }}>Remove</button>
                       </>
+                    ) : applied ? (
+                      <div className="er-promo-plan">
+                        <p role="status"><b>{applied.code}</b> gives {applied.percent}% off the first month, so it works on the monthly plan only.</p>
+                        <button type="button" className="btn btn-primary" onClick={() => { setPlanId("monthly"); setFieldError("paymentPlan", ""); }}>Switch to monthly</button>
+                        <button type="button" className="er-promo-x" onClick={() => { setPromo(null); setPromoInput(""); }}>Remove code</button>
+                      </div>
                     ) : (
                       <>
                         <label htmlFor="promoCode">Have a promo code?</label>
@@ -770,7 +778,7 @@ export default function EnrollForm() {
               {promo && pricing ? (
                 <>
                   {!ebActive ? <div><span>Fee</span><span>{pricing.formattedActive}</span></div> : null}
-                  <div className="er-receipt-eb"><span>Promo {promo.code}</span><b>− {formatPKR(promo.amount)}</b></div>
+                  <div className="er-receipt-eb"><span>{promo.code} · {promo.percent}% off</span><b>− {formatPKR(promo.amount)}</b></div>
                 </>
               ) : null}
               <div className="er-receipt-total">

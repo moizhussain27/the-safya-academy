@@ -5,6 +5,7 @@
    server, so nobody can register at a price they made up. */
 import { randomInt } from "node:crypto";
 import { getBatch, getCourse, getPlanPricing } from "@/lib/courses";
+import { promoDiscount } from "@/lib/promo";
 import { checkPromo, SUBMIT_GRACE_MS } from "@/lib/promoCodes";
 import { FIELD_ORDER, fieldError, isValidReceiptUrl, type RegistrationInput } from "@/lib/registration";
 
@@ -103,7 +104,8 @@ export async function POST(request: Request) {
   const promoCode = str(body.promoCode, 40).trim();
   const promo = promoCode ? checkPromo(promoCode, now, SUBMIT_GRACE_MS) : null;
   if (promo && !promo.ok) return fail(422, "promo_" + promo.reason);
-  const discount = promo?.ok ? promo.promo.amount : 0;
+  const discount = promo?.ok ? promoDiscount(promo.promo, pricing.planId, pricing.activeAmount) : 0;
+  if (promo?.ok && !discount) return fail(422, "promo_plan");
 
   const row = {
     course_id: course.id,
@@ -119,7 +121,7 @@ export async function POST(request: Request) {
     whatsapp: input.whatsapp,
     email: input.email,
     receipt_url: receiptUrl,
-    ...(promo?.ok ? { notes: `Promo ${promo.promo.code}: Rs. ${discount} off the first payment (fee without code: Rs. ${pricing.activeAmount})` } : {}),
+    ...(promo?.ok ? { notes: `Promo ${promo.promo.code}: ${promo.promo.percent}% (Rs. ${discount}) off the first month (fee without code: Rs. ${pricing.activeAmount})` } : {}),
   };
 
   for (let attempt = 0; attempt < 3; attempt++) {
