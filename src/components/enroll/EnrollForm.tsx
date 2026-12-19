@@ -12,11 +12,12 @@ import Link from "next/link";
 import { SAFYA_CONFIG } from "@/lib/config";
 import { DONE_KEY } from "./RegistrationDone";
 import EbTicket from "./EbTicket";
+import PromoTicket from "./PromoTicket";
 import SeatsSticker from "@/components/SeatsSticker";
 import {
   formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, SEATS_LEFT, type PlanId,
 } from "@/lib/courses";
-import { promoDiscount, PROMO_ENDS_AT, type AppliedPromo } from "@/lib/promo";
+import { promoDiscount, PROMO_ENDS_AT, PUBLIC_PROMO, type AppliedPromo } from "@/lib/promo";
 import { useEarlyBird } from "@/lib/useEarlyBird";
 import { FIELD_ORDER as ORDER, fieldError, type FieldName, type TextField } from "@/lib/registration";
 
@@ -90,6 +91,7 @@ export default function EnrollForm() {
   const [applied, setPromo] = useState<AppliedPromo | null>(null);
   const [promoError, setPromoError] = useState("");
   const [promoBusy, setPromoBusy] = useState(false);
+  const [promoEnded, setPromoEnded] = useState(false);
   const [epCopyLabel, setEpCopyLabel] = useState("Copy number");
 
   /* ---------- Initialize from URL query (?course=&batch=&plan=) ---------- */
@@ -118,6 +120,8 @@ export default function EnrollForm() {
   const promoOff = applied && pricing ? promoDiscount(applied, pricing.planId, pricing.activeAmount) : 0;
   const promo = applied && promoOff > 0 ? { ...applied, amount: promoOff } : null;
   const dueNow = pricing ? formatPKR(pricing.activeAmount - (promo?.amount ?? 0)) : "—";
+  const promoLive = now !== null && !promoEnded && now.getTime() <= Date.parse(PROMO_ENDS_AT);
+  const monthlyPrice = getPlanPricing(courseId, "monthly", pricingNow);
   const promoOpen = !!applied || !!promoError || (now !== null && now.getTime() <= Date.parse(PROMO_ENDS_AT));
 
   /* ---------- Validation (shared with the /api/register endpoint) ---------- */
@@ -152,26 +156,34 @@ export default function EnrollForm() {
   }
 
   /* ---------- Promo code (checked on the server) ---------- */
-  async function applyPromo() {
+  async function applyPromo(code = promoInput) {
     if (promoBusy) return;
-    if (!promoInput.trim()) { setPromoError("Enter your promo code first."); return; }
+    if (!code.trim()) { setPromoError("Enter your promo code first."); return; }
     setPromoBusy(true);
     setPromoError("");
     try {
       const res = await fetch("/api/promo", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code: promoInput }),
+        body: JSON.stringify({ code }),
         signal: AbortSignal.timeout(10000),
       });
       const data = await res.json();
-      if (data.ok) setPromo(data.promo);
-      else setPromoError(data.reason === "expired" ? "This promo code has expired." : "This promo code is not valid. Check the spelling.");
+      if (data.ok) { setPromo(data.promo); return true; }
+      setPromoError(data.reason === "expired" ? "This promo code has expired." : "This promo code is not valid. Check the spelling.");
     } catch {
       setPromoError("Couldn’t check the code. Please try again.");
     } finally {
       setPromoBusy(false);
     }
+  }
+
+  /** The 7K card's button: applies the code, picks the monthly plan and goes to the form. */
+  async function claimPromo() {
+    if (!(await applyPromo(PUBLIC_PROMO.code))) return;
+    setPlanId("monthly");
+    setFieldError("paymentPlan", "");
+    showStep(step);
   }
 
   /* ---------- Receipt upload (Cloudinary — preserved) ---------- */
@@ -458,7 +470,14 @@ export default function EnrollForm() {
             <h1 id="enrollTitle">Reserve your child&apos;s <span>seat</span></h1>
             <p className="er-lead">Three quick steps: pick a course and class time, add the student&apos;s details, then pay with Easypaisa. We confirm the seat on WhatsApp.</p>
           </div>
-          {ebActive ? (
+          {now === null ? <div className="pk-wait" aria-hidden="true" /> : promoLive && monthlyPrice ? (
+            <PromoTicket
+              courseName={course.shortName} was={monthlyPrice.formattedActive}
+              now={formatPKR(monthlyPrice.activeAmount - promoDiscount(PUBLIC_PROMO, "monthly", monthlyPrice.activeAmount))}
+              applied={!!promo} busy={promoBusy} error={step < 3 ? promoError : ""}
+              onApply={() => void claimPromo()} onEnd={() => setPromoEnded(true)}
+            />
+          ) : ebActive ? (
             <EbTicket saving={pricing!.savingsFromEarlyBird} perMonth={pricing!.planId === "monthly"} total={ebTotal} courseName={course.shortName || course.name} />
           ) : null}
         </div>
@@ -631,7 +650,7 @@ export default function EnrollForm() {
                             onChange={(ev) => { setPromoInput(ev.target.value); setPromoError(""); }}
                             onKeyDown={(ev) => { if (ev.key === "Enter") { ev.preventDefault(); void applyPromo(); } }}
                           />
-                          <button type="button" className="btn btn-primary" onClick={applyPromo} disabled={promoBusy}>{promoBusy ? "Checking…" : "Apply"}</button>
+                          <button type="button" className="btn btn-primary" onClick={() => void applyPromo()} disabled={promoBusy}>{promoBusy ? "Checking…" : "Apply"}</button>
                         </div>
                         <p className="err" id="promoCode-err" aria-live="polite">{promoError}</p>
                       </>

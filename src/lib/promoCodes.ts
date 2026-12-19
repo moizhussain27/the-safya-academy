@@ -1,8 +1,8 @@
 /* SERVER ONLY: import this from API routes, never from a component. */
-import { PROMO_ENDS_AT, type AppliedPromo } from "./promo";
+import { PROMO_ENDS_AT, PUBLIC_PROMO, type AppliedPromo } from "./promo";
 
 const CODES: Record<string, { percent: number; endsAt: string }> = {
-  "7KSTRONG": { percent: 70, endsAt: PROMO_ENDS_AT },
+  [PUBLIC_PROMO.code]: { percent: PUBLIC_PROMO.percent, endsAt: PROMO_ENDS_AT },
 };
 
 /* A parent who applied the code in time may still be paying at midnight,
