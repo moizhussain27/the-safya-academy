@@ -1,5 +1,6 @@
 import Header, { type HeaderCta, type NavKey } from "./Header";
 import Footer from "./Footer";
+import PromoBar from "./PromoBar";
 import WaFloat from "./WaFloat";
 
 /** Header + optional Early Bird bar + <main> + footer + floating WhatsApp, shared by every page. */
@@ -20,7 +21,7 @@ export default function PageShell({
     <>
       {ebBar ? (
         <div className="eb-bar" data-early-bird-only="">
-          <div className="container eb-bar-inner">{ebBar}</div>
+          <div className="container eb-bar-inner">{active === "enroll" ? ebBar : <PromoBar>{ebBar}</PromoBar>}</div>
         </div>
       ) : null}
       <Header active={active} cta={cta} />

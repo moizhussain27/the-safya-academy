@@ -10,13 +10,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import PromoTicket from "@/components/PromoTicket";
 import { waLink } from "@/lib/config";
+import { isPromoLive, promoDiscount, promoLink, PUBLIC_PROMO } from "@/lib/promo";
 import {
   EARLY_BIRD_LABEL, SCRATCH_BATCH_START_LABEL, formatPKR, getCourse, getEarlyBirdDaysRemaining, getPlanPricing, isEarlyBirdActive,
 } from "@/lib/courses";
 
 const SEEN_KEY = "safya-eb-popup-seen";
 const DELAY_MS = 9000;
+// While the 7K code works, the popup shows that offer instead, and sooner.
+const PROMO_SEEN_KEY = "safya-7k-popup-seen";
+const PROMO_DELAY_MS = 2500;
 const SCROLL_SHARE = 0.4;
 const EXIT_MS = 240;
 
@@ -41,9 +46,11 @@ export default function EarlyBirdPopup() {
   /* Decide when to open: once per session, after a delay or a good scroll. */
   useEffect(() => {
     if (suppressed || phase !== "hidden") return;
-    if (!isEarlyBirdActive(new Date())) return;
+    const promoLive = isPromoLive();
+    if (!promoLive && !isEarlyBirdActive(new Date())) return;
+    const seenKey = promoLive ? PROMO_SEEN_KEY : SEEN_KEY;
     try {
-      if (sessionStorage.getItem(SEEN_KEY)) return;
+      if (sessionStorage.getItem(seenKey)) return;
     } catch {
       return;
     }
@@ -53,7 +60,7 @@ export default function EarlyBirdPopup() {
       if (done) return;
       done = true;
       cleanup();
-      try { sessionStorage.setItem(SEEN_KEY, "1"); } catch { /* private mode */ }
+      try { sessionStorage.setItem(seenKey, "1"); } catch { /* private mode */ }
       lastFocus.current = document.activeElement as HTMLElement | null;
       setPhase("open");
     };
@@ -61,7 +68,7 @@ export default function EarlyBirdPopup() {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (max > 0 && window.scrollY / max >= SCROLL_SHARE) open();
     };
-    const timer = window.setTimeout(open, DELAY_MS);
+    const timer = window.setTimeout(open, promoLive ? PROMO_DELAY_MS : DELAY_MS);
     window.addEventListener("scroll", onScroll, { passive: true });
     function cleanup() {
       window.clearTimeout(timer);
@@ -124,6 +131,23 @@ export default function EarlyBirdPopup() {
   if (!course || !once || !monthly) return null;
   const isScratch = courseId === "scratch";
   const days = getEarlyBirdDaysRemaining(now);
+
+  if (isPromoLive(now.getTime())) {
+    return (
+      <div className={`ebp is-promo${phase === "closing" ? " is-closing" : ""}`} onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
+        <div className="pk-dialog" ref={cardRef} role="dialog" aria-modal="true" aria-label="7,000 followers gift: 70% off the first month">
+          <button ref={closeRef} type="button" className="pk-x" onClick={close} aria-label="Close offer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+          <PromoTicket
+            courseName={course.shortName} was={monthly.formattedActive}
+            now={formatPKR(monthly.activeAmount - promoDiscount(PUBLIC_PROMO, "monthly", monthly.activeAmount))}
+            href={promoLink(courseId)} onApply={close} onEnd={close}
+          />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={`ebp${phase === "closing" ? " is-closing" : ""}`} onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>

@@ -12,7 +12,7 @@ import Link from "next/link";
 import { SAFYA_CONFIG } from "@/lib/config";
 import { DONE_KEY } from "./RegistrationDone";
 import EbTicket from "./EbTicket";
-import PromoTicket from "./PromoTicket";
+import PromoTicket from "@/components/PromoTicket";
 import SeatsSticker from "@/components/SeatsSticker";
 import {
   formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, SEATS_LEFT, type PlanId,
@@ -87,6 +87,22 @@ export default function EnrollForm() {
   // 3-step form: 1 course & time, 2 student details, 3 payment.
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const stepTopRef = useRef<HTMLDivElement>(null);
+  const [barOn, setBarOn] = useState(false);
+
+  /* Phone bar: only while the form fills the bottom of the screen and its own
+     Next button is still further down. Never over the hero or the footer. */
+  useEffect(() => {
+    const card = stepTopRef.current;
+    const nav = card?.querySelector(".er-nav");
+    if (!card || !nav) return;
+    let inForm = false, navSeen = false;
+    const sync = () => setBarOn(inForm && !navSeen);
+    const a = new IntersectionObserver(([e]) => { inForm = e.isIntersecting; sync(); }, { rootMargin: "-85% 0px 0px 0px" });
+    const b = new IntersectionObserver(([e]) => { navSeen = e.isIntersecting || e.boundingClientRect.top < 0; sync(); });
+    a.observe(card);
+    b.observe(nav);
+    return () => { a.disconnect(); b.disconnect(); };
+  }, []);
   const [promoInput, setPromoInput] = useState("");
   const [applied, setPromo] = useState<AppliedPromo | null>(null);
   const [promoError, setPromoError] = useState("");
@@ -110,6 +126,8 @@ export default function EnrollForm() {
       const p = qPlan.toLowerCase().replace(/[^a-z]/g, "");
       if (p === "monthly" || p === "onetime") setPlanId(p);
     }
+    const qCode = params.get("code");
+    if (qCode) { setPromoInput(qCode.slice(0, 30)); void applyPromo(qCode.slice(0, 30)); }
   }, []);
 
   const course = getCourse(courseId)!;
@@ -812,7 +830,7 @@ export default function EnrollForm() {
       </section>
 
       {/* ---------- Phone: price + next step always in reach ---------- */}
-      <div className="er-mbar" role="region" aria-label="Fee and next step">
+      <div className={`er-mbar${barOn ? " is-on" : ""}`} role="region" aria-label="Fee and next step">
         <div className="er-mbar-price">
           <small>{ebActive ? <s>{pricing!.formattedRegular}</s> : "You pay"}</small>
           <b>{dueNow}<em>{pricing?.planId === "monthly" ? (promo ? " first month" : " /mo") : ""}</em></b>
