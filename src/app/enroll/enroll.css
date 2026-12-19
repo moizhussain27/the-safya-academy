@@ -314,3 +314,14 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
 .er-next.btn-accent:hover, .er-mbar .btn-accent:hover { background: linear-gradient(180deg, #D2551A, #AE3A0B); }
 @media (max-width: 560px) { .er-seats { scale: .5; } }
 .er-field-hint { display: block; margin-top: 6px; font-size: .8rem; color: var(--muted); }
+
+/* Promo code box (step 3, above the amount to pay) */
+.er-promo { margin-bottom: 16px; padding: 14px 16px; border-radius: 16px; background: var(--sky-50); border: 1.5px dashed var(--sky-200); }
+.er-promo label { display: block; margin-bottom: 8px; font-weight: 700; color: var(--ink); }
+.er-promo-row { display: flex; gap: 10px; }
+.er-promo-row input { flex: 1; min-width: 0; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; text-transform: uppercase; }
+.er-promo-row input::placeholder { text-transform: none; font-weight: 500; }
+.er-promo.is-on { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #EAF8EF; border: 1.5px solid #A9DDBB; }
+.er-promo.is-on p { margin: 0; color: #14562C; font-weight: 600; }
+.er-promo-x { padding: 8px; border: 0; background: none; color: #14562C; font: inherit; font-size: .86rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.er-pay-amount s { margin-left: 10px; font-size: .5em; font-weight: 600; letter-spacing: 0; opacity: .75; }

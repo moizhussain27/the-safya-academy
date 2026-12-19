@@ -5,6 +5,7 @@
    server, so nobody can register at a price they made up. */
 import { randomInt } from "node:crypto";
 import { getBatch, getCourse, getPlanPricing } from "@/lib/courses";
+import { checkPromo, SUBMIT_GRACE_MS } from "@/lib/promoCodes";
 import { FIELD_ORDER, fieldError, isValidReceiptUrl, type RegistrationInput } from "@/lib/registration";
 
 const MAX_BODY = 4096;
@@ -98,13 +99,19 @@ export async function POST(request: Request) {
   const batch = getBatch(input.courseId, input.batchId)!;
   const pricing = getPlanPricing(input.courseId, input.planId, now)!;
 
+  // A code that is no longer valid stops here, so the parent sees the real fee.
+  const promoCode = str(body.promoCode, 40).trim();
+  const promo = promoCode ? checkPromo(promoCode, now, SUBMIT_GRACE_MS) : null;
+  if (promo && !promo.ok) return fail(422, "promo_" + promo.reason);
+  const discount = promo?.ok ? promo.promo.amount : 0;
+
   const row = {
     course_id: course.id,
     course_name: course.name,
     batch_id: batch.id,
     batch_label: `${batch.label} · ${batch.time} · ${batch.days}`,
     plan_id: pricing.planId,
-    fee_pkr: pricing.activeAmount,
+    fee_pkr: pricing.activeAmount - discount,
     pricing_tier: pricing.pricingTier,
     student_name: input.studentName,
     student_age: parseInt(input.studentAge, 10),
@@ -112,6 +119,7 @@ export async function POST(request: Request) {
     whatsapp: input.whatsapp,
     email: input.email,
     receipt_url: receiptUrl,
+    ...(promo?.ok ? { notes: `Promo ${promo.promo.code}: Rs. ${discount} off the first payment (fee without code: Rs. ${pricing.activeAmount})` } : {}),
   };
 
   for (let attempt = 0; attempt < 3; attempt++) {

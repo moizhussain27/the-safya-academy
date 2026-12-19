@@ -1,0 +1,22 @@
+/* SERVER ONLY: import this from API routes, never from a component. */
+import { PROMO_ENDS_AT, type AppliedPromo } from "./promo";
+
+const CODES: Record<string, { amount: number; endsAt: string }> = {
+  "7THOUSAND": { amount: 700, endsAt: PROMO_ENDS_AT },
+};
+
+/* A parent who applied the code in time may still be paying at midnight,
+   so a registration is accepted with the code for a little longer. */
+export const SUBMIT_GRACE_MS = 60 * 60_000;
+
+export type PromoResult =
+  | { ok: true; promo: AppliedPromo }
+  | { ok: false; reason: "unknown" | "expired" };
+
+export function checkPromo(raw: string, now: Date = new Date(), graceMs = 0): PromoResult {
+  const code = raw.toUpperCase().replace(/\s+/g, "");
+  const found = Object.hasOwn(CODES, code) ? CODES[code] : undefined;
+  if (!found) return { ok: false, reason: "unknown" };
+  if (now.getTime() > Date.parse(found.endsAt) + 999 + graceMs) return { ok: false, reason: "expired" };
+  return { ok: true, promo: { code, amount: found.amount } };
+}
