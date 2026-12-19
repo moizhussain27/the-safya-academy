@@ -4,6 +4,9 @@
 /** The promo box on the enrollment page is hidden after this moment. */
 export const PROMO_ENDS_AT = "2026-12-19T23:59:59+05:00";
 
+/** The advertised code, shown on the enrollment page until PROMO_ENDS_AT. */
+export const PUBLIC_PROMO = { code: "7KSTRONG", percent: 70 };
+
 export interface AppliedPromo {
   code: string;
   /** Percent off the first month. Monthly plan only. */
