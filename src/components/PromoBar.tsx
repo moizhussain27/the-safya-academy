@@ -21,9 +21,9 @@ export default function PromoBar({ children }: { children: React.ReactNode }) {
   if (left === null || left < 0) return children;
   return (
     <>
-      <span className="eb-tag">7K gift</span>
-      <span><strong>{PUBLIC_PROMO.percent}% OFF</strong> your child&apos;s first month. <b className="eb-count pk-bar-clock">Ends in {two(Math.floor(left / 3600))}:{two(Math.floor((left % 3600) / 60))}:{two(left % 60)}</b></span>
-      <Link className="eb-bar-link" href={promoLink("scratch")}>Claim with {PUBLIC_PROMO.code} →</Link>
+      <span className="eb-tag">{PUBLIC_PROMO.percent}% OFF</span>
+      <span>We just reached <strong>7,000 followers on Instagram!</strong> To celebrate, get <strong>{PUBLIC_PROMO.percent}% off your child&apos;s first month</strong>. <b className="eb-count pk-bar-clock">Ends tonight in {two(Math.floor(left / 3600))}:{two(Math.floor((left % 3600) / 60))}:{two(left % 60)}</b></span>
+      <Link className="eb-bar-link" href={promoLink("scratch")}>Use code {PUBLIC_PROMO.code} →</Link>
     </>
   );
 }

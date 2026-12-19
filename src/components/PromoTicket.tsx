@@ -55,7 +55,7 @@ export default function PromoTicket({ courseName, was, now, href, applied = fals
         <span className="pk-gift" aria-hidden="true"><span className="pk-spin"><Box name="is-body" /><Box name="is-lid" /></span></span>
         {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <i className={`pk-c c${n}`} key={n} aria-hidden="true" />)}
 
-        <p className="pk-tag">7,000 followers gift</p>
+        <p className="pk-tag">We hit 7,000 on Instagram!</p>
         <p className="pk-off">{PUBLIC_PROMO.percent}% OFF</p>
         <p className="pk-for">your child&apos;s first month of {courseName}</p>
         <p className="pk-price"><s>{was}</s> <b>{now}</b></p>
