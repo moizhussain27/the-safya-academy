@@ -2,7 +2,7 @@
 import { PROMO_ENDS_AT, type AppliedPromo } from "./promo";
 
 const CODES: Record<string, { amount: number; endsAt: string }> = {
-  "7THOUSAND": { amount: 700, endsAt: PROMO_ENDS_AT },
+  "7KSTRONG": { amount: 700, endsAt: PROMO_ENDS_AT },
 };
 
 /* A parent who applied the code in time may still be paying at midnight,
