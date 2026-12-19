@@ -16,6 +16,7 @@ import SeatsSticker from "@/components/SeatsSticker";
 import {
   formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, SEATS_LEFT, type PlanId,
 } from "@/lib/courses";
+import { promoDiscount, PROMO_ENDS_AT, type AppliedPromo } from "@/lib/promo";
 import { useEarlyBird } from "@/lib/useEarlyBird";
 import { FIELD_ORDER as ORDER, fieldError, type FieldName, type TextField } from "@/lib/registration";
 
@@ -85,6 +86,10 @@ export default function EnrollForm() {
   // 3-step form: 1 course & time, 2 student details, 3 payment.
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const stepTopRef = useRef<HTMLDivElement>(null);
+  const [promoInput, setPromoInput] = useState("");
+  const [applied, setPromo] = useState<AppliedPromo | null>(null);
+  const [promoError, setPromoError] = useState("");
+  const [promoBusy, setPromoBusy] = useState(false);
   const [epCopyLabel, setEpCopyLabel] = useState("Copy number");
 
   /* ---------- Initialize from URL query (?course=&batch=&plan=) ---------- */
@@ -109,6 +114,11 @@ export default function EnrollForm() {
   const batch = getBatch(courseId, batchId);
   const pricingNow = now ?? new Date("2026-12-01T12:00:00+05:00");
   const pricing = getPlanPricing(courseId, planId, pricingNow);
+  // The promo code lowers the first month only, so it needs the monthly plan.
+  const promoOff = applied && pricing ? promoDiscount(applied, pricing.planId, pricing.activeAmount) : 0;
+  const promo = applied && promoOff > 0 ? { ...applied, amount: promoOff } : null;
+  const dueNow = pricing ? formatPKR(pricing.activeAmount - (promo?.amount ?? 0)) : "—";
+  const promoOpen = !!applied || !!promoError || (now !== null && now.getTime() <= Date.parse(PROMO_ENDS_AT));
 
   /* ---------- Validation (shared with the /api/register endpoint) ---------- */
   const validate = useCallback(
@@ -139,6 +149,29 @@ export default function EnrollForm() {
 
   function onTextBlur(name: TextField) {
     if (values[name].trim()) setFieldError(name, validate(name));
+  }
+
+  /* ---------- Promo code (checked on the server) ---------- */
+  async function applyPromo() {
+    if (promoBusy) return;
+    if (!promoInput.trim()) { setPromoError("Enter your promo code first."); return; }
+    setPromoBusy(true);
+    setPromoError("");
+    try {
+      const res = await fetch("/api/promo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code: promoInput }),
+        signal: AbortSignal.timeout(10000),
+      });
+      const data = await res.json();
+      if (data.ok) setPromo(data.promo);
+      else setPromoError(data.reason === "expired" ? "This promo code has expired." : "This promo code is not valid. Check the spelling.");
+    } catch {
+      setPromoError("Couldn’t check the code. Please try again.");
+    } finally {
+      setPromoBusy(false);
+    }
   }
 
   /* ---------- Receipt upload (Cloudinary — preserved) ---------- */
@@ -335,6 +368,7 @@ export default function EnrollForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           courseId, batchId, planId, ...values, receiptUrl: receipt.url, website: honeypot,
+          promoCode: promo?.code ?? "",
         }),
         signal: AbortSignal.timeout(20000),
       });
@@ -351,6 +385,12 @@ export default function EnrollForm() {
         } catch { /* storage blocked: the page shows a general message */ }
         leaving = true; // keep the button busy until the new page shows
         router.push("/enroll/success");
+        return;
+      }
+      if (res.status === 422 && String(data.error).startsWith("promo_")) {
+        setPromo(null);
+        setPromoError("This promo code has expired, so the fee has changed.");
+        setSubmitError("Your promo code has expired and was removed. If you have already paid the discounted fee, please message us on WhatsApp before submitting.");
         return;
       }
       if (res.status === 422 && data.fields) {
@@ -378,7 +418,7 @@ export default function EnrollForm() {
   const ebTotal = ebActive ? pricing!.savingsFromEarlyBird * (pricing!.planId === "monthly" ? pricing!.courseMonths : 1) : 0;
   const payLine = pricing
     ? pricing.planId === "monthly"
-      ? `${pricing.courseMonths} monthly payments · ${formatPKR(pricing.courseTotal)} in total`
+      ? `${pricing.courseMonths} monthly payments · ${formatPKR(pricing.courseTotal - (promo?.amount ?? 0))} in total`
       : `One payment for the full ${pricing.courseMonths}-month course`
     : "";
 
@@ -567,6 +607,38 @@ export default function EnrollForm() {
 
               {/* ===== Step 3: Easypaisa + screenshot ===== */}
               <div className="er-step" hidden={step !== 3}>
+                {promoOpen ? (
+                  <div className={`er-promo${promo ? " is-on" : ""}`}>
+                    {promo ? (
+                      <>
+                        <p role="status"><b>{promo.code}</b> applied: {promo.percent}% off your first month</p>
+                        <button type="button" className="er-promo-x" onClick={() => { setPromo(null); setPromoInput(""); }}>Remove</button>
+                      </>
+                    ) : applied ? (
+                      <div className="er-promo-plan">
+                        <p role="status"><b>{applied.code}</b> gives {applied.percent}% off the first month, so it works on the monthly plan only.</p>
+                        <button type="button" className="btn btn-primary" onClick={() => { setPlanId("monthly"); setFieldError("paymentPlan", ""); }}>Switch to monthly</button>
+                        <button type="button" className="er-promo-x" onClick={() => { setPromo(null); setPromoInput(""); }}>Remove code</button>
+                      </div>
+                    ) : (
+                      <>
+                        <label htmlFor="promoCode">Have a promo code?</label>
+                        <div className="er-promo-row">
+                          <input
+                            id="promoCode" type="text" value={promoInput} maxLength={30} placeholder="Enter code"
+                            autoComplete="off" autoCapitalize="characters" spellCheck={false}
+                            aria-invalid={promoError ? true : undefined} aria-describedby="promoCode-err"
+                            onChange={(ev) => { setPromoInput(ev.target.value); setPromoError(""); }}
+                            onKeyDown={(ev) => { if (ev.key === "Enter") { ev.preventDefault(); void applyPromo(); } }}
+                          />
+                          <button type="button" className="btn btn-primary" onClick={applyPromo} disabled={promoBusy}>{promoBusy ? "Checking…" : "Apply"}</button>
+                        </div>
+                        <p className="err" id="promoCode-err" aria-live="polite">{promoError}</p>
+                      </>
+                    )}
+                  </div>
+                ) : null}
+
                 <section className="er-pay" aria-labelledby="easypaisaHeading">
                   <div className="er-pay-brand">
                     <img src="/images/brand/easypaisa.svg" alt="easypaisa" width="124" height="29" />
@@ -575,7 +647,7 @@ export default function EnrollForm() {
                   <div className="er-pay-due">
                     <div>
                       <h2 id="easypaisaHeading">Amount due now</h2>
-                      <p className="er-pay-amount">{pricing ? pricing.formattedActive : "—"}</p>
+                      <p className="er-pay-amount">{dueNow}{promo && pricing ? <s>{pricing.formattedActive}</s> : null}</p>
                       <p className="er-pay-for">
                         {pricing?.planId === "monthly"
                           ? `Month 1 of ${pricing.courseMonths} · Monthly plan`
@@ -602,7 +674,7 @@ export default function EnrollForm() {
                   </div>
                   <ol className="er-pay-steps">
                     <li>Open the Easypaisa app.</li>
-                    <li>Transfer <b>{pricing ? pricing.formattedActive : "the fee"}</b> to the payment number provided above.</li>
+                    <li>Transfer <b>{pricing ? dueNow : "the fee"}</b> to the payment number provided above.</li>
                     <li>Take a screenshot of your successful transaction.</li>
                     <li>Upload the payment receipt below to confirm your enrollment.</li>
                   </ol>
@@ -703,11 +775,17 @@ export default function EnrollForm() {
                   <div className="er-receipt-eb"><span>Early Bird discount</span><b>− {formatPKR(pricing!.savingsFromEarlyBird)}</b></div>
                 </>
               ) : null}
+              {promo && pricing ? (
+                <>
+                  {!ebActive ? <div><span>Fee</span><span>{pricing.formattedActive}</span></div> : null}
+                  <div className="er-receipt-eb"><span>{promo.code} · {promo.percent}% off</span><b>− {formatPKR(promo.amount)}</b></div>
+                </>
+              ) : null}
               <div className="er-receipt-total">
                 <span>You pay</span>
-                <strong id="sumFee">{pricing ? pricing.formattedActive : "—"}</strong>
+                <strong id="sumFee">{dueNow}</strong>
               </div>
-              {pricing ? <small className="er-receipt-per">{pricing.periodLabel} · {payLine}</small> : null}
+              {pricing ? <small className="er-receipt-per">{promo && pricing.planId === "monthly" ? `First month, then ${pricing.formattedActive} / month` : pricing.periodLabel} · {payLine}</small> : null}
             </div>
             <p className="er-receipt-foot">🔒 Secure registration · Seat confirmation via WhatsApp</p>
           </aside>
@@ -718,7 +796,7 @@ export default function EnrollForm() {
       <div className="er-mbar" role="region" aria-label="Fee and next step">
         <div className="er-mbar-price">
           <small>{ebActive ? <s>{pricing!.formattedRegular}</s> : "You pay"}</small>
-          <b>{pricing ? pricing.formattedActive : "—"}<em>{pricing?.planId === "monthly" ? " /mo" : ""}</em></b>
+          <b>{dueNow}<em>{pricing?.planId === "monthly" ? (promo ? " first month" : " /mo") : ""}</em></b>
         </div>
         <button type="button" className={`btn ${step === 3 ? "btn-accent" : "btn-primary"}`} onClick={goNext} disabled={submitting}>
           {submitting ? "Submitting…" : step === 3 ? "Confirm" : "Next →"}

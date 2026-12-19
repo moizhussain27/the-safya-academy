@@ -213,8 +213,8 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
 .er-pay-acc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; padding: 16px 20px; border-top: 1px dashed #CDEBD9; border-bottom: 1px dashed #CDEBD9; }
 .er-pay-acc span { display: block; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .er-pay-acc b { display: block; margin-top: 2px; font-size: 1.08rem; color: var(--ink); white-space: nowrap; }
-.er-pay-num { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; align-items: end; }
-.er-pay-num span { grid-column: 1 / -1; }
+.er-pay-num { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.er-pay-num span { flex: 0 0 100%; }
 .er-copy {
   display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; border: 0; cursor: pointer;
   background: #E5F6EC; color: #0B6B3B; font: inherit; font-size: .84rem; font-weight: 800; white-space: nowrap;
@@ -299,7 +299,6 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
   .er-step-label { font-size: .78rem; }
   .er-step-label small { display: none; }
   .er-pay-acc { grid-template-columns: minmax(0, 1fr); }
-  .er-pay-num { grid-template-columns: auto auto; justify-content: start; column-gap: 12px; }
   .eb3d-stub { min-width: 104px; padding: 12px 10px; }
   .eb3d-main { padding: 18px 16px 16px 18px; }
   .er-course-img { aspect-ratio: 16 / 7; }
@@ -314,3 +313,16 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
 .er-next.btn-accent:hover, .er-mbar .btn-accent:hover { background: linear-gradient(180deg, #D2551A, #AE3A0B); }
 @media (max-width: 560px) { .er-seats { scale: .5; } }
 .er-field-hint { display: block; margin-top: 6px; font-size: .8rem; color: var(--muted); }
+
+/* Promo code box (step 3, above the amount to pay) */
+.er-promo { margin-bottom: 16px; padding: 14px 16px; border-radius: 16px; background: var(--sky-50); border: 1.5px dashed var(--sky-200); }
+.er-promo label { display: block; margin-bottom: 8px; font-weight: 700; color: var(--ink); }
+.er-promo-row { display: flex; gap: 10px; }
+.er-promo-row input { flex: 1; min-width: 0; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; text-transform: uppercase; }
+.er-promo-row input::placeholder { text-transform: none; font-weight: 500; }
+.er-promo.is-on { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #EAF8EF; border: 1.5px solid #A9DDBB; }
+.er-promo.is-on p { margin: 0; color: #14562C; font-weight: 600; }
+.er-promo-x { padding: 8px; border: 0; background: none; color: #14562C; font: inherit; font-size: .86rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
+.er-pay-amount s { margin-left: 10px; font-size: .5em; font-weight: 600; letter-spacing: 0; opacity: .75; }
+.er-promo-plan p { margin: 0 0 12px; color: var(--ink-2); }
+.er-promo-plan .er-promo-x { margin-left: 8px; color: var(--ink-2); }
