@@ -31,7 +31,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://the-safya-academy.vercel.app"),
+  metadataBase: new URL("https://www.thesafyaacademy.com"),
   title: "The Safya Academy | Live Online Courses in Scratch Programming & Computer Basics",
   description:
     "The Safya Academy is an online educational institution offering practical, live interactive courses in Scratch Programming and Computer Basics (Typing, MS Office & Canva).",
