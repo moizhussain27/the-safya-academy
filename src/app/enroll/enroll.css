@@ -142,6 +142,9 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
 
 /* course cards */
 .er-courses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.er-change { margin-top: 12px; padding: 10px 16px; border: 2px solid var(--blue); border-radius: 12px; background: #fff; color: var(--blue); font: inherit; font-weight: 800; cursor: pointer; }
+.er-change:hover { background: #EEF3FF; }
+.er-change:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .er-course-card {
   position: relative; display: block; height: 100%; border-radius: 20px; overflow: visible; background: #fff;
   box-shadow: 0 0 0 1.5px var(--line), var(--shadow-sm);
@@ -185,6 +188,13 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
 .er-slot-copy b { font-size: 1.02rem; color: var(--ink); }
 .er-slot-copy small { color: var(--muted); font-size: .82rem; }
 .er-slot-card > .er-check { top: 50%; margin-top: -13px; }
+/* Winter Camp: its three courses, each with its own fee */
+.er-parts { grid-template-columns: minmax(0, 1fr); }
+.er-part-logo { flex: none; width: 46px; height: 46px; padding: 6px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1.5px var(--line); object-fit: contain; }
+.er-part-fee { display: grid; justify-items: end; margin-left: auto; white-space: nowrap; }
+.er-part-fee strong { font: 800 1.15rem/1.1 var(--font-display); letter-spacing: -.02em; color: var(--blue); }
+.er-part-fee s { font-size: .8rem; color: var(--muted); }
+.er-parts-sum { margin: 12px 0 0; font-weight: 600; color: var(--ink); }
 
 /* plans */
 .er-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }

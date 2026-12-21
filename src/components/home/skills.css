@@ -1,4 +1,4 @@
-/* ============ Skills: five doors ============ */
+/* ============ Skills: six doors ============ */
 .sk-section { padding: clamp(64px, 8vw, 120px) 0; background: #fff; }
 .sk-section h2 { max-width: 11em; font-size: clamp(2.5rem, 6.6vw, 5.8rem); line-height: .92; letter-spacing: -.055em; }
 .sk { display: flex; gap: 10px; height: 580px; margin-top: clamp(28px, 4vw, 56px); }
@@ -7,6 +7,9 @@
 .sk-door.is-camp { background: #0A0F45 url(/assets/camp/world-python.svg) 50% 100% / auto 100%; }
 .sk-door.is-camp::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 13, 58, .97) 30%, rgba(8, 13, 58, .25) 75%); }
 .sk-door.is-scratch { --on: var(--ink); background: linear-gradient(#FFC72E 0 74%, #FF9D1F 74%); }
+.sk-door.is-python { background: #0B1238 url(/assets/camp/python-wide-1400.webp) 70% 50% / auto 100%; }
+.sk-door.is-python::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9, 14, 48, .96) 35%, rgba(9, 14, 48, .55)); }
+.sk-door.is-python > img { height: 74px; bottom: 26px; }
 .sk-door.is-roblox { background: #6A22C0 url(/assets/camp/roblox-wide-1400.webp) 12% 100% / auto 100%; }
 .sk-door.is-roblox::before { content: ""; position: absolute; inset: 0; background: rgba(44, 8, 110, .62); }
 .sk-door.is-ai { --on: var(--ink); background: linear-gradient(#17D7A0 0 76%, #FFD43B 76%); }
@@ -19,6 +22,7 @@
 .sk-door.is-open > img { left: auto; right: 4%; height: 74%; transform: none; }
 .sk-door.is-scratch.is-open > img, .sk-door.is-basics.is-open > img { height: 66%; }
 .sk-door.is-roblox.is-open > img { height: 80%; right: -1%; }
+.sk-door.is-python.is-open > img { height: 150px; right: 7%; bottom: 40px; filter: drop-shadow(0 14px 30px rgba(0, 0, 0, .45)); }
 .sk-in { position: absolute; left: 30px; top: 112px; bottom: 30px; z-index: 4; width: min(54%, 340px); display: flex; flex-direction: column; visibility: hidden; opacity: 0; }
 .sk-door.is-open .sk-in { visibility: visible; opacity: 1; transition: opacity .35s .25s; }
 .sk-meta { font-weight: 700; }
@@ -33,7 +37,7 @@
 @media (max-width: 900px) {
   .sk { flex-direction: column; height: auto; }
   .sk-door { flex: none; min-height: 84px; border-radius: 22px; }
-  .sk-door.is-camp, .sk-door.is-roblox { background-size: cover; }
+  .sk-door.is-camp, .sk-door.is-roblox, .sk-door.is-python { background-size: cover; }
   .sk-door.is-camp.is-open::before { background: linear-gradient(rgba(8, 13, 58, .97) 45%, rgba(8, 13, 58, .55)); }
   .sk-door.is-scratch { background: #FFC72E; }
   .sk-door.is-ai { background: #17D7A0; }
@@ -42,6 +46,8 @@
   .sk-door.is-open h3 button { font-size: 2.1rem; padding-right: 20px; }
   .sk-door > img { left: auto; right: 22px; bottom: -34px; height: 112px; transform: none; }
   .sk-door.is-open > img, .sk-door.is-scratch.is-open > img, .sk-door.is-basics.is-open > img, .sk-door.is-roblox.is-open > img { right: 12px; bottom: 16px; height: 210px; }
+  .sk-door.is-python > img { right: 26px; bottom: 18px; height: 48px; }
+  .sk-door.is-python.is-open > img { right: 20px; bottom: 24px; height: 110px; }
   .sk-in { position: relative; left: 0; top: 0; bottom: 0; display: none; width: auto; padding: 0 20px 20px; }
   .sk-door.is-open .sk-in { display: flex; }
   .sk-in ul { gap: 12px; margin-top: 16px; }

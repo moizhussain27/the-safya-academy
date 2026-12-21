@@ -8,17 +8,28 @@
 .ab-hero img { display: block; width: calc(100% + min(70px, max(0px, (100vw - 1200px) / 2))); max-width: none; height: auto; }
 .ab-why { padding: clamp(64px, 8vw, 120px) 0; background: #fff; }
 .ab-why > .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 26px clamp(28px, 5vw, 80px); }
+.ab-why-side { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+.ab-why-side img { width: clamp(120px, 12vw, 190px); height: auto; transform: rotate(-4deg); }
 .ab-why h2 { font-size: 1.5rem; letter-spacing: -.03em; }
-.ab-say { font: 800 clamp(1.9rem, 4vw, 3.6rem)/1.04 var(--font-display); letter-spacing: -.045em; }
-.ab-why p:last-child { grid-column: 2; max-width: 36em; font-size: 1.12rem; }
-.ab-why a { color: #1D4FE0; font-weight: 700; text-underline-offset: 4px; }
+.ab-say { font: 800 clamp(1.9rem, 4vw, 3.6rem)/1.08 var(--font-display); letter-spacing: -.045em; }
+.ab-say mark { padding: 0 .08em; background: linear-gradient(transparent 58%, #FFD43B 58%, #FFD43B 92%, transparent 92%); color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ab-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: clamp(28px, 3.4vw, 44px) 0 0; padding: 0; list-style: none; counter-reset: pl; }
+.ab-pillars li { position: relative; padding: 20px 20px 22px; border-radius: 22px; background: #EEF3FF; counter-increment: pl; }
+.ab-pillars li:nth-child(2) { background: #FFF3D1; }
+.ab-pillars li:nth-child(3) { background: #DDF8EE; }
+.ab-pillars li::before { content: "0" counter(pl); display: block; margin-bottom: 10px; font: 800 .85rem/1 var(--font-display); color: #1D4FE0; letter-spacing: .06em; }
+.ab-pillars b { display: block; font: 800 1.6rem/1 var(--font-display); letter-spacing: -.04em; }
+.ab-pillars span { display: block; margin-top: 8px; font-size: 1rem; line-height: 1.45; color: var(--ink-2); }
+.ab-path { display: grid; grid-template-columns: minmax(0, 1.3fr) auto; align-items: center; gap: 18px 32px; margin-top: 18px; padding: 22px 24px; border-radius: 22px; background: var(--ink); color: #fff; }
+.ab-path p { margin: 0; font-size: 1.08rem; line-height: 1.5; }
+.ab-path-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ab-path-row > span { display: flex; align-items: center; gap: 8px; }
+.ab-path-row img { width: 52px; height: 52px; padding: 7px; border-radius: 14px; background: #fff; object-fit: contain; }
+.ab-path-row i { font-style: normal; font-weight: 800; color: #FFD43B; }
+.ab-path-row a { flex-basis: 100%; margin-top: 6px; color: #FFD43B; font-weight: 800; text-underline-offset: 4px; }
 .ab-courses { background: var(--ink); padding-top: clamp(56px, 6vw, 88px); }
 .ab-courses h2 { margin-bottom: clamp(26px, 3vw, 44px); color: #fff; font-size: clamp(2.6rem, 6.4vw, 5.6rem); line-height: .92; letter-spacing: -.055em; }
 .ab-courses ul { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 0; list-style: none; }
-.ab-courses .is-ai { grid-column: 1 / -1; }
-.ab-courses .is-ai a { display: grid; grid-template-columns: 1fr 1fr; }
-.ab-courses .is-ai .ab-c { display: grid; align-content: center; }
-.ab-courses .is-ai b { font-size: clamp(2rem, 4.4vw, 4.2rem); }
 .ab-courses a { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; overflow: hidden; }
 .ab-courses img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .5s var(--ease); }
 .ab-courses a:hover img { transform: scale(1.03); }
@@ -30,6 +41,7 @@
 .ab-courses .is-camp { --c: #FFD43B; }
 .ab-courses .is-ai { --c: #17D7A0; }
 .ab-courses .is-roblox { --c: #6A22C0; color: #fff; }
+.ab-courses .is-python { --c: #1D2A8C; color: #fff; }
 /* The two starter courses keep their own photos, in their own section */
 .ab-first { padding: clamp(60px, 7vw, 104px) 0; background: #fff; color: var(--ink); }
 .ab-first h2 { max-width: 12em; font-size: clamp(2.2rem, 4.6vw, 4rem); line-height: .95; letter-spacing: -.05em; }
@@ -123,6 +135,7 @@
 .tt-camp { --c: #FFD43B; }
 .tt-scratch { --c: #FF9A1F; }
 .tt-ai { --c: #17D7A0; }
+.tt-python { --c: #1D2A8C; --t: #fff; }
 .tt-roblox { --c: #6A22C0; --t: #fff; }
 .tt-cb { --c: #1D4FE0; --t: #fff; }
 .tt-start { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 16px 32px; margin: 34px 0 0; padding-top: 22px; border-top: 2px solid var(--ink); }
@@ -131,8 +144,10 @@
   .ab-hero > .container, .ab-why > .container, .ab-count > .container, .ab-end > .container, .ak { grid-template-columns: minmax(0, 1fr); }
   .ab-hero > .container { min-height: 0; }
   .ab-hero img { width: calc(100% + 24px); margin-left: -12px; }
-  .ab-why p:last-child { grid-column: auto; }
-  .ab-courses ul, .ab-courses .is-ai a, .ab-first ul { grid-template-columns: minmax(0, 1fr); }
+  .ab-why-side { flex-direction: row; align-items: end; }
+  .ab-why-side img { width: 90px; }
+  .ab-pillars, .ab-path { grid-template-columns: minmax(0, 1fr); }
+  .ab-courses ul, .ab-first ul { grid-template-columns: minmax(0, 1fr); }
   .ab-steps ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; }
   .ab-steps ol li:nth-child(n) { margin-top: 0; }
   .ab-end img { width: min(80%, 380px); margin: 0 auto; }

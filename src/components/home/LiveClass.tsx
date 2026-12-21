@@ -10,7 +10,8 @@ const STEPS = [
   { title: "It works, and they know why", text: "They leave the class with something they built and can explain.", who: "child", say: "It needed a colon. Now it counts the coins!", reply: "" },
 ] as const;
 
-/** One mistake, from the question to the working game, inside a class window. Plays once when seen; a tap takes over. */
+/** One mistake, from the question to the working game, inside a class window. Plays once when seen;
+    pointing at a step (or tapping it) shows that step and stops the autoplay. */
 export default function LiveClass() {
   const [on, setOn] = useState(0);
   const [auto, setAuto] = useState(false);
@@ -34,7 +35,7 @@ export default function LiveClass() {
       <ol className="lc-steps">
         {STEPS.map((x, i) => (
           <li key={x.title}>
-            <button type="button" aria-pressed={i === on} onClick={() => { setAuto(false); setOn(i); }}>
+            <button type="button" aria-pressed={i === on} onClick={() => { setAuto(false); setOn(i); }} onPointerEnter={(e) => { if (e.pointerType === "mouse") { setAuto(false); setOn(i); } }} onFocus={() => { setAuto(false); setOn(i); }}>
               <b>{x.title}</b><span>{x.text}</span>
             </button>
           </li>

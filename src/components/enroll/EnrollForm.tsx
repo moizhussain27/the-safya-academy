@@ -15,7 +15,7 @@ import EbTicket from "./EbTicket";
 import PromoTicket from "@/components/PromoTicket";
 import SeatsSticker from "@/components/SeatsSticker";
 import {
-  CAMP_ID, COURSE_ORDER, TEN_MONTHS_ID, formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, isRegistrationClosed, SEATS_LEFT, type PlanId,
+  CAMP_ID, CAMP_MIN_PARTS, CAMP_PARTS, COURSE_ORDER, TEN_MONTHS_ID, campFromPrice, campPartPrice, campPartsDates, campPartsLabel, formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, isRegistrationClosed, parseCampParts, SEATS_LEFT, type CampPartId, type PlanId,
 } from "@/lib/courses";
 import { promoDiscount, PROMO_ENDS_AT, PUBLIC_PROMO, type AppliedPromo } from "@/lib/promo";
 import { useEarlyBird } from "@/lib/useEarlyBird";
@@ -26,9 +26,13 @@ const COURSE_THUMBS: Record<string, string> = {
   "computer-basics": "/assets/home/course-computer-basics-2k-700.webp",
   "game-dev-camp": "/assets/camp/game-dev-camp-700.webp",
   "game-creator": "/assets/camp/game-creator-700.webp",
+  python: "/assets/camp/python-700.webp",
   "young-ai-creators": "/assets/camp/young-ai-creators-700.webp",
   "certified-game-developer": "/assets/camp/ten-months-700.webp",
 };
+
+/** The course that is already chosen when a parent opens the form with no course in the link. */
+const DEFAULT_COURSE = "game-creator";
 
 /** The first class time is already picked; parents change it only if it does not suit them. */
 const firstBatch = (courseId: string) => getCourse(courseId)?.schedule.batches[0]?.id ?? "";
@@ -74,7 +78,11 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
   const receiptInputRef = useRef<HTMLInputElement>(null);
   const uploadIdRef = useRef(0);
 
-  const [courseId, setCourseId] = useState(lock ?? COURSE_ORDER[0]);
+  const [courseId, setCourseId] = useState(lock ?? DEFAULT_COURSE);
+  /* A parent who came from a course page sees only that course, with a way to change it. */
+  const [onlyPicked, setOnlyPicked] = useState(false);
+  /* Winter Camp: the camp courses the parent chose (at least two). */
+  const [campParts, setCampParts] = useState<CampPartId[]>([]);
   const [batchId, setBatchId] = useState("");
   const [chosenPlan, setPlanId] = useState<PlanId>("monthly");
   const [values, setValues] = useState<Record<TextField, string>>({ studentName: "", studentAge: "", parentName: "", whatsapp: "", email: "" });
@@ -128,9 +136,14 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
     const qBatch = params.get("batch") || params.get("slot");
     const qPlan = params.get("plan");
     if (!lock && qCourse === TEN_MONTHS_ID) { window.location.replace(TEN_MONTHS_ENROLL); return; }
-    const c = lock ?? (qCourse && getCourse(qCourse) ? qCourse : COURSE_ORDER.find((id) => !isRegistrationClosed(id))!); // the first open course
+    const c = lock ?? (qCourse && getCourse(qCourse) ? qCourse : !isRegistrationClosed(DEFAULT_COURSE) ? DEFAULT_COURSE : COURSE_ORDER.find((id) => !isRegistrationClosed(id))!);
     setCourseId(c);
     setBatchId(firstBatch(c));
+    if (!lock && qCourse === c) setOnlyPicked(true);
+    // Chosen on the camp page: carried in the link, or remembered from this visit.
+    let parts = parseCampParts(params.get("parts") ?? "");
+    if (!parts.length) { try { parts = parseCampParts(sessionStorage.getItem("safya-camp-parts") ?? ""); } catch { /* private mode */ } }
+    setCampParts(parts);
     if (qBatch) {
       const b = getBatch(c, qBatch);
       if (b) setBatchId(b.id);
@@ -148,7 +161,9 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
   const planId: PlanId = course.pricing[chosenPlan] ? chosenPlan : course.pricing.monthly ? "monthly" : "onetime";
   const batch = getBatch(courseId, batchId);
   const pricingNow = now ?? new Date("2026-12-01T12:00:00+05:00");
-  const pricing = getPlanPricing(courseId, planId, pricingNow);
+  const isCamp = courseId === CAMP_ID;
+  // The camp has no fee until a course is chosen; then it is the sum of the chosen courses.
+  const pricing = isCamp && !campParts.length ? null : getPlanPricing(courseId, planId, pricingNow, isCamp ? campParts : undefined);
   // The promo code lowers the first month only, so it needs the monthly plan.
   const promoOff = applied && pricing ? promoDiscount(applied, pricing.planId, pricing.activeAmount) : 0;
   const promo = applied && promoOff > 0 ? { ...applied, amount: promoOff } : null;
@@ -160,13 +175,20 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
   /* ---------- Validation (shared with the /api/register endpoint) ---------- */
   const validate = useCallback(
     (name: FieldName, vals = values, cId = courseId, bId = batchId, pId: string = planId): string =>
-      fieldError(name, { ...vals, courseId: cId, batchId: bId, planId: pId }),
-    [values, courseId, batchId, planId],
+      fieldError(name, { ...vals, courseId: cId, batchId: bId, planId: pId, campParts: campParts.join(",") }),
+    [values, courseId, batchId, planId, campParts],
   );
 
   const setFieldError = (name: FieldName, msg: string) => setErrors((e) => ({ ...e, [name]: msg }));
 
   /* ---------- Choice handlers ---------- */
+  function toggleCampPart(id: CampPartId) {
+    const next = parseCampParts(campParts.includes(id) ? campParts.filter((x) => x !== id) : [...campParts, id]);
+    setCampParts(next);
+    try { sessionStorage.setItem("safya-camp-parts", next.join(",")); } catch { /* private mode */ }
+    if (errors.courseId) setErrors((e) => ({ ...e, courseId: next.length >= CAMP_MIN_PARTS ? "" : e.courseId }));
+  }
+
   function onCourseChange(id: string) {
     setCourseId(id);
     setBatchId(firstBatch(id)); // Never carry over another course's batch
@@ -340,7 +362,8 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
   }
 
   function focusField(name: FieldName) {
-    window.setTimeout(() => formRef.current?.querySelector<HTMLInputElement>(`[name="${name}"]`)?.focus(), 60);
+    const target = name === "courseId" && courseId === CAMP_ID ? "campPart" : name; // the camp's own choice sits below the course list
+    window.setTimeout(() => formRef.current?.querySelector<HTMLInputElement>(`[name="${target}"]`)?.focus(), 60);
   }
 
   function showStep(n: 1 | 2 | 3) {
@@ -413,6 +436,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           courseId, batchId, planId, ...values, receiptUrl: receipt.url, website: honeypot,
+          campParts: isCamp ? campParts.join(",") : "",
           promoCode: promo?.code ?? "",
         }),
         signal: AbortSignal.timeout(20000),
@@ -424,7 +448,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
           sessionStorage.setItem(DONE_KEY, JSON.stringify({
             reference: String(data.reference),
             studentName: values.studentName.trim().replace(/\s+/g, " "),
-            courseName: c ? c.name : "",
+            courseName: c ? (isCamp ? `${c.name} (${campPartsLabel(campParts)})` : c.name) : "",
             whatsapp: values.whatsapp.trim(),
           }));
         } catch { /* storage blocked: the page shows a general message */ }
@@ -511,7 +535,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
               onApply={() => void claimPromo()} onEnd={() => setPromoEnded(true)}
             />
           ) : ebActive ? (
-            <EbTicket saving={pricing!.savingsFromEarlyBird} perMonth={pricing!.planId === "monthly"} total={ebTotal} whole={course.wholeLabel ?? `full ${course.shortName} course`} deadlineDate={pricing!.deadlineDate} deadlineLabel={pricing!.deadlineLabel} />
+            <EbTicket saving={pricing!.savingsFromEarlyBird} perMonth={pricing!.planId === "monthly"} total={ebTotal} whole={isCamp && campParts.length < CAMP_PARTS.length ? `${campParts.length} camp course${campParts.length === 1 ? "" : "s"}` : course.wholeLabel ?? `full ${course.shortName} course`} deadlineDate={pricing!.deadlineDate} deadlineLabel={pricing!.deadlineLabel} />
           ) : null}
         </div>
       </section>}
@@ -542,9 +566,9 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                     <small>{course.ageGroup} · {course.duration} · starts {course.startsOn}</small>
                   </div>
                 ) : <fieldset className={`er-group${errors.courseId ? " invalid" : ""}`} aria-describedby="courseId-err">
-                  <legend>Choose a course</legend>
+                  <legend>{onlyPicked ? "Your course" : "Choose a course"}</legend>
                   <div className="er-courses" id="courseChoices">
-                    {courses.map((c) => {
+                    {courses.filter((c) => !onlyPicked || c.id === courseId).map((c) => {
                       const from = getPlanPricing(c.id, c.pricing.monthly ? "monthly" : "onetime", pricingNow);
                       return (
                         <label className={`er-course${c.id === CAMP_ID || from?.compareAt ? " is-wide" : ""}`} key={c.id}>
@@ -556,8 +580,10 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                             </span>
                             <span className="er-course-body">
                               <b>{c.name}</b>
-                              <small>{c.ageGroup} · {c.duration} · {c.schedule.shortDays}</small>
-                              {from ? (
+                              <small>{c.id === CAMP_ID ? `${c.ageGroup} · ${c.startsOn} · any 2 or all 3 courses` : `${c.ageGroup} · ${c.duration} · ${c.schedule.shortDays}`}</small>
+                              {c.id === CAMP_ID ? (
+                                <span className="er-course-price"><strong>From {formatPKR(campFromPrice(pricingNow))}</strong><em>/ course</em></span>
+                              ) : from ? (
                                 <span className="er-course-price">
                                   <strong>{from.formattedActive}</strong>{from.compareAt ? <s>{formatPKR(from.compareAt)}</s> : <em>{from.periodLabel}</em>}
                                   {from.compareAt ? null : from.isEarlyBird ? <s>{from.formattedRegular}</s> : null}
@@ -576,12 +602,39 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                       );
                     })}
                   </div>
-                  {err("courseId")}
+                  {onlyPicked ? <button type="button" className="er-change" onClick={() => setOnlyPicked(false)}>Change course</button> : null}
+                  {isCamp ? null : err("courseId")}
                 </fieldset>}
+
+                {/* Winter Camp: which of its three courses. */}
+                {isCamp ? <fieldset className={`er-group${errors.courseId ? " invalid" : ""}`} aria-describedby="courseId-err">
+                  <legend>Choose your camp courses</legend>
+                  <p className="er-hint">Pick <b>at least two</b>. All three is the full camp, with the Game Expo, an award and a certificate.</p>
+                  <div className="er-slots er-parts" id="campPartChoices">
+                    {CAMP_PARTS.map((p) => {
+                      const on = campParts.includes(p.id);
+                      return (
+                        <label className="er-slot" key={p.id}>
+                          <input type="checkbox" name="campPart" value={p.id} checked={on} onChange={() => toggleCampPart(p.id)} />
+                          <span className="er-slot-card">
+                            <img className="er-part-logo" src={`/assets/tools/${p.id}.webp`} width={96} height={96} alt="" decoding="async" />
+                            <span className="er-slot-copy"><b>{p.name}</b><small>{p.shortDates} · {p.dayCount} days</small></span>
+                            <span className="er-part-fee"><strong>{formatPKR(campPartPrice(p.id, pricingNow))}</strong>{pricing?.isEarlyBird || (!pricing && campPartPrice(p.id, pricingNow) < p.regular) ? <s>{formatPKR(p.regular)}</s> : null}</span>
+                            {check}
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                  <p className="er-parts-sum" aria-live="polite">
+                    {campParts.length === 0 ? "No course chosen yet." : campParts.length < CAMP_MIN_PARTS ? "1 chosen. Add one more course." : <><b>{campPartsLabel(campParts)}</b> · {campPartsDates(campParts)} · <b>{pricing?.formattedActive}</b></>}
+                  </p>
+                  {err("courseId")}
+                </fieldset> : null}
 
                 <fieldset className={`er-group${errors.batchId ? " invalid" : ""}`} aria-describedby="batchId-err">
                   <legend id="batchLegend">{course.schedule.batches.length > 1 ? "Pick a class time" : "Class time"}</legend>
-                  <p className="er-hint">Classes on <b>{course.schedule.days}</b>{course.startsOn && !course.schedule.batches[0].startsOn ? <>, {course.lastClass ? "" : "from "}{course.startsOn}</> : null} · Pakistan time</p>
+                  <p className="er-hint">{isCamp && campParts.length && campParts.length < CAMP_PARTS.length ? <>Classes on <b>{campPartsDates(campParts)}</b>, every evening</> : <>Classes on <b>{course.schedule.days}</b>{course.startsOn && !course.schedule.batches[0].startsOn ? <>, {course.lastClass ? "" : "from "}{course.startsOn}</> : null}</>} · Pakistan time</p>
                   <div className="er-slots" id="batchChoices">
                     {course.schedule.batches.map((b) => (
                       <label className="er-slot" key={b.id}>
@@ -826,11 +879,11 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
               <div>
                 <small>Your registration</small>
                 <b id="sumCourse">{course.name}</b>
-                <span>{course.duration} · Live online</span>
+                <span>{isCamp && campParts.length ? `${campPartsLabel(campParts)} · Live online` : `${course.duration} · Live online`}</span>
               </div>
             </div>
             <dl className="er-receipt-rows">
-              <div><dt>Class time</dt><dd id="sumBatch">{batch ? `${batch.shortDays} · ${batch.time}` : <em>Not chosen yet</em>}</dd></div>
+              <div><dt>Class time</dt><dd id="sumBatch">{batch ? `${isCamp && campParts.length ? campPartsDates(campParts) : batch.shortDays} · ${batch.time}` : <em>Not chosen yet</em>}</dd></div>
               <div><dt>Plan</dt><dd id="sumPlan">{pricing ? pricing.planName : <em>Not chosen yet</em>}</dd></div>
               {values.studentName.trim() ? <div><dt>Student</dt><dd>{values.studentName.trim()}</dd></div> : null}
             </dl>

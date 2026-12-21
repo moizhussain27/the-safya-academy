@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
-import CertTeaser from "@/components/home/CertTeaser";
 import ScratchLanes from "@/components/ScratchLanes";
 import MakePicker from "@/components/MakePicker";
 import PageShell from "@/components/PageShell";
@@ -46,10 +45,10 @@ const OPEN: Open[] = [
 ];
 
 const FAQS: { q: string; a: React.ReactNode }[] = [
-  { q: "Which course should my child start with?", a: <>If your child already uses a computer comfortably, start with <b>Scratch Programming</b>. If typing, Word or Excel are new, <b>Computer Basics</b> is the better first step. For ages 10 to 15, the <b>Game Dev Camp</b> covers Scratch, Python and Roblox in seven days. <b>Roblox Game Development</b> (ages 9 to 15) and <b>Young AI Creators</b> (ages 7 to 15) start in January. Not sure? Send us a message on WhatsApp and we will help you decide.</> },
+  { q: "Which course should my child start with?", a: <>If your child already uses a computer comfortably, start with <b>Scratch Programming</b>. If typing, Word or Excel are new, <b>Computer Basics</b> is the better first step. For ages 10 to 15, the <b>Game Dev Camp</b> covers Scratch, Python, Roblox and AI in seven days. <b>Roblox Game Development</b> (ages 9 to 15), <b>Python Programming</b> (ages 10 to 15) and <b>Young AI Creators</b> (ages 7 to 15) start in January. Not sure? Send us a message on WhatsApp and we will help you decide.</> },
   { q: "Can my child join a batch that is already running?", a: <>No. Each batch moves through the course month by month, so new students join a <b>new batch</b>. The next Scratch batch starts on <b>{SCRATCH_BATCH_START_LABEL}</b>.</> },
   { q: "What are the class days and times?", a: <>Scratch runs every <b>Saturday and Sunday</b>, Computer Basics every <b>Tuesday and Thursday</b>. Both have two time options: <b>3:00 PM – 4:00 PM</b> or <b>8:00 PM – 9:00 PM</b> (PKT). Roblox Game Development has two options: <b>Monday and Wednesday, 8:00 PM – 9:00 PM</b>, or <b>Saturday and Sunday, 5:00 PM – 6:00 PM</b>. Young AI Creators runs every <b>Monday and Wednesday, 6:30 PM – 7:30 PM</b>. Both start from {NEW_COURSES_START_LABEL}. The Game Dev Camp runs <b>every day, Monday to Sunday, 6:00 PM – 8:00 PM</b>, {CAMP_DATES_LABEL}.</> },
-  { q: "How do the fees and Early Bird discount work?", a: <>For Scratch and Computer Basics, pay monthly or once for the full course. Early Bird fees apply to registrations completed by <b>{EARLY_BIRD_LABEL}</b>. After that, regular fees apply. The Game Dev Camp is paid once, with Early Bird until <b>{CAMP_EARLY_BIRD_LABEL}</b>. Roblox Game Development and Young AI Creators are paid monthly, with Early Bird until <b>{NEW_COURSES_EARLY_BIRD_LABEL}</b>.</> },
+  { q: "How do the fees and Early Bird discount work?", a: <>For Scratch and Computer Basics, pay monthly or once for the full course. Early Bird fees apply to registrations completed by <b>{EARLY_BIRD_LABEL}</b>. After that, regular fees apply. In the Game Dev Camp each course has its own fee: choose at least two and pay once, with Early Bird fees until <b>{CAMP_EARLY_BIRD_LABEL}</b>. Roblox Game Development and Young AI Creators are paid monthly, with Early Bird until <b>{NEW_COURSES_EARLY_BIRD_LABEL}</b>.</> },
   { q: "Do students get a certificate?", a: <>Yes. Scratch Programming and Computer Basics end with a final exam, and students scoring <b>75% or above</b> receive a certificate. Two retests are allowed.</> },
 ];
 
@@ -58,7 +57,7 @@ export default function CoursesPage() {
     <PageShell active="courses">
       <MakePicker />
 
-      <WinterCamps />
+      <WinterCamps compact />
 
       {/* ============ OPEN FOR ENROLLMENT ============ */}
       <section className="oc-section" id="open" aria-labelledby="openTitle">
@@ -108,7 +107,6 @@ export default function CoursesPage() {
       </section>
 
       <NewCourses />
-      <CertTeaser />
 
       <ScratchLanes />
 

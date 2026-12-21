@@ -23,7 +23,7 @@ export default function CertBand() {
         </div>
         <div className="cb2-go">
           <Link className="btn btn-lg cb2-btn" href="/enroll/certified-game-developer">Enroll now</Link>
-          <Link className="cb2-link" href={plan.pagePath}>See the 10-month plan →</Link>
+          <Link className="cb2-link" href={plan.pagePath}>See the 10-month plan <span aria-hidden="true">→</span></Link>
         </div>
       </div>
     </section>

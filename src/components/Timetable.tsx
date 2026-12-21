@@ -9,6 +9,7 @@ const NOW = [
 ];
 const LATER = [
   { id: "game-creator", name: "Roblox Game Development", tone: "roblox" },
+  { id: "python", name: "Python Programming", tone: "python" },
   { id: "young-ai-creators", name: "Young AI Creators", tone: "ai" },
 ];
 
