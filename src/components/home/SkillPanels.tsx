@@ -11,7 +11,7 @@ const PANELS = [
     skills: [["Build games", "Controls, scores, levels and sound"], ["Animate stories", "Dialogue, scenes and timing"], ["Think like a coder", "Loops, conditions, events, variables"], ["Fix their own bugs", "Find and solve mistakes alone"]] },
   { id: "roblox", name: "Roblox", meta: "6 months · Ages 9–15", art: "/assets/camp/sheru-roblox-power.webp", w: 1049, h: 1300, href: "/courses/game-creator", link: "See Roblox Game Development",
     skills: [["Design 3D levels", "Maps, jumps and scenery"], ["Code in Lua", "Enemies, scores and menus"], ["Test like a studio", "Play, find bugs, fix, repeat"], ["Finish a big project", "One complete game in six months"]] },
-  { id: "ai", name: "AI", meta: "4 months · Ages 10–15", art: "/assets/camp/robot.webp", w: 603, h: 1000, href: "/courses/young-ai-creators", link: "See Young AI Creators",
+  { id: "ai", name: "AI", meta: "4 months · Ages 7–15", art: "/assets/camp/robot.webp", w: 603, h: 1000, href: "/courses/young-ai-creators", link: "See Young AI Creators",
     skills: [["Storytelling", "Characters, a plot and a script"], ["Images and video", "Their story as pictures and a film"], ["Build with Antigravity", "Describe an app, test it, fix it"], ["Use AI honestly", "Safe, private, no copied homework"]] },
   { id: "basics", name: "Computer Basics", meta: "2 months · Ages 7+ and beginners", art: "/assets/camp/sheru-stand.webp", w: 287, h: 575, href: "/courses/computer-basics", link: "See Computer Basics",
     skills: [["Type faster", "Accurate English typing technique"], ["Write in MS Word", "Clean documents and reports"], ["Work in MS Excel", "Data, formulas and charts"], ["Design in Canva", "Posters, slides and graphics"]] },

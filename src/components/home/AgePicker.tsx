@@ -39,9 +39,7 @@ const takes = (id: Id, age: number) => {
 function suggest(age: number, wish: Wish): [Id, string] {
   if (wish === "school") return ["computer-basics", "Typing, Word, Excel and Canva from the very beginning. No computer experience needed."];
   if (wish === "ai") {
-    return takes("young-ai-creators", age)
-      ? ["young-ai-creators", "They write a story with AI, turn it into pictures and a short video, then build an app."]
-      : ["scratch", "The AI course starts at age 10. Until then, Scratch teaches the thinking behind every app."];
+    return ["young-ai-creators", "They write a story with AI, turn it into pictures and a short video, then build an app."];
   }
   if (takes(CERT, age)) return [CERT, "10 months: Scratch first, then Roblox, ending with a finished game and the title Certified Game Developer."];
   if (takes("game-dev-camp", age)) return ["game-dev-camp", "Scratch, Python and Roblox in 7 days. No coding experience needed."];

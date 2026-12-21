@@ -14,7 +14,9 @@ export default function ToolBoard() {
       {TOOLS.map((t) => (
         <li key={t.id} className={`is-${t.id}`}>
           <div className="tb-game" aria-hidden="true">
-            <img className="tb-world" src={A + t.world} alt="" decoding="async" />
+            {t.id === "roblox"
+              ? <video className="tb-world" src={`${A}roblox-game.mp4`} poster={A + t.world} width={1280} height={720} autoPlay muted loop playsInline preload="metadata" />
+              : <img className="tb-world" src={A + t.world} alt="" decoding="async" />}
             {t.hero ? (
               <>
                 <img className="tb-hero" src={A + t.hero} alt="" decoding="async" />

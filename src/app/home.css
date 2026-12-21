@@ -81,8 +81,9 @@
 .ap-prem { display: inline-block; margin-right: 10px; padding: 3px 10px; border-radius: 999px; background: linear-gradient(90deg, #E0A100, #FFE07A, #E0A100); color: var(--ink); font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; vertical-align: 2px; }
 .ap-cert-art { position: relative; }
 .ap-tools.ap-cert-art { display: grid; grid-template-columns: auto auto; justify-content: center; justify-items: center; }
-.ap-cert-art .seal { position: relative; right: auto; bottom: auto; grid-column: 1 / -1; width: 112px; margin-bottom: 4px; transform: rotate(-8deg); }
-.ap-cert-art .seal img { width: 34% !important; height: 26% !important; }
+.ap-cert-art .seal { position: relative; right: auto; bottom: auto; grid-column: 1 / -1; justify-self: center; width: 156px; margin-bottom: 4px; transform: rotate(-8deg); }
+.ap-tools.ap-cert-art .seal { display: block; height: auto; padding: 0; border-radius: 0; background: none; }
+.ap-pick .ap-cert-art .seal img { position: absolute; left: 27%; top: 17.6%; width: 46%; height: 35.1%; object-fit: contain; }
 .ap-pick.is-cb { --bg: #7FC4FF; --fg: var(--ink); --btn: var(--ink); --btn-fg: #fff; }
 .ap-pick .container { display: grid; grid-template-columns: 210px minmax(0, 1fr) auto; grid-template-rows: auto auto auto; align-items: center; gap: 0 clamp(20px, 3vw, 44px); min-height: 300px; }
 .ap-pick img { grid-row: 1 / 4; align-self: end; justify-self: center; width: auto; max-width: 100%; height: 244px; object-fit: contain; object-position: 50% 100%; }
@@ -172,7 +173,7 @@
   .ap-tools span { width: 58px; height: 58px; padding: 7px; border-radius: 14px; }
   .ap-tools span:only-child { width: 110px; height: 110px; padding: 14px; border-radius: 22px; }
   .ap-tools.ap-cert-art { grid-template-columns: auto; }
-  .ap-cert-art .seal { width: 70px; margin-bottom: 0; }
+  .ap-cert-art .seal { width: 100px; margin-bottom: 0; }
 }
 /* Age picker slides */
 .ap-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }

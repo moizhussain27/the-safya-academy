@@ -10,7 +10,7 @@ export default function Seal({ id }: { id: string }) {
         <path d="M58 150L34 254l36-15 22 22 18-96zM142 150l24 104-36-15-22 22-18-96z" fill="#1D4FE0" />
         <polygon points={points} fill="#E0A100" />
         <circle cx="100" cy="100" r="86" fill="#FFD43B" />
-        <circle cx="100" cy="100" r="54" fill="#0B1440" />
+        <circle cx="100" cy="100" r="58" fill="#0B1440" />
         <path id={id} d="M100 100m-64 0a64 64 0 1 1 128 0a64 64 0 1 1 -128 0" fill="none" />
         <text fill="#0B1440" fontSize="16.5" fontWeight="800" fontFamily="var(--font-display)" textLength="394" lengthAdjust="spacing"><textPath href={`#${id}`}>CERTIFIED GAME DEVELOPER • TSACGD •</textPath></text>
       </svg>
