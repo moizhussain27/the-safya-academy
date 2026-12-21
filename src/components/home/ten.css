@@ -89,9 +89,9 @@ body:has(.tm) .site-footer { margin-top: 0; }
 .tz-cert figcaption { position: absolute; left: 30px; bottom: 24px; font-size: .95rem; font-weight: 600; }
 .seal { position: absolute; right: -26px; bottom: -62px; width: clamp(108px, 9.6vw, 142px); transform: rotate(-8deg); }
 .seal svg { display: block; width: 100%; height: auto; overflow: visible; }
-.seal img { position: absolute; left: 33%; top: 25.2%; width: 34%; height: 26%; object-fit: contain; }
+.seal img { position: absolute; left: 27%; top: 17.6%; width: 46%; height: 35.1%; object-fit: contain; }
 .nm-cert .seal { right: -18px; bottom: -44px; width: 124px; }
-.nm-cert .seal img { width: 34%; height: 26%; padding: 0; border-radius: 0; background: none; }
+.nm-cert .seal img { width: 46%; height: 35.1%; padding: 0; border-radius: 0; background: none; }
 @media (max-width: 900px) {
   .tz-cert { margin: 40px 10px 76px 0; }
   .tz-cert > div { padding: 34px 20px 92px; }

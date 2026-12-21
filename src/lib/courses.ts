@@ -296,7 +296,7 @@ export const COURSES: Record<string, Course> = {
     format: "Live Online Classes",
     classDuration: "1 Hour",
     classesPerWeek: 2,
-    ageGroup: "10–15 Years",
+    ageGroup: "7–15 Years",
     pagePath: "/courses/young-ai-creators",
     schedule: {
       days: "Monday & Wednesday",
@@ -306,10 +306,10 @@ export const COURSES: Record<string, Course> = {
       batches: [{ id: "evening-630pm", label: "Evening", time: "6:30 PM – 7:30 PM", days: "Monday & Wednesday", shortDays: "Mon & Wed", icon: "moon" }],
     },
     enrollment: {
-      minAge: 10,
+      minAge: 7,
       maxAge: 15,
       agePlaceholder: "Enter student's age",
-      ageError: "Young AI Creators is designed for ages 10–15.",
+      ageError: "Young AI Creators is designed for ages 7–15.",
       parentAlwaysRequired: true,
       parentRequiredUnderAge: 16,
     },

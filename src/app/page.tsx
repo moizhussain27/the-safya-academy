@@ -54,7 +54,7 @@ const jsonLd = {
       {
         "@type": "Course",
         "name": "Young AI Creators",
-        "description": "4-month live online course for ages 10–15 on how AI works and how to use it safely and honestly."
+        "description": "4-month live online course for ages 7–15 on how AI works and how to use it safely and honestly."
       }
     ]
   }
