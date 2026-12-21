@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const LINKS = [
+const SCRATCH_LINKS = [
   { id: "curriculum", label: "Curriculum" },
   { id: "projects", label: "Projects" },
   { id: "live-classes", label: "Live Classes" },
@@ -13,12 +13,12 @@ const LINKS = [
 ];
 
 /** Sticky in-page navigation with scroll-spy. Register stays one tap away. */
-export default function SectionNav() {
+export default function SectionNav({ links = SCRATCH_LINKS, label = "Scratch course sections" }: { links?: { id: string; label: string }[]; label?: string }) {
   const [active, setActive] = useState<string>("");
   const listRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
-    const sections = LINKS.map((l) => document.getElementById(l.id)).filter(Boolean) as HTMLElement[];
+    const sections = links.map((l) => document.getElementById(l.id)).filter(Boolean) as HTMLElement[];
     if (!("IntersectionObserver" in window) || !sections.length) return;
     const io = new IntersectionObserver(
       (entries) => {
@@ -29,7 +29,7 @@ export default function SectionNav() {
     );
     sections.forEach((s) => io.observe(s));
     return () => io.disconnect();
-  }, []);
+  }, [links]);
 
   // Keep the active pill visible in the horizontally-scrolling list on small screens.
   useEffect(() => {
@@ -40,10 +40,10 @@ export default function SectionNav() {
   }, [active]);
 
   return (
-    <nav className="sx-subnav" aria-label="Scratch course sections">
+    <nav className="sx-subnav" aria-label={label}>
       <div className="container sx-subnav-inner">
         <ul ref={listRef}>
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <li key={l.id}>
               <a href={`#${l.id}`} data-id={l.id} className={active === l.id ? "is-active" : undefined} aria-current={active === l.id ? "true" : undefined}>
                 {l.label}

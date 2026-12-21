@@ -1,24 +1,21 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
+import CertTeaser from "@/components/home/CertTeaser";
+import ScratchLanes from "@/components/ScratchLanes";
+import MakePicker from "@/components/MakePicker";
 import PageShell from "@/components/PageShell";
+import WinterCamps, { NewCourses } from "@/components/camp/WinterCamps";
 import SeatsSticker from "@/components/SeatsSticker";
-import { MONTHS, PROJECT_RANGE } from "@/lib/scratchProgram";
-import { SCRATCH_BATCH_START_LABEL, EARLY_BIRD_LABEL, getPlanPricing } from "@/lib/courses";
+import { PROJECT_RANGE } from "@/lib/scratchProgram";
+import { CAMP_DATES_LABEL, CAMP_EARLY_BIRD_LABEL, NEW_COURSES_EARLY_BIRD_LABEL, NEW_COURSES_START_LABEL, SCRATCH_BATCH_START_LABEL, EARLY_BIRD_LABEL, getPlanPricing, enrollHref } from "@/lib/courses";
 import "./courses.css";
 
 export const metadata: Metadata = pageMeta(
   "/courses",
   "Our Courses | The Safya Academy",
-  "Live online Scratch Programming and Computer Basics courses for ages 7–15. See the batches running now and the courses open for enrollment.",
+  "Live online Scratch Programming and Computer Basics courses for ages 7–15, plus Roblox and AI courses and the Game Dev Winter Camp. See the batches running now and the courses open for enrollment.",
 );
-
-/* Scratch batches already in class. Month is the month of the 4-month course
-   the batch is in now. */
-const RUNNING = [
-  { name: "Batch 1", started: "September 2026", month: 4 as const, note: "Students are now building and presenting their own platformer game." },
-  { name: "Batch 2", started: "November 2026", month: 2 as const, note: "Keyboard controls this month, then their first complete game." },
-];
 
 type Open = {
   id: "scratch" | "computer-basics";
@@ -49,40 +46,19 @@ const OPEN: Open[] = [
 ];
 
 const FAQS: { q: string; a: React.ReactNode }[] = [
-  { q: "Which course should my child start with?", a: <>If your child already uses a computer comfortably, start with <b>Scratch Programming</b>. If typing, Word or Excel are new, <b>Computer Basics</b> is the better first step. Not sure? Send us a message on WhatsApp and we will help you decide.</> },
+  { q: "Which course should my child start with?", a: <>If your child already uses a computer comfortably, start with <b>Scratch Programming</b>. If typing, Word or Excel are new, <b>Computer Basics</b> is the better first step. For ages 10 to 15, the <b>Game Dev Camp</b> covers Scratch, Python and Roblox in seven days. <b>Roblox Game Development</b> (ages 9 to 15) and <b>Young AI Creators</b> (ages 10 to 15) start in January. Not sure? Send us a message on WhatsApp and we will help you decide.</> },
   { q: "Can my child join a batch that is already running?", a: <>No. Each batch moves through the course month by month, so new students join a <b>new batch</b>. The next Scratch batch starts on <b>{SCRATCH_BATCH_START_LABEL}</b>.</> },
-  { q: "What are the class days and times?", a: <>Scratch runs every <b>Saturday and Sunday</b>, Computer Basics every <b>Tuesday and Thursday</b>. Both have two time options: <b>3:00 PM – 4:00 PM</b> or <b>8:00 PM – 9:00 PM</b> (PKT).</> },
-  { q: "How do the fees and Early Bird discount work?", a: <>Pay monthly or once for the full course. Early Bird fees apply to registrations completed by <b>{EARLY_BIRD_LABEL}</b>. After that, regular fees apply.</> },
-  { q: "Do students get a certificate?", a: <>Yes. Both courses end with a final exam, and students scoring <b>75% or above</b> receive a certificate. Two retests are allowed.</> },
+  { q: "What are the class days and times?", a: <>Scratch runs every <b>Saturday and Sunday</b>, Computer Basics every <b>Tuesday and Thursday</b>. Both have two time options: <b>3:00 PM – 4:00 PM</b> or <b>8:00 PM – 9:00 PM</b> (PKT). Roblox Game Development has two options: <b>Monday and Wednesday, 8:00 PM – 9:00 PM</b>, or <b>Saturday and Sunday, 5:00 PM – 6:00 PM</b>. Young AI Creators runs every <b>Monday and Wednesday, 6:30 PM – 7:30 PM</b>. Both start from {NEW_COURSES_START_LABEL}. The Game Dev Camp runs <b>every day, Monday to Sunday, 6:00 PM – 8:00 PM</b>, {CAMP_DATES_LABEL}.</> },
+  { q: "How do the fees and Early Bird discount work?", a: <>For Scratch and Computer Basics, pay monthly or once for the full course. Early Bird fees apply to registrations completed by <b>{EARLY_BIRD_LABEL}</b>. After that, regular fees apply. The Game Dev Camp is paid once, with Early Bird until <b>{CAMP_EARLY_BIRD_LABEL}</b>. Roblox Game Development and Young AI Creators are paid monthly, with Early Bird until <b>{NEW_COURSES_EARLY_BIRD_LABEL}</b>.</> },
+  { q: "Do students get a certificate?", a: <>Yes. Scratch Programming and Computer Basics end with a final exam, and students scoring <b>75% or above</b> receive a certificate. Two retests are allowed.</> },
 ];
 
 export default function CoursesPage() {
   return (
-    <PageShell
-      active="courses"
-      ebBar={
-        <>
-          <span className="eb-tag">Early Bird</span>
-          <span>Save up to <strong>Rs. 5,000</strong> on your child&apos;s course. <b className="eb-count" data-eb-countdown="">Ends {EARLY_BIRD_LABEL}</b></span>
-          <Link className="eb-bar-link" href="/enroll">Claim Early Bird Fee →</Link>
-        </>
-      }
-    >
-      {/* ============ HERO ============ */}
-      <section className="oc-hero" aria-labelledby="ocTitle">
-        <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link> <span aria-hidden="true">/</span> <span>Our Courses</span></nav>
-          <p className="oc-tag reveal">Our Courses</p>
-          <h1 id="ocTitle" className="reveal">Live classes your child <span>actually finishes</span></h1>
-          <p className="oc-lead reveal">Small live batches, a clear month-by-month plan, and real projects at the end of every module.</p>
-          <ul className="oc-perks reveal">
-            <li><svg aria-hidden="true"><use href="#i-gamepad" /></svg><span><b>{PROJECT_RANGE} real projects</b>games, stories &amp; apps</span></li>
-            <li><svg aria-hidden="true"><use href="#i-video" /></svg><span><b>Live teacher</b>never pre-recorded</span></li>
-            <li><svg aria-hidden="true"><use href="#i-award" /></svg><span><b>Certificate</b>after the final exam</span></li>
-            <li><svg aria-hidden="true"><use href="#i-clock" /></svg><span><b>Two time slots</b>3 PM or 8 PM</span></li>
-          </ul>
-        </div>
-      </section>
+    <PageShell active="courses">
+      <MakePicker />
+
+      <WinterCamps />
 
       {/* ============ OPEN FOR ENROLLMENT ============ */}
       <section className="oc-section" id="open" aria-labelledby="openTitle">
@@ -121,7 +97,7 @@ export default function CoursesPage() {
                   </div>
                   <div className="oc-actions">
                     <Link className="btn btn-ghost" href={c.details}>Course Details</Link>
-                    <Link className={`btn ${c.tone === "blue" ? "btn-primary" : "btn-accent"}`} href={`/enroll?course=${c.id}`}>Enroll Now <svg className="btn-ico" aria-hidden="true"><use href="#i-arrow" /></svg></Link>
+                    <Link className={`btn ${c.tone === "blue" ? "btn-primary" : "btn-accent"}`} href={enrollHref(c.id)}>Enroll Now <svg className="btn-ico" aria-hidden="true"><use href="#i-arrow" /></svg></Link>
                   </div>
                 </div>
               </article>
@@ -131,52 +107,10 @@ export default function CoursesPage() {
         </div>
       </section>
 
-      {/* ============ RUNNING BATCHES ============ */}
-      <section className="oc-section oc-running" id="running" aria-labelledby="runTitle">
-        <div className="container">
-          <div className="oc-head reveal">
-            <p className="oc-tag">In class now</p>
-            <h2 id="runTitle">Scratch batches in full swing</h2>
-            <p className="oc-sub">Two Scratch batches are in progress. These batches are full; new students join the batch starting {SCRATCH_BATCH_START_LABEL}.</p>
-          </div>
-          <div className="oc-batches">
-            {RUNNING.map((b, i) => {
-              const now = MONTHS[b.month - 1];
-              return (
-                <article key={b.name} className="oc-batch reveal" style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
-                  <header className="oc-batch-top">
-                    <div>
-                      <p className="oc-batch-name">Scratch Programming · {b.name}</p>
-                      <h3>Started {b.started}</h3>
-                    </div>
-                    <span className="oc-live is-on"><i aria-hidden="true" />Running</span>
-                  </header>
-                  <div className="oc-progress" aria-label={`Month ${b.month} of 4`}>
-                    {MONTHS.map((m) => (
-                      <span key={m.n} className={m.n < b.month ? "is-done" : m.n === b.month ? "is-now" : ""} style={{ "--i": m.n - 1 } as React.CSSProperties}>
-                        <b>M{m.n}</b>
-                        <em>{m.theme}</em>
-                      </span>
-                    ))}
-                  </div>
-                  <p className="oc-batch-status"><b>Month {b.month} of 4</b>{b.month === 4 ? " · Final month" : ""}</p>
-                  <p className="oc-batch-note">{b.note}</p>
-                  <ul className="oc-batch-mods">
-                    {now.modules.map((m) => (
-                      <li key={m.n}><svg aria-hidden="true"><use href={`#${m.icon}`} /></svg><span><small>Module {m.n}</small>{m.title}</span></li>
-                    ))}
-                  </ul>
-                  <p className="oc-full">Batch full · Sat &amp; Sun</p>
-                </article>
-              );
-            })}
-          </div>
-          <div className="oc-next reveal">
-            <p><b>Want your child in the next batch?</b> The new Scratch batch starts {SCRATCH_BATCH_START_LABEL}.</p>
-            <Link className="btn btn-primary" href="/enroll?course=scratch">Reserve a Seat <svg className="btn-ico" aria-hidden="true"><use href="#i-arrow" /></svg></Link>
-          </div>
-        </div>
-      </section>
+      <NewCourses />
+      <CertTeaser />
+
+      <ScratchLanes />
 
       {/* ============ FAQ ============ */}
       <section className="oc-section oc-faq" id="faqs" aria-labelledby="ocFaqTitle">

@@ -124,6 +124,7 @@
 .er-group { border: 0; padding: 0; margin: 0 0 26px; min-width: 0; }
 .er-group legend { padding: 0; margin-bottom: 12px; font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--ink); }
 .er-group legend + .er-hint { margin-top: -6px; }
+.er-group .er-note { margin: 14px 0 0; }
 
 /* shared radio-card behaviour */
 .er-course, .er-slot, .er-plan { position: relative; display: block; cursor: pointer; }
@@ -155,10 +156,21 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
 .er-course-body { display: grid; gap: 3px; padding: 14px 16px 16px; }
 .er-course-body b { font-family: var(--font-display); font-size: 1.12rem; color: var(--ink); padding-right: 30px; }
 .er-course-body small { color: var(--muted); font-size: .84rem; }
-.er-course-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; margin-top: 6px; }
+.er-course-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; margin-top: 6px; padding-right: 32px; }
 .er-course-price strong { font-family: var(--font-display); font-size: 1.3rem; color: var(--blue); }
 .er-course-price em { font-style: normal; font-size: .82rem; color: var(--muted); font-weight: 600; }
 .er-course-price s { font-size: .85rem; color: #6F7A94; }
+.er-course-save { justify-self: start; margin: 6px 0 4px; padding: 4px 12px; border-radius: 8px; background: #FFD43B; color: var(--ink); font-size: .92rem; font-weight: 800; }
+@media (min-width: 561px) { /* the camp and the two-course plan take a full row, picture beside the text */
+  .er-course.is-wide { grid-column: 1 / -1; }
+  .is-wide .er-course-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: 100%; }
+  .is-wide .er-course-img { aspect-ratio: auto; min-height: 188px; border-radius: 20px 0 0 20px; }
+  .is-wide .er-course-img img { position: absolute; inset: 0; }
+  .is-wide .er-course-body { align-content: center; padding: 18px 22px; }
+  .is-wide .er-course-body b { font-size: 1.4rem; line-height: 1.15; }
+  .is-wide .er-course-body small { font-size: .92rem; }
+  .is-wide .er-course-price strong { font-size: 1.8rem; }
+}
 .er-course-card > .er-check { top: auto; bottom: 16px; }
 
 /* time slots */
@@ -303,7 +315,6 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
   .er-pay-acc { grid-template-columns: minmax(0, 1fr); }
   .eb3d-stub { min-width: 104px; padding: 12px 10px; }
   .eb3d-main { padding: 18px 16px 16px 18px; }
-  .er-course-img { aspect-ratio: 16 / 7; }
 }
 @media (prefers-reduced-motion: reduce) {
   .eb3d, .eb3d-shine::before, .eb3d-tag::before, .er-step { animation: none; }

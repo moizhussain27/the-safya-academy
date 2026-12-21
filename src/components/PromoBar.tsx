@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { isPromoLive, PROMO_ENDS_AT, promoLink, PUBLIC_PROMO } from "@/lib/promo";
+import { isPromoLive, PROMO_ENDS_AT, promoEndDay, promoLink, PUBLIC_PROMO } from "@/lib/promo";
 
 const two = (n: number) => String(n).padStart(2, "0");
 
@@ -22,7 +22,7 @@ export default function PromoBar({ children }: { children: React.ReactNode }) {
   return (
     <>
       <span className="eb-tag">{PUBLIC_PROMO.percent}% OFF</span>
-      <span>We just reached <strong>7,000 followers on Instagram!</strong> To celebrate, get <strong>{PUBLIC_PROMO.percent}% off your child&apos;s first month</strong>. <b className="eb-count pk-bar-clock">Ends tonight in {two(Math.floor(left / 3600))}:{two(Math.floor((left % 3600) / 60))}:{two(left % 60)}</b></span>
+      <span>We just reached <strong>7,000 followers on Instagram!</strong> To celebrate, get <strong>{PUBLIC_PROMO.percent}% off your child&apos;s first month</strong>. <b className="eb-count pk-bar-clock">Ends {promoEndDay(left * 1000)} · {two(Math.floor(left / 3600))}:{two(Math.floor((left % 3600) / 60))}:{two(left % 60)}</b></span>
       <Link className="eb-bar-link" href={promoLink("scratch")}>Use code {PUBLIC_PROMO.code} →</Link>
     </>
   );

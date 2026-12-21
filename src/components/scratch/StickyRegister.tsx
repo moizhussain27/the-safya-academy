@@ -8,7 +8,11 @@ import { useEffect, useState } from "react";
  * hides again when the fees section or the final CTA (which have their own
  * Register buttons) are on screen, so it never covers a form or button.
  */
-export default function StickyRegister() {
+export default function StickyRegister({
+  title = "Scratch Coding · Ages 7–15",
+  note = "4-month live online course · starts 26 Dec",
+  href = "/enroll?course=scratch",
+}: { title?: string; note?: string; href?: string }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -33,10 +37,10 @@ export default function StickyRegister() {
   return (
     <div className={`sx-sticky-cta${show ? " is-visible" : ""}`} aria-hidden={!show}>
       <div>
-        <b>Scratch Coding · Ages 7–15</b>
-        <small>4-month live online course · starts 26 Dec</small>
+        <b>{title}</b>
+        <small>{note}</small>
       </div>
-      <Link href="/enroll?course=scratch" className="btn btn-accent" tabIndex={show ? 0 : -1}>Register Now</Link>
+      <Link href={href} className="btn btn-accent" tabIndex={show ? 0 : -1}>Register Now</Link>
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { PROMO_ENDS_AT, PUBLIC_PROMO } from "@/lib/promo";
+import { PROMO_ENDS_AT, promoEndDay, PUBLIC_PROMO } from "@/lib/promo";
 import "./promo.css";
 
 const END = Date.parse(PROMO_ENDS_AT);
@@ -61,7 +61,7 @@ export default function PromoTicket({ courseName, was, now, href, applied = fals
         <p className="pk-price"><s>{was}</s> <b>{now}</b></p>
 
         <div className="pk-foot">
-          <div className="pk-clock" role="timer" aria-label="Offer ends today at 11:59 PM">
+          <div className="pk-clock" role="timer" aria-label={`Offer ends ${promoEndDay(left)} at 11:59 PM`}>
             {clock.map(([label, v]) => <span key={label}><b>{two(v)}</b><small>{label}</small></span>)}
           </div>
           {href ? (
@@ -70,7 +70,7 @@ export default function PromoTicket({ courseName, was, now, href, applied = fals
             {applied ? <>✓ {PUBLIC_PROMO.code} applied</> : busy ? "Applying…" : <>Use code {PUBLIC_PROMO.code}</>}
           </button>}
         </div>
-        <p className="pk-end" aria-live="polite">{error || (applied ? "Now complete the form below to claim it." : "Ends today at 11:59 PM. Monthly plan only.")}</p>
+        <p className="pk-end" aria-live="polite">{error || (applied ? "Now complete the form below to claim it." : `Ends ${promoEndDay(left)} at 11:59 PM. Monthly plan only.`)}</p>
       </section>
     </div>
   );

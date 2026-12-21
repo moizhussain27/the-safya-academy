@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://the-safya-academy.vercel.app";
+export const SITE_URL = "https://www.thesafyaacademy.com";
 
 /* Per-page metadata with a canonical URL and matching Open Graph / Twitter
    tags (a page's openGraph replaces the root one, so each page sets its own). */

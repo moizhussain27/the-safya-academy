@@ -57,7 +57,8 @@ export default function SiteEffects() {
     document.documentElement.classList.toggle("is-early-bird", earlyBird);
     document.documentElement.classList.toggle("is-regular-pricing", !earlyBird);
 
-    $$("[data-early-bird-only]").forEach((el) => { el.hidden = !earlyBird; });
+    // data-eb-course: this offer follows one course's own deadline (the camps).
+    $$("[data-early-bird-only]").forEach((el) => { el.hidden = !isEarlyBirdActive(now, el.dataset.ebCourse); });
     $$("[data-regular-only]").forEach((el) => { el.hidden = earlyBird; });
 
     $$("[data-eb-countdown]").forEach((el) => {

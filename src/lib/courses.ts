@@ -10,9 +10,29 @@ export const TIMEZONE = "Asia/Karachi";
 export const EARLY_BIRD_DEADLINE = "2026-12-20"; // Inclusive: valid through 20 Dec 2026 23:59:59 PKT
 export const EARLY_BIRD_LABEL = "20 December 2026";
 export const SCRATCH_BATCH_START_LABEL = "26 December 2026"; // first class of the new Scratch batch
+/** Where to enroll: the 10-month plan has its own premium page. */
+export const enrollHref = (id: string) => (id === "certified-game-developer" ? "/enroll/certified-game-developer" : `/enroll?course=${id}`);
+export const TEN_MONTHS_START_LABEL = "9 January 2027"; // first class of the 10-month plan
 
 /** Seats still open in the current intake. Update these as seats fill. */
 export const SEATS_LEFT: Record<string, number> = { scratch: 3, "computer-basics": 5 };
+
+/* Winter Camp 2026: seven days in a row, Monday to Sunday, 28 December to 3 January. */
+export const CAMP_EARLY_BIRD_DEADLINE = "2026-12-25";
+export const CAMP_EARLY_BIRD_LABEL = "25 December 2026";
+export const CAMP_DATES_LABEL = "28 December – 3 January";
+const CAMP_LAST_CLASS = "2027-01-03";
+const CAMP_REGISTRATION_CLOSES = "2026-12-28"; // day one
+export const CAMP_ID = "game-dev-camp";
+
+/* Roblox Game Development and Young AI Creators: first classes after the camp. */
+export const NEW_COURSES_START_LABEL = "11 January 2027";
+const NEW_COURSES_EARLY_BIRD_DEADLINE = "2027-01-08";
+export const NEW_COURSES_EARLY_BIRD_LABEL = "8 January 2027";
+
+/** Both courses of the 10-month roadmap, taken together: Scratch, then Roblox Game Development. */
+export const TEN_MONTHS_FEE = 55000;
+export const TEN_MONTHS_ID = "certified-game-developer";
 
 export type PlanId = "monthly" | "onetime";
 
@@ -23,6 +43,8 @@ export interface Batch {
   days: string;
   shortDays: string;
   icon: "sun" | "moon";
+  /** First class of this batch, when a course has batches on different days. */
+  startsOn?: string;
 }
 
 export interface Plan {
@@ -31,6 +53,8 @@ export interface Plan {
   shortName: string;
   regular: number;
   earlyBird: number;
+  /** What the same classes cost when the courses are bought separately. */
+  compareAt?: number;
   periodLabel: string;
   description: string;
 }
@@ -44,6 +68,19 @@ export interface Course {
   tagline: string;
   duration: string;
   durationMonths: number;
+  /** How to say "the whole thing" when it is not counted in months. Camps only. */
+  wholeLabel?: string;
+  /** Own Early Bird deadline (YYYY-MM-DD, inclusive). Falls back to EARLY_BIRD_DEADLINE. */
+  earlyBirdDeadline?: string;
+  earlyBirdLabel?: string;
+  /** First class, or the camp dates, for the enrollment form. */
+  startsOn?: string;
+  /** No certificate has been promised for this course. */
+  noCertificate?: boolean;
+  /** Last class of a camp (YYYY-MM-DD). */
+  lastClass?: string;
+  /** Last day to register (YYYY-MM-DD). */
+  registrationCloses?: string;
   format: string;
   classDuration: string;
   classesPerWeek: number;
@@ -54,6 +91,8 @@ export interface Course {
     shortDays: string;
     activeDayIndices: number[];
     batchFieldLabel: string;
+    /** One extra line under the class times on the enrollment form. */
+    note?: string;
     batches: Batch[];
   };
   enrollment: {
@@ -64,7 +103,8 @@ export interface Course {
     parentAlwaysRequired: boolean;
     parentRequiredUnderAge: number;
   };
-  pricing: Record<PlanId, Plan>;
+  /** A course may offer one plan only: the camp is paid once, the newest courses monthly. */
+  pricing: { monthly?: Plan; onetime?: Plan };
   highlights: string[];
 }
 
@@ -156,9 +196,173 @@ export const COURSES: Record<string, Course> = {
       "Canva graphic design & creative projects",
     ],
   },
+
+  "game-dev-camp": {
+    id: "game-dev-camp",
+    code: "WINTER CAMP",
+    name: "Game Dev Camp",
+    shortName: "Game Dev Camp",
+    category: "Winter Camp",
+    tagline: "Start in Scratch, code in Python, finish with a Roblox game.",
+    duration: "7 Days",
+    durationMonths: 1,
+    startsOn: CAMP_DATES_LABEL,
+    wholeLabel: "full 7-day camp",
+    earlyBirdDeadline: CAMP_EARLY_BIRD_DEADLINE,
+    earlyBirdLabel: CAMP_EARLY_BIRD_LABEL,
+    lastClass: CAMP_LAST_CLASS,
+    registrationCloses: CAMP_REGISTRATION_CLOSES,
+    format: "Live Online Classes",
+    classDuration: "2 Hours",
+    classesPerWeek: 7,
+    ageGroup: "10–15 Years",
+    pagePath: "/courses/game-dev-camp",
+    schedule: {
+      days: "Every day, Monday to Sunday",
+      shortDays: "Mon–Sun",
+      activeDayIndices: [0, 1, 2, 3, 4, 5, 6],
+      batchFieldLabel: "Class Time",
+      batches: [{ id: "camp-5pm", label: "Evening", time: "6:00 PM – 8:00 PM", days: "Every day, Monday to Sunday", shortDays: "Mon–Sun", icon: "moon" }],
+    },
+    enrollment: {
+      minAge: 10,
+      maxAge: 15,
+      agePlaceholder: "Enter student's age",
+      ageError: "Game Dev Camp is designed for ages 10–15.",
+      parentAlwaysRequired: true,
+      parentRequiredUnderAge: 16,
+    },
+    pricing: {
+      onetime: { id: "onetime", name: "One-Time Payment", shortName: "One-Time", regular: 12000, earlyBird: 8500, periodLabel: "/ full camp", description: "All 7 days, 14 hours of live classes" },
+    },
+    highlights: ["Scratch", "Python", "Roblox Studio", "Game Expo"],
+  },
+
+  "game-creator": {
+    id: "game-creator",
+    code: "COURSE 03",
+    name: "Roblox Game Development",
+    shortName: "Roblox Game Development",
+    category: "Game Development",
+    tagline: "Build, code and finish a complete Roblox game.",
+    duration: "6 Months",
+    durationMonths: 6,
+    startsOn: NEW_COURSES_START_LABEL,
+    noCertificate: true,
+    earlyBirdDeadline: NEW_COURSES_EARLY_BIRD_DEADLINE,
+    earlyBirdLabel: NEW_COURSES_EARLY_BIRD_LABEL,
+    format: "Live Online Classes",
+    classDuration: "1 Hour",
+    classesPerWeek: 2,
+    ageGroup: "9–15 Years",
+    pagePath: "/courses/game-creator",
+    schedule: {
+      days: "Monday & Wednesday, or Saturday & Sunday",
+      shortDays: "Mon & Wed or Sat & Sun",
+      activeDayIndices: [0, 2, 5, 6],
+      batchFieldLabel: "Class Time",
+      batches: [
+        { id: "mon-wed-night", label: "Night", time: "8:00 PM – 9:00 PM", days: "Monday & Wednesday", shortDays: "Mon & Wed", icon: "moon", startsOn: "11 January 2027" },
+        { id: "sat-sun-evening", label: "Weekend", time: "5:00 PM – 6:00 PM", days: "Saturday & Sunday", shortDays: "Sat & Sun", icon: "sun", startsOn: "16 January 2027" },
+      ],
+    },
+    enrollment: {
+      minAge: 9,
+      maxAge: 15,
+      agePlaceholder: "Enter student's age",
+      ageError: "Roblox Game Development is designed for ages 9–15.",
+      parentAlwaysRequired: true,
+      parentRequiredUnderAge: 16,
+    },
+    pricing: {
+      monthly: { id: "monthly", name: "Monthly Plan", shortName: "Monthly", regular: 10000, earlyBird: 7500, periodLabel: "/ month", description: "Pay month by month across the 6-month course" },
+    },
+    highlights: ["Roblox Studio", "Lua coding", "Level design", "A complete game"],
+  },
+
+  "young-ai-creators": {
+    id: "young-ai-creators",
+    code: "COURSE 04",
+    name: "Young AI Creators",
+    shortName: "Young AI Creators",
+    category: "Artificial Intelligence",
+    tagline: "Storytelling, image generation and video generation with AI.",
+    duration: "4 Months",
+    durationMonths: 4,
+    startsOn: NEW_COURSES_START_LABEL,
+    noCertificate: true,
+    earlyBirdDeadline: NEW_COURSES_EARLY_BIRD_DEADLINE,
+    earlyBirdLabel: NEW_COURSES_EARLY_BIRD_LABEL,
+    format: "Live Online Classes",
+    classDuration: "1 Hour",
+    classesPerWeek: 2,
+    ageGroup: "10–15 Years",
+    pagePath: "/courses/young-ai-creators",
+    schedule: {
+      days: "Monday & Wednesday",
+      shortDays: "Mon & Wed",
+      activeDayIndices: [0, 2],
+      batchFieldLabel: "Class Time",
+      batches: [{ id: "evening-630pm", label: "Evening", time: "6:30 PM – 7:30 PM", days: "Monday & Wednesday", shortDays: "Mon & Wed", icon: "moon" }],
+    },
+    enrollment: {
+      minAge: 10,
+      maxAge: 15,
+      agePlaceholder: "Enter student's age",
+      ageError: "Young AI Creators is designed for ages 10–15.",
+      parentAlwaysRequired: true,
+      parentRequiredUnderAge: 16,
+    },
+    pricing: {
+      monthly: { id: "monthly", name: "Monthly Plan", shortName: "Monthly", regular: 5000, earlyBird: 4000, periodLabel: "/ month", description: "Pay month by month across the 4-month course" },
+    },
+    highlights: ["Storytelling with AI", "Image generation", "Video generation", "Build an app with Antigravity"],
+  },
+
+  "certified-game-developer": {
+    id: "certified-game-developer",
+    code: "10-MONTH PLAN",
+    name: "Scratch + Roblox Together",
+    shortName: "10-Month Plan",
+    category: "Game Development",
+    tagline: "One game, built twice: first in 2D, then in 3D.",
+    duration: "10 Months",
+    durationMonths: 10,
+    startsOn: TEN_MONTHS_START_LABEL,
+    wholeLabel: "full 10-month plan",
+    format: "Live Online Classes",
+    classDuration: "1 Hour",
+    classesPerWeek: 2,
+    ageGroup: "9–15 Years",
+    pagePath: "/courses/certified-game-developer",
+    schedule: {
+      days: "Saturday & Sunday",
+      shortDays: "Sat & Sun",
+      activeDayIndices: [5, 6],
+      batchFieldLabel: "Class Time",
+      note: "This is the Scratch class, months 1 to 4. The Roblox class time is set before month 5.",
+      batches: [ // the two Scratch batches
+        { id: "afternoon", label: "Afternoon Batch", time: "3:00 PM – 4:00 PM", days: "Saturday & Sunday", shortDays: "Sat & Sun", icon: "sun" },
+        { id: "evening", label: "Evening Batch", time: "8:00 PM – 9:00 PM", days: "Saturday & Sunday", shortDays: "Sat & Sun", icon: "moon" },
+      ],
+    },
+    enrollment: {
+      minAge: 9,
+      maxAge: 15,
+      agePlaceholder: "Enter student's age",
+      ageError: "The 10-month plan is designed for ages 9–15.",
+      parentAlwaysRequired: true,
+      parentRequiredUnderAge: 16,
+    },
+    pricing: {
+      // One fixed fee with no Early Bird. compareAt: Scratch 15,000 + Roblox 6 x 10,000.
+      onetime: { id: "onetime", name: "One-Time Payment", shortName: "One-Time", regular: TEN_MONTHS_FEE, earlyBird: TEN_MONTHS_FEE, compareAt: 75000, periodLabel: "/ 10 months", description: "All 10 months, Scratch and Roblox" },
+    },
+    highlights: ["Scratch", "Roblox Studio", "Lua coding", "TSACGD certificate"],
+  },
 };
 
-export const COURSE_ORDER = ["scratch", "computer-basics"];
+export const COURSE_ORDER = [CAMP_ID, "game-creator", "young-ai-creators", TEN_MONTHS_ID, "scratch", "computer-basics"];
 
 /** YYYY-MM-DD in Asia/Karachi for the given Date. */
 export function getKarachiDateString(now: Date = new Date()): string {
@@ -178,16 +382,23 @@ export function getKarachiTimestamp(now: Date = new Date()): string {
   }).format(now) + " PKT";
 }
 
-export function isEarlyBirdActive(now: Date = new Date()): boolean {
-  return getKarachiDateString(now) <= EARLY_BIRD_DEADLINE;
+export function isEarlyBirdActive(now: Date = new Date(), courseId = ""): boolean {
+  return getKarachiDateString(now) <= (COURSES[courseId]?.earlyBirdDeadline ?? EARLY_BIRD_DEADLINE);
 }
 
-export function getEarlyBirdDaysRemaining(now: Date = new Date()): number {
+export function getEarlyBirdDaysRemaining(now: Date = new Date(), courseId = ""): number {
   const todayStr = getKarachiDateString(now);
-  if (todayStr > EARLY_BIRD_DEADLINE) return 0;
+  const deadline = COURSES[courseId]?.earlyBirdDeadline ?? EARLY_BIRD_DEADLINE;
+  if (todayStr > deadline) return 0;
   const t1 = Date.parse(todayStr + "T00:00:00Z");
-  const t2 = Date.parse(EARLY_BIRD_DEADLINE + "T00:00:00Z");
+  const t2 = Date.parse(deadline + "T00:00:00Z");
   return Math.round((t2 - t1) / 86400000);
+}
+
+/** The camp stops taking registrations after its first day. */
+export function isRegistrationClosed(courseId: string, now: Date = new Date()): boolean {
+  const last = COURSES[courseId]?.registrationCloses;
+  return !!last && getKarachiDateString(now) > last;
 }
 
 export function formatPKR(amount: number): string {
@@ -222,9 +433,13 @@ export interface PlanPricing {
   activeAmount: number;
   savingsFromEarlyBird: number;
   bundleSavings: number;
+  /** Price of the same courses bought separately, when the plan combines courses. */
+  compareAt?: number;
   /** What the whole course costs on this plan (monthly fee x months, or the one-time fee). */
   courseTotal: number;
   courseMonths: number;
+  /** "full 4-month course" or "full 7-day camp". */
+  wholeLabel: string;
   formattedActive: string;
   formattedRegular: string;
   formattedEarlyBird: string;
@@ -241,11 +456,12 @@ export function getPlanPricing(courseId: string, planId: string, now: Date = new
   const plan = course.pricing[normalizedPlan];
   if (!plan) return null;
 
-  const earlyBird = isEarlyBirdActive(now);
+  const earlyBird = plan.earlyBird < plan.regular && isEarlyBirdActive(now, course.id);
   const activeAmount = earlyBird ? plan.earlyBird : plan.regular;
   const savingsFromEarlyBird = earlyBird ? plan.regular - plan.earlyBird : 0;
-  const monthlyActive = earlyBird ? course.pricing.monthly.earlyBird : course.pricing.monthly.regular;
-  const bundleSavings = plan.id === "onetime" ? monthlyActive * course.durationMonths - activeAmount : 0;
+  const monthly = course.pricing.monthly;
+  const monthlyActive = monthly ? (earlyBird ? monthly.earlyBird : monthly.regular) : 0;
+  const bundleSavings = plan.id === "onetime" && monthly ? monthlyActive * course.durationMonths - activeAmount : 0;
 
   return {
     courseId: course.id,
@@ -261,13 +477,15 @@ export function getPlanPricing(courseId: string, planId: string, now: Date = new
     activeAmount,
     savingsFromEarlyBird,
     bundleSavings,
+    compareAt: plan.compareAt,
     courseTotal: plan.id === "monthly" ? activeAmount * course.durationMonths : activeAmount,
     courseMonths: course.durationMonths,
+    wholeLabel: course.wholeLabel ?? `full ${course.durationMonths}-month course`,
     formattedActive: formatPKR(activeAmount),
     formattedRegular: formatPKR(plan.regular),
     formattedEarlyBird: formatPKR(plan.earlyBird),
-    deadlineDate: EARLY_BIRD_DEADLINE,
-    deadlineLabel: EARLY_BIRD_LABEL,
+    deadlineDate: course.earlyBirdDeadline ?? EARLY_BIRD_DEADLINE,
+    deadlineLabel: course.earlyBirdLabel ?? EARLY_BIRD_LABEL,
     timezone: TIMEZONE,
   };
 }

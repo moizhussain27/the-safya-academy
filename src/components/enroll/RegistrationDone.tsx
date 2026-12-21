@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { waLink } from "@/lib/config";
 
 export const DONE_KEY = "safya-registration-done";
 
@@ -20,6 +21,11 @@ export default function RegistrationDone() {
       if (raw) setDone(JSON.parse(raw));
     } catch { /* storage blocked: show the general message */ }
   }, []);
+
+  // Reference and course only: no names or phone numbers in the link.
+  const shotLink = waLink(done?.reference
+    ? `Hello The Safya Academy! I have registered for ${done.courseName}. My reference number is ${done.reference}. Here is my payment screenshot:`
+    : "Hello The Safya Academy! I have completed my registration. Here is my payment screenshot:");
 
   const first = done?.studentName.split(" ")[0];
 
@@ -49,6 +55,13 @@ export default function RegistrationDone() {
             </button>
           </div>
         ) : null}
+
+        <div className="rd-shot">
+          <a href={shotLink} target="_blank" rel="noopener" className="btn btn-lg rd-shot-btn">
+            <svg className="btn-ico" aria-hidden="true"><use href="#i-whatsapp" /></svg> Send Payment Screenshot
+          </a>
+          <p>WhatsApp opens with your message ready. Attach the screenshot and tap send.</p>
+        </div>
 
         <ol className="rd-next" aria-label="What happens next">
           <li><span>1</span><div><b>We check your payment</b><small>Our team matches your Easypaisa screenshot.</small></div></li>

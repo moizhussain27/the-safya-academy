@@ -1,7 +1,7 @@
 /* Registration rules shared by the enroll form (browser) and the
    /api/register endpoint (server), so both check exactly the same things. */
 import { SAFYA_CONFIG } from "./config";
-import { getBatch, getCourse, getPlanPricing } from "./courses";
+import { getBatch, getCourse, getPlanPricing, isRegistrationClosed } from "./courses";
 
 export const NAME_RE = /^[\p{L}][\p{L}\s.'-]{1,59}$/u;
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -26,7 +26,7 @@ export type RegistrationInput = {
 export function fieldError(name: FieldName, v: RegistrationInput): string {
   const c = getCourse(v.courseId);
   switch (name) {
-    case "courseId": return c ? "" : "Please select a course.";
+    case "courseId": return !c ? "Please select a course." : isRegistrationClosed(v.courseId) ? "Registration for this camp has closed. Please choose another course." : "";
     case "batchId": return getBatch(v.courseId, v.batchId) ? "" : "Please select your preferred class time.";
     case "paymentPlan": return getPlanPricing(v.courseId, v.planId) ? "" : "Please choose a payment plan.";
     case "studentName": {
