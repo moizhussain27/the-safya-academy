@@ -1,6 +1,6 @@
 /* Winter Camp: the three tools. Each card opens with the game a child makes in it; Roblox gets the widest one. */
 .tb { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 16px; margin: 0; padding: 0; color: var(--ink); list-style: none; }
-.tb li { display: flex; flex-direction: column; overflow: hidden; border-radius: 26px; background: #fff; }
+.tb li { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 26px; background: #fff; box-shadow: 0 0 0 0 #1D4FE0; transition: transform .28s var(--ease), box-shadow .28s var(--ease); }
 .tb .is-roblox { background: #0B1440; color: #fff; }
 .tb-game { position: relative; height: clamp(210px, 20vw, 300px); overflow: hidden; }
 .tb-game img, .tb-game video { position: absolute; }
@@ -26,12 +26,111 @@
 .tb h3 { margin-top: 0; color: inherit; font-size: clamp(2.5rem, 4.2vw, 4rem); line-height: .95; letter-spacing: -.055em; }
 .tb p { font-size: 1.06rem; font-weight: 500; line-height: 1.45; }
 .tb .tb-what { margin: 12px 0 6px; font: 800 1.35rem/1.15 var(--font-display); letter-spacing: -.03em; }
-.tb .tb-make { margin-top: auto; padding-top: 20px; }
+.tb .tb-make { margin-top: 0; padding-top: 16px; }
 .tb-make b { display: block; font: 800 1.35rem/1.2 var(--font-display); letter-spacing: -.03em; color: #1D4FE0; }
 .tb .is-roblox .tb-make b { color: #FFD43B; }
 @media (max-width: 860px) {
   .tb { grid-template-columns: minmax(0, 1fr); }
-  .tb-game { height: clamp(200px, 48vw, 340px); }
+  .tb-game { height: clamp(170px, 42vw, 300px); }
   .tb-logo { width: 100px; height: 100px; margin-top: -54px; padding: 12px; border-radius: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .tb-game .tb-hero, .tb-game i { animation: none; } }
+
+/* ---------- + AI: character design on every game day ---------- */
+.tb-ai { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: 18px 34px; margin-top: 16px; padding: clamp(20px, 2.4vw, 30px); border-radius: 26px; background: #17D7A0; color: var(--ink); overflow: hidden; }
+.tb-ai-tag { display: flex; align-items: center; gap: 14px; margin: 0; font-weight: 700; }
+.tb-ai-logo { width: 64px; height: 64px; padding: 6px; border-radius: 18px; background: #fff; object-fit: contain; box-shadow: 0 4px 0 rgba(11, 20, 64, .15); }
+.tb-ai-tag span { display: grid; line-height: 1.2; }
+.tb-ai-tag b { font: 800 1.7rem/1 var(--font-display); letter-spacing: -.04em; }
+.tb-ai h3 { margin: 10px 0 0; font-size: clamp(1.6rem, 2.6vw, 2.4rem); line-height: 1; letter-spacing: -.045em; color: inherit; }
+.tb-ai-copy > p:last-child { margin: 10px 0 0; max-width: 30em; font-size: 1.05rem; font-weight: 500; line-height: 1.45; }
+.tb-ai-demo { display: grid; gap: 12px; }
+.tb-ai-prompt { justify-self: start; max-width: 100%; margin: 0; padding: 10px 16px; border-radius: 16px 16px 16px 4px; background: #fff; font: 600 .98rem/1.3 ui-monospace, Consolas, monospace; box-shadow: 0 6px 0 rgba(11, 20, 64, .15); }
+.tb-ai-prompt span { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; border-right: 2px solid var(--ink); padding-right: 2px; animation: tb-type 6s steps(39) infinite; }
+@keyframes tb-type { 0% { width: 0; } 40%, 100% { width: 39ch; } }
+.tb-ai-out { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tb-ai-out img { width: 100%; height: clamp(84px, 9vw, 124px); padding: 8px; border-radius: 18px; background: rgba(255, 255, 255, .6); object-fit: contain; animation: tb-pop 6s var(--ease) infinite both; }
+.tb-ai-out img:nth-child(2) { animation-delay: .25s; }
+.tb-ai-out img:nth-child(3) { animation-delay: .5s; }
+.tb-ai-out img:nth-child(4) { animation-delay: .75s; }
+@keyframes tb-pop { 0%, 38% { opacity: 0; transform: scale(.6) rotate(-6deg); } 48%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.9); } }
+@media (max-width: 900px) { .tb-ai { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .tb-ai-prompt { font-size: .82rem; } .tb-ai-out { gap: 6px; } }
+@media (prefers-reduced-motion: reduce) { .tb-ai-prompt span { animation: none; border-right: 0; } .tb-ai-out img { animation: none; opacity: 1; } }
+
+/* ---------- Choosing courses: every card is one big switch ---------- */
+.cb { position: relative; }
+.cb-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px 24px; margin-bottom: 18px; }
+.cb-title { margin: 0; font: 800 clamp(1.9rem, 3.4vw, 3rem)/1 var(--font-display); letter-spacing: -.05em; }
+.cb-how { grid-column: 1; margin: 0; max-width: 36em; font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
+.cb-all { grid-column: 2; grid-row: 1 / 3; align-self: end; min-height: 52px; padding: 12px 20px; border: 3px solid var(--ink); border-radius: 16px; background: transparent; color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; transition: background .15s, color .15s; }
+.cb-all:hover, .cb-all[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.cb-all:focus-visible { outline: 3px solid #1D4FE0; outline-offset: 3px; }
+.tb-check { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tb li:hover { transform: translateY(-4px); }
+.tb li.is-on { transform: translateY(-8px); box-shadow: 0 0 0 5px #1D4FE0, 0 22px 44px rgba(11, 20, 64, .3); }
+.tb li:has(.tb-check:focus-visible) { outline: 4px solid var(--ink); outline-offset: 5px; }
+.tb-tick { position: absolute; top: 18px; right: clamp(18px, 2vw, 28px); display: grid; place-items: center; width: 46px; height: 46px; border: 3px solid currentColor; border-radius: 50%; opacity: .28; transition: opacity .2s, background .2s, transform .3s var(--ease); }
+.tb-tick svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset .3s .08s var(--ease); }
+.is-on .tb-tick { opacity: 1; border-color: #1D4FE0; background: #1D4FE0; transform: scale(1.08); }
+.is-on .tb-tick svg { stroke-dashoffset: 0; }
+.tb .tb-fee { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: auto; padding-top: 18px; }
+.tb-make + .tb-fee { border-top: 0; }
+.tb-fee b { font: 800 clamp(1.9rem, 2.6vw, 2.4rem)/1 var(--font-display); letter-spacing: -.04em; }
+.tb-fee s { font-weight: 600; opacity: .7; }
+.tb-fee span { flex-basis: 100%; font-size: .98rem; font-weight: 600; opacity: .8; }
+.tb-add { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; margin-top: 14px; border-radius: 15px; background: var(--ink); color: #fff; font-weight: 800; font-size: 1.08rem; transition: background .2s, color .2s; }
+.tb-add::before { content: "+"; font-size: 1.4em; line-height: 0; }
+.tb .is-roblox .tb-add { background: #FFD43B; color: var(--ink); }
+.tb .is-on .tb-add { background: #1D4FE0; color: #fff; }
+.tb .is-on .tb-add::before { content: "\2713"; font-size: 1.1em; }
+@keyframes tb-nudge { 0%, 100% { transform: none; } 25% { transform: translateX(-7px) rotate(-1deg); } 75% { transform: translateX(7px) rotate(1deg); } }
+.tb.is-nudge li:not(.is-on) .tb-add { animation: tb-nudge .4s 2; }
+
+/* The running total. It stays at the bottom of the screen while the cards are in view. */
+.cb-bar { position: sticky; bottom: 14px; z-index: 40; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 8px clamp(14px, 2vw, 26px); margin-top: 18px; padding: 14px 14px 14px 18px; border-radius: 24px; background: #0B1440; color: #fff; box-shadow: 0 18px 44px rgba(11, 20, 64, .38); }
+.cb-dots { display: flex; gap: 6px; }
+.cb-dots i { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: rgba(255, 255, 255, .12); transition: background .25s, transform .3s var(--ease); }
+.cb-dots img { width: 30px; height: 30px; object-fit: contain; filter: grayscale(1); opacity: .45; transition: filter .25s, opacity .25s; }
+.cb-dots .is-on { background: #fff; transform: translateY(-3px); }
+.cb-dots .is-on img { filter: none; opacity: 1; }
+.cb-msg { display: grid; gap: 2px; margin: 0; }
+.cb-msg b { font: 800 1.25rem/1.15 var(--font-display); letter-spacing: -.03em; }
+.cb-msg span { font-size: .96rem; font-weight: 500; line-height: 1.3; opacity: .85; }
+.cb-total { display: flex; align-items: baseline; gap: 6px; margin: 0; white-space: nowrap; }
+.cb-total b { font: 800 clamp(1.6rem, 2.4vw, 2.1rem)/1 var(--font-display); letter-spacing: -.04em; color: #FFD43B; }
+.cb-total s, .cb-total small { font-size: .95rem; font-weight: 600; opacity: .75; }
+.cb-go { --bg: #FFD43B; --fg: var(--ink); min-height: 58px; padding: 14px 26px; border: 0; background: #FFD43B; color: var(--ink); box-shadow: none; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.cb-go[aria-disabled="true"] { background: rgba(255, 255, 255, .14); color: #fff; }
+.cb-bar.is-ok .cb-go { animation: cb-ready .5s var(--ease); }
+@keyframes cb-ready { 0% { transform: scale(.92); } 60% { transform: scale(1.05); } 100% { transform: none; } }
+.cb-on .wpl { visibility: hidden; }
+.wa-float { transition: transform .25s var(--ease), bottom .25s var(--ease); }
+.cb-on .wa-float { bottom: 112px; }
+@media (max-width: 860px) {
+  .cb-head { grid-template-columns: minmax(0, 1fr); }
+  /* Phone: shorter cards, so all three and the total fit in a few swipes. */
+  .tb li > .tb-body > p:not([class]) { display: none; }
+  .tb .tb-what { margin-bottom: 0; }
+  .tb .tb-make { padding-top: 10px; }
+  .tb .tb-fee { padding-top: 14px; }
+  .cb-all { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; }
+  .tb li:hover { transform: none; }
+  .tb li.is-on { transform: none; }
+  .cb-bar { bottom: 10px; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; padding: 12px; border-radius: 20px; }
+  .cb-total { flex-wrap: wrap; gap: 0 6px; min-width: 0; }
+  .cb-total small:last-child { display: none; }
+  .cb-total s { flex-basis: 100%; }
+  .cb-dots { display: none; }
+  .cb-msg { grid-column: 1 / -1; }
+  .cb-msg b { font-size: 1.1rem; }
+  .cb-msg span { font-size: .9rem; }
+  .cb-go { min-height: 52px; padding: 12px 18px; }
+  /* The WhatsApp button sits above the bar instead of on it. */
+  .cb-on .wa-float { bottom: 150px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tb li, .tb-tick, .tb-tick svg, .cb-dots i { transition: none; }
+  .tb li:hover, .tb li.is-on { transform: none; }
+  .tb.is-nudge li:not(.is-on) .tb-add, .cb-bar.is-ok .cb-go { animation: none; }
+}

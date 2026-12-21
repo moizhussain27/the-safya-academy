@@ -9,12 +9,13 @@ import "../info-pages.css";
 export const metadata: Metadata = pageMeta(
   "/about",
   "About Us | The Safya Academy",
-  "The Safya Academy teaches children online, live, by building: Scratch, Roblox game development, AI, Computer Basics and a Game Dev Winter Camp.",
+  "The Safya Academy teaches children online, live, by building: Scratch, Python, Roblox game development, AI, Computer Basics and a Game Dev Winter Camp.",
 );
 
 const COURSES = [
-  { id: "game-dev-camp", tone: "camp", name: "Game Dev Winter Camp", img: "/assets/camp/game-dev-camp-1200.webp", text: "Scratch, Python and Roblox in seven days. It ends with a Game Expo for the family." },
+  { id: "game-dev-camp", tone: "camp", name: "Game Dev Winter Camp", img: "/assets/camp/game-dev-camp-1200.webp", text: "Scratch, Python, Roblox and AI in seven days. Pick any two courses, or all three." },
   { id: "game-creator", tone: "roblox", name: "Roblox Game Development", img: "/assets/camp/game-creator-1200.webp", text: "Real code in Lua, and one complete 3D game of their own." },
+  { id: "python", tone: "python", name: "Python Programming", img: "/assets/camp/python-1200.webp", text: "Python, a real programming language: problem solving, programs and a game of their own." },
   { id: "young-ai-creators", tone: "ai", name: "Young AI Creators", img: "/assets/camp/young-ai-creators-1200.webp", text: "Storytelling, image generation and video generation with AI, then building an app." },
   { id: "scratch", tone: "scratch", name: "Scratch Programming", img: "/assets/home/course-scratch-2k-1200.webp", text: "First games, animations and stories, built with code blocks." },
   { id: "computer-basics", tone: "cb", name: "Computer Basics", img: "/assets/home/course-computer-basics-2k-1200.webp", text: "Typing, Microsoft Word, Microsoft Excel and Canva." },
@@ -61,21 +62,39 @@ export default function AboutPage() {
 
       <section className="ab-why" aria-labelledby="missionTitle">
         <div className="container">
-          <h2 id="missionTitle">Why we started</h2>
-          <p className="ab-say">To give students live, attentive teaching online, where every idea is explained clearly and then practised by hand.</p>
-          <p>We began with Scratch and Computer Basics. Today there are five live courses, and a child can go from a first code block to a finished Roblox game. <Link href="/courses/certified-game-developer">See the 10-month path</Link></p>
+          <div className="ab-why-side">
+            <h2 id="missionTitle">Why we started</h2>
+            <img src="/assets/camp/sheru-stand.webp" width={287} height={575} alt="" loading="lazy" decoding="async" />
+          </div>
+          <div className="ab-why-main">
+            <p className="ab-say">To give students <mark>live, attentive teaching</mark> online, where every idea is <mark>explained clearly</mark> and then <mark>practised by hand.</mark></p>
+            <ol className="ab-pillars">
+              <li><b>Live</b><span>A real teacher in every class, not a recording.</span></li>
+              <li><b>Clear</b><span>One new idea at a time, explained until it clicks.</span></li>
+              <li><b>Hands-on</b><span>Your child builds it on their own computer.</span></li>
+            </ol>
+            <div className="ab-path">
+              <p>We began with Scratch and Computer Basics. Today there are six live courses, and a child can go from a first code block to a finished Roblox game.</p>
+              <div className="ab-path-row" aria-label="Scratch, then Python, then Roblox">
+                {["scratch", "python", "roblox"].map((t, i) => (
+                  <span key={t}>{i ? <i aria-hidden="true">→</i> : null}<img src={`/assets/tools/${t}.webp`} width={480} height={480} alt={`${t[0].toUpperCase()}${t.slice(1)} logo`} loading="lazy" decoding="async" /></span>
+                ))}
+                <Link href="/courses/certified-game-developer">See the 10-month path →</Link>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="ab-courses" aria-labelledby="abCourses">
         <div className="container"><h2 id="abCourses">What we teach</h2></div>
-        <CourseTiles list={COURSES.slice(0, 3)} />
+        <CourseTiles list={COURSES.slice(0, 4)} />
       </section>
 
       <section className="ab-first" aria-labelledby="abFirst">
         <div className="container">
           <h2 id="abFirst">New to computers or coding? Start here.</h2>
-          <CourseTiles list={COURSES.slice(3)} />
+          <CourseTiles list={COURSES.slice(4)} />
         </div>
       </section>
 

@@ -7,7 +7,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CAMP_DATES_LABEL, CAMP_ID, getCourse, getEarlyBirdDaysRemaining, getPlanPricing, isEarlyBirdActive, isRegistrationClosed } from "@/lib/courses";
+import { CAMP_DATES_LABEL, CAMP_EARLY_BIRD_LABEL, CAMP_ID, campFromPrice, formatPKR, getCourse, getEarlyBirdDaysRemaining, isEarlyBirdActive, isRegistrationClosed } from "@/lib/courses";
 import CampClock from "./CampClock";
 import "./popup.css";
 
@@ -117,7 +117,7 @@ export default function CampPopup() {
   }
 
   const camp = getCourse(CAMP_ID)!;
-  const fee = getPlanPricing(CAMP_ID, "onetime", now)!;
+  const from = formatPKR(campFromPrice(now));
   return (
     <div className={`wp${phase === "closing" ? " is-closing" : ""}`} onMouseDown={(e) => { if (!cardRef.current?.contains(e.target as Node)) close(); }}>
       <div className={`wp-card is-${WORLDS[world].id}`} ref={cardRef} role="dialog" aria-modal="true" aria-labelledby="wpTitle">
@@ -135,19 +135,20 @@ export default function CampPopup() {
         </div>
 
         <div className="wp-copy">
-          <p className="wp-tag">{early ? `Early Bird: save Rs. ${fee.savingsFromEarlyBird.toLocaleString("en-PK")}` : "Enroll by 28 December"}</p>
+          <p className="wp-tag">{early ? `Early Bird fees until ${CAMP_EARLY_BIRD_LABEL.replace(/ \d{4}$/, "")}` : "Enroll by 28 December"}</p>
           <h2 id="wpTitle">Winter <span>Camp</span></h2>
-          <p className="wp-line">Your child builds <b>a Roblox game</b> in 7 days.</p>
+          <p className="wp-line">Your child builds <b>their own games</b>, with characters they design using AI. Pick any two courses, or all three.</p>
           <ol className="wp-names">
             {WORLDS.map((w, i) => <li key={w.id} className={i === world ? "is-on" : ""}>{w.name}</li>)}
+            <li className="is-ai">+ AI</li>
           </ol>
           <p className="wp-when"><b>{CAMP_DATES_LABEL}</b> {camp.schedule.shortDays}, {camp.schedule.batches[0].time}. Ages {camp.enrollment.minAge}–{camp.enrollment.maxAge}.</p>
           <div className="wp-deal">
-            <p><strong>{fee.formattedActive}</strong>{early ? <s>{fee.formattedRegular}</s> : null}<small>for the full camp</small></p>
+            <p><small>from</small><strong>{from}</strong><small>a course</small></p>
             {early ? <CampClock /> : null}
           </div>
           <div className="wp-go">
-            <Link className="wp-btn" href={`/enroll?course=${CAMP_ID}`}>Enroll Now</Link>
+            <Link className="wp-btn" href="/courses/game-dev-camp#choose-courses">Choose your courses</Link>
             <Link className="wp-play" href={camp.pagePath}>Play Sheru&apos;s game</Link>
           </div>
         </div>

@@ -10,6 +10,7 @@ import GameLevels from "./GameLevels";
 import GrowGame from "./GrowGame";
 import RobotCheck from "./RobotCheck";
 import AiPlan from "./AiPlan";
+import PyPlan from "./PyPlan";
 import ReadyCheck from "./ReadyCheck";
 import TeachMachine from "./TeachMachine";
 import SectionNav from "@/components/scratch/SectionNav";
@@ -23,6 +24,12 @@ const NAV = {
     { id: "complete", label: "The Finished Game" },
     { id: "levels", label: "Game Ideas" },
     { id: "ten-months", label: "Certificate" },
+    { id: "needs", label: "What You Need" },
+    { id: "pricing", label: "Fees & Schedule" },
+    { id: "faqs", label: "FAQs" },
+  ],
+  python: [
+    { id: "curriculum", label: "4-Month Plan" },
     { id: "needs", label: "What You Need" },
     { id: "pricing", label: "Fees & Schedule" },
     { id: "faqs", label: "FAQs" },
@@ -46,13 +53,15 @@ export default function CampPage({ id }: { id: CampId }) {
   const otherId: CampId = id === "game-creator" ? "young-ai-creators" : "game-creator";
   const other = getCourse(otherId)!;
   const isGame = id === "game-creator";
-  const art = isGame ? "/assets/camp/roblox-wide" : "/assets/camp/ai-wide";
+  const isPy = id === "python";
+  const art = isGame ? "/assets/camp/roblox-wide" : isPy ? "/assets/camp/python-wide" : "/assets/camp/ai-wide";
+  const startShort = (course.startsOn ?? NEW_COURSES_START_LABEL).replace(/ \d{4}$/, "");
   const enroll = enrollHref(id);
   const times = course.schedule.batches;
   const jsonLd = {
     "@context": "https://schema.org", "@type": "Course", name: course.name, description: camp.card,
     provider: { "@type": "EducationalOrganization", name: "The Safya Academy" }, inLanguage: "en",
-    hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", startDate: "2027-01-11" },
+    hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", startDate: isPy ? "2027-01-12" : "2027-01-11" },
   };
 
   return (
@@ -113,6 +122,14 @@ export default function CampPage({ id }: { id: CampId }) {
               </div>
             </section>
           </>
+        ) : isPy ? (
+          <section className="py-section" id="curriculum" aria-labelledby="pyTitle">
+            <div className="container">
+              <h2 id="pyTitle">The <span className="nw">4-month</span> roadmap</h2>
+              <p className="gg-intro">Two live classes a week. Every month ends with something your child has written, run and fixed themselves.</p>
+              <PyPlan />
+            </div>
+          </section>
         ) : (
           <>
             <section className="cp-demo" id="try" aria-labelledby="cpDemoTitle">
@@ -142,7 +159,7 @@ export default function CampPage({ id }: { id: CampId }) {
               <ReadyCheck needs={camp.needs} enroll={enroll} />
             </div>
             <aside className="cp-fee" id="pricing" aria-labelledby="cpFeeTitle">
-              <img className="cp-fee-art" src={isGame ? "/assets/camp/sheru-roblox-stand.webp" : "/assets/camp/robot.webp"} width={isGame ? 420 : 603} height={isGame ? 620 : 1000} alt="" loading="lazy" decoding="async" />
+              <img className="cp-fee-art" src={isGame ? "/assets/camp/sheru-roblox-stand.webp" : isPy ? "/assets/camp/sheru-python-stand.webp" : "/assets/camp/robot.webp"} width={isGame ? 420 : isPy ? 339 : 603} height={isGame ? 620 : isPy ? 609 : 1000} alt="" loading="lazy" decoding="async" />
               <h2 id="cpFeeTitle">Monthly fee</h2>
               <p className="cp-fee-now"><CampPrice id={id} /> <s data-early-bird-only="" data-eb-course={id}><CampPrice id={id} part="regular" /></s></p>
               <p data-early-bird-only="" data-eb-course={id}>Early Bird fee until {NEW_COURSES_EARLY_BIRD_LABEL}, 11:59 PM (PKT).</p>
@@ -176,7 +193,8 @@ export default function CampPage({ id }: { id: CampId }) {
                 </details>
               ))}
             </div>
-            {isGame ? null : <p className="wc-legal">ChatGPT, Claude, Gemini and Antigravity are names of their own companies. This course is run by The Safya Academy and is not affiliated with them.</p>}
+            {isGame || isPy ? null : <p className="wc-legal">ChatGPT, Claude, Gemini and Antigravity are names of their own companies. This course is run by The Safya Academy and is not affiliated with them.</p>}
+            {isPy ? <p className="wc-legal">Python is a trademark of the Python Software Foundation. This course is run by The Safya Academy and is not affiliated with it.</p> : null}
             {isGame ? <p className="wc-legal">Roblox and Roblox Studio are trademarks of Roblox Corporation. This course is run by The Safya Academy and is not affiliated with Roblox.</p> : null}
           </div>
         </section>
@@ -184,17 +202,17 @@ export default function CampPage({ id }: { id: CampId }) {
         <section className="cp-end" id="final-cta" aria-labelledby="cpEndTitle">
           <div className="container">
             <div>
-              <h2 id="cpEndTitle">{isGame ? "Their first real game starts on 11 January." : "Smart about AI, from 11 January."}</h2>
+              <h2 id="cpEndTitle">{isGame ? "Their first real game starts on 11 January." : isPy ? `Their first line of code: ${startShort}.` : "Smart about AI, from 11 January."}</h2>
               <div className="cp-cta">
                 <Link className="btn btn-lg cp-btn" href={enroll}>Enroll Now</Link>
                 <a className="cp-wa" href={waLink(`Hello The Safya Academy! I have a question about the ${course.name} course.`)} target="_blank" rel="noopener">Ask on WhatsApp</a>
               </div>
             </div>
-            <img src={isGame ? "/assets/camp/sheru-roblox-power.webp" : "/assets/camp/robot.webp"} width={isGame ? 1049 : 603} height={isGame ? 1300 : 1000} alt="" loading="lazy" decoding="async" />
+            <img src={isGame ? "/assets/camp/sheru-roblox-power.webp" : isPy ? "/assets/camp/sheru-python-run.webp" : "/assets/camp/robot.webp"} width={isGame ? 1049 : isPy ? 757 : 603} height={isGame ? 1300 : isPy ? 1057 : 1000} alt="" loading="lazy" decoding="async" />
           </div>
         </section>
       </div>
-      <StickyRegister title={course.name} note={`${course.duration} · starts 11 January`} href={enroll} />
+      <StickyRegister title={course.name} note={`${course.duration} · starts ${startShort}`} href={enroll} />
     </PageShell>
   );
 }

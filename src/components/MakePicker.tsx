@@ -6,16 +6,17 @@ import { getCourse } from "@/lib/courses";
 
 const A = "/assets/camp/";
 const MAKES = [
-  { id: "game-dev-camp", make: "Scratch, Python and Roblox in 7 days", name: "Winter Camp", tone: "camp", img: "sheru-roblox-power.webp", w: 1049, h: 1300 },
+  { id: "game-dev-camp", make: "Scratch, Python, Roblox and AI in 7 days", name: "Winter Camp", tone: "camp", img: "sheru-roblox-power.webp", w: 1049, h: 1300 },
   { id: "game-creator", make: "Build a complete 3D game in 6 months", name: "Roblox Game Development", tone: "roblox", img: "sheru-trophy.webp", w: 900, h: 1086 },
+  { id: "python", make: "Real programming in Python, the language behind apps and AI", name: "Python Programming", tone: "python", img: "sheru-python-stand.webp", w: 339, h: 609 },
   { id: "young-ai-creators", make: "Stories, pictures and videos made with AI", name: "Young AI Creators", tone: "ai", img: "robot.webp", w: 603, h: 1000 },
   { id: "scratch", make: "Coding with blocks, for beginners", name: "Scratch Programming", tone: "scratch", img: "sheru-scratch-stand.svg", w: 300, h: 400 },
   { id: "computer-basics", make: "Typing, Word, Excel and Canva", name: "Computer Basics", tone: "cb", img: "sheru-stand.webp", w: 287, h: 575 },
 ];
 
-const TOOLS: Record<string, string[]> = { "game-dev-camp": ["scratch", "python", "roblox"], "game-creator": ["roblox"], scratch: ["scratch"] };
+const TOOLS: Record<string, string[]> = { "game-dev-camp": ["scratch", "python", "roblox"], "game-creator": ["roblox"], python: ["python"], scratch: ["scratch"] };
 
-/** First screen of /courses: five answers to one question. Pointing at one changes the whole scene; tapping opens the course. */
+/** First screen of /courses: six answers to one question. Pointing at one changes the whole scene; tapping opens the course. */
 export default function MakePicker() {
   const [on, setOn] = useState(0);
   const now = MAKES[on];

@@ -4,7 +4,7 @@
    here (the browser can be bypassed) and the fee is worked out on the
    server, so nobody can register at a price they made up. */
 import { randomInt } from "node:crypto";
-import { getBatch, getCourse, getPlanPricing } from "@/lib/courses";
+import { CAMP_ID, campPartsDates, campPartsLabel, getBatch, getCourse, getPlanPricing, parseCampParts } from "@/lib/courses";
 import { promoDiscount } from "@/lib/promo";
 import { checkPromo, SUBMIT_GRACE_MS } from "@/lib/promoCodes";
 import { FIELD_ORDER, fieldError, isValidReceiptUrl, type RegistrationInput } from "@/lib/registration";
@@ -84,6 +84,7 @@ export async function POST(request: Request) {
     parentName: str(body.parentName, 80).trim().replace(/\s+/g, " "),
     whatsapp: str(body.whatsapp, 30).trim(),
     email: str(body.email, 300).trim(),
+    campParts: str(body.campParts, 60),
   };
   const receiptUrl = str(body.receiptUrl, 500);
 
@@ -98,7 +99,9 @@ export async function POST(request: Request) {
   const now = new Date();
   const course = getCourse(input.courseId)!;
   const batch = getBatch(input.courseId, input.batchId)!;
-  const pricing = getPlanPricing(input.courseId, input.planId, now)!;
+  // Winter Camp: the fee is the sum of the chosen camp courses, worked out here from their names only.
+  const campParts = course.id === CAMP_ID ? parseCampParts(input.campParts) : [];
+  const pricing = getPlanPricing(input.courseId, input.planId, now, campParts)!;
 
   // A code that is no longer valid stops here, so the parent sees the real fee.
   const promoCode = str(body.promoCode, 40).trim();
@@ -109,9 +112,9 @@ export async function POST(request: Request) {
 
   const row = {
     course_id: course.id,
-    course_name: course.name,
+    course_name: campParts.length ? `${course.name}: ${campPartsLabel(campParts)}` : course.name,
     batch_id: batch.id,
-    batch_label: `${batch.label} · ${batch.time} · ${batch.days}`,
+    batch_label: campParts.length ? `${batch.label} · ${batch.time} · ${campPartsDates(campParts)}` : `${batch.label} · ${batch.time} · ${batch.days}`,
     plan_id: pricing.planId,
     fee_pkr: pricing.activeAmount - discount,
     pricing_tier: pricing.pricingTier,
@@ -121,6 +124,7 @@ export async function POST(request: Request) {
     whatsapp: input.whatsapp,
     email: input.email,
     receipt_url: receiptUrl,
+    ...(campParts.length ? { notes: `Camp courses: ${campParts.join(", ")} (${campParts.length} of 3)` } : {}),
     ...(promo?.ok ? { notes: `Promo ${promo.promo.code}: ${promo.promo.percent}% (Rs. ${discount}) off the first month (fee without code: Rs. ${pricing.activeAmount})` } : {}),
   };
 

@@ -1,7 +1,7 @@
 /* Registration rules shared by the enroll form (browser) and the
    /api/register endpoint (server), so both check exactly the same things. */
 import { SAFYA_CONFIG } from "./config";
-import { getBatch, getCourse, getPlanPricing, isRegistrationClosed } from "./courses";
+import { CAMP_ID, CAMP_MIN_PARTS, getBatch, getCourse, getPlanPricing, isRegistrationClosed, parseCampParts } from "./courses";
 
 export const NAME_RE = /^[\p{L}][\p{L}\s.'-]{1,59}$/u;
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -20,13 +20,19 @@ export type RegistrationInput = {
   parentName: string;
   whatsapp: string;
   email: string;
+  /** Winter Camp only: the chosen camp courses, as "scratch,python". */
+  campParts?: string;
 };
 
 /** Error message for one field, or "" when it is valid. */
 export function fieldError(name: FieldName, v: RegistrationInput): string {
   const c = getCourse(v.courseId);
   switch (name) {
-    case "courseId": return !c ? "Please select a course." : isRegistrationClosed(v.courseId) ? "Registration for this camp has closed. Please choose another course." : "";
+    case "courseId":
+      if (!c) return "Please select a course.";
+      if (isRegistrationClosed(v.courseId)) return "Registration for this camp has closed. Please choose another course.";
+      if (v.courseId === CAMP_ID && parseCampParts(v.campParts).length < CAMP_MIN_PARTS) return "Please choose at least two camp courses.";
+      return "";
     case "batchId": return getBatch(v.courseId, v.batchId) ? "" : "Please select your preferred class time.";
     case "paymentPlan": return getPlanPricing(v.courseId, v.planId) ? "" : "Please choose a payment plan.";
     case "studentName": {

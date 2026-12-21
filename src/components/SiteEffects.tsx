@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { SAFYA_CONFIG, waLink, WA_NUMBER } from "@/lib/config";
 import {
-  EARLY_BIRD_LABEL, formatPKR, getEarlyBirdDaysRemaining, getPlanPricing, isEarlyBirdActive,
+  EARLY_BIRD_LABEL, campFromPrice, formatPKR, getEarlyBirdDaysRemaining, getPlanPricing, isEarlyBirdActive,
 } from "@/lib/courses";
 
 export default function SiteEffects() {
@@ -67,6 +67,9 @@ export default function SiteEffects() {
       else if (daysLeft === 1) el.textContent = "Ends tomorrow · " + EARLY_BIRD_LABEL;
       else el.textContent = daysLeft + " days left · Ends " + EARLY_BIRD_LABEL;
     });
+
+    // "from Rs. ..." for the Winter Camp: the lowest fee of one camp course today.
+    $$("[data-camp-from]").forEach((el) => { el.textContent = formatPKR(campFromPrice(now)); });
 
     $$("[data-price-course]").forEach((el) => {
       const p = getPlanPricing(el.dataset.priceCourse || "", el.dataset.pricePlan || "monthly", now);

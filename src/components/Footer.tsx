@@ -37,6 +37,7 @@ export default function Footer() {
             <li><Link href="/courses/computer-basics">Computer Basics</Link></li>
             <li><Link href="/courses/game-dev-camp">Game Dev Winter Camp</Link></li>
             <li><Link href="/courses/game-creator">Roblox Game Development</Link></li>
+            <li><Link href="/courses/python">Python Programming</Link></li>
             <li><Link href="/courses/young-ai-creators">Young AI Creators</Link></li>
             <li><Link href="/courses/certified-game-developer">10-Month Certificate</Link></li>
             <li><Link href="/courses">All Courses</Link></li>

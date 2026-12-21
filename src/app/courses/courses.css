@@ -15,6 +15,7 @@
 /* ---------- First screen: five answers, one scene ---------- */
 .mk { --bg: #0B1440; --fg: #fff; --hot: #FFD43B; background: var(--bg); color: var(--fg); overflow: hidden; transition: background .35s var(--ease); }
 .mk.is-roblox { --bg: #5414B4; }
+.mk.is-python { --bg: #1D2A8C; }
 .mk.is-ai { --bg: #17D7A0; --fg: var(--ink); --hot: var(--ink); }
 .mk.is-scratch { --bg: #FF9A1F; --fg: var(--ink); --hot: var(--ink); }
 .mk.is-cb { --bg: #1D4FE0; }

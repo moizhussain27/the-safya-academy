@@ -25,10 +25,53 @@ const CAMP_LAST_CLASS = "2027-01-03";
 const CAMP_REGISTRATION_CLOSES = "2026-12-28"; // day one
 export const CAMP_ID = "game-dev-camp";
 
+/* The camp is sold course by course. A parent picks at least two of the three; all three is the full camp,
+   and only the full camp ends with the Game Expo, an award and a certificate. Fees follow the days:
+   2 + 2 + 3 days. Together they come to the full-camp fee, so there is one set of numbers only. */
+export type CampPartId = "scratch" | "python" | "roblox";
+export interface CampPart {
+  id: CampPartId;
+  name: string;
+  days: string;
+  dates: string;
+  shortDates: string;
+  dayCount: number;
+  hours: number;
+  regular: number;
+  earlyBird: number;
+}
+export const CAMP_PARTS: CampPart[] = [
+  { id: "scratch", name: "Scratch", days: "Days 1 and 2", dates: "28–29 December", shortDates: "28–29 Dec", dayCount: 2, hours: 4, regular: 3500, earlyBird: 2500 },
+  { id: "python", name: "Python", days: "Days 3 and 4", dates: "30–31 December", shortDates: "30–31 Dec", dayCount: 2, hours: 4, regular: 3500, earlyBird: 2500 },
+  { id: "roblox", name: "Roblox", days: "Days 5 to 7", dates: "1–3 January", shortDates: "1–3 Jan", dayCount: 3, hours: 6, regular: 5000, earlyBird: 3500 },
+];
+export const CAMP_MIN_PARTS = 2;
+const campSum = (k: "regular" | "earlyBird", ids?: CampPartId[]) => CAMP_PARTS.filter((p) => !ids || ids.includes(p.id)).reduce((n, p) => n + p[k], 0);
+
+/** The chosen camp courses, in camp order, from a "scratch,python" string or a list. Unknown names are dropped. */
+export function parseCampParts(v: unknown): CampPartId[] {
+  const list = Array.isArray(v) ? v : typeof v === "string" ? v.split(",") : [];
+  const asked = new Set(list.map((x) => String(x).trim().toLowerCase()));
+  return CAMP_PARTS.filter((p) => asked.has(p.id)).map((p) => p.id);
+}
+
+/** "Scratch + Python", or "Full camp: Scratch + Python + Roblox". */
+export function campPartsLabel(ids: CampPartId[]): string {
+  const names = CAMP_PARTS.filter((p) => ids.includes(p.id)).map((p) => p.name).join(" + ");
+  return ids.length === CAMP_PARTS.length ? `Full camp: ${names}` : names;
+}
+
+/** Class dates of the chosen camp courses: "28–29 Dec, 1–3 Jan". */
+export function campPartsDates(ids: CampPartId[]): string {
+  return ids.length === CAMP_PARTS.length ? CAMP_DATES_LABEL : CAMP_PARTS.filter((p) => ids.includes(p.id)).map((p) => p.shortDates).join(", ");
+}
+
 /* Roblox Game Development and Young AI Creators: first classes after the camp. */
 export const NEW_COURSES_START_LABEL = "11 January 2027";
 const NEW_COURSES_EARLY_BIRD_DEADLINE = "2027-01-08";
 export const NEW_COURSES_EARLY_BIRD_LABEL = "8 January 2027";
+/** Python Programming: Tuesday and Thursday, so its first class is the day after the others. */
+export const PYTHON_START_LABEL = "12 January 2027";
 
 /** Both courses of the 10-month roadmap, taken together: Scratch, then Roblox Game Development. */
 export const TEN_MONTHS_FEE = 55000;
@@ -203,7 +246,7 @@ export const COURSES: Record<string, Course> = {
     name: "Game Dev Camp",
     shortName: "Game Dev Camp",
     category: "Winter Camp",
-    tagline: "Start in Scratch, code in Python, finish with a Roblox game.",
+    tagline: "Start in Scratch, code in Python, finish with a Roblox game, with characters they design using AI.",
     duration: "7 Days",
     durationMonths: 1,
     startsOn: CAMP_DATES_LABEL,
@@ -233,9 +276,9 @@ export const COURSES: Record<string, Course> = {
       parentRequiredUnderAge: 16,
     },
     pricing: {
-      onetime: { id: "onetime", name: "One-Time Payment", shortName: "One-Time", regular: 12000, earlyBird: 8500, periodLabel: "/ full camp", description: "All 7 days, 14 hours of live classes" },
+      onetime: { id: "onetime", name: "One-Time Payment", shortName: "One-Time", regular: campSum("regular"), earlyBird: campSum("earlyBird"), periodLabel: "/ full camp", description: "All 7 days, 14 hours of live classes" },
     },
-    highlights: ["Scratch", "Python", "Roblox Studio", "Game Expo"],
+    highlights: ["Scratch", "Python", "Roblox Studio", "AI", "Game Expo"],
   },
 
   "game-creator": {
@@ -319,6 +362,45 @@ export const COURSES: Record<string, Course> = {
     highlights: ["Storytelling with AI", "Image generation", "Video generation", "Build an app with Antigravity"],
   },
 
+  python: {
+    id: "python",
+    code: "COURSE 05",
+    name: "Python Programming",
+    shortName: "Python Programming",
+    category: "Programming",
+    tagline: "Learn Python, a real programming language, from the first line of code to their own programs and game.",
+    duration: "4 Months",
+    durationMonths: 4,
+    startsOn: PYTHON_START_LABEL,
+    noCertificate: true,
+    earlyBirdDeadline: NEW_COURSES_EARLY_BIRD_DEADLINE,
+    earlyBirdLabel: NEW_COURSES_EARLY_BIRD_LABEL,
+    format: "Live Online Classes",
+    classDuration: "1 Hour",
+    classesPerWeek: 2,
+    ageGroup: "10–15 Years",
+    pagePath: "/courses/python",
+    schedule: {
+      days: "Tuesday & Thursday",
+      shortDays: "Tue & Thu",
+      activeDayIndices: [1, 3],
+      batchFieldLabel: "Class Time",
+      batches: [{ id: "tue-thu-630pm", label: "Evening", time: "6:30 PM – 7:30 PM", days: "Tuesday & Thursday", shortDays: "Tue & Thu", icon: "moon", startsOn: PYTHON_START_LABEL }],
+    },
+    enrollment: {
+      minAge: 10,
+      maxAge: 15,
+      agePlaceholder: "Enter student's age",
+      ageError: "Python Programming is designed for ages 10–15.",
+      parentAlwaysRequired: true,
+      parentRequiredUnderAge: 16,
+    },
+    pricing: {
+      monthly: { id: "monthly", name: "Monthly Plan", shortName: "Monthly", regular: 5000, earlyBird: 4000, periodLabel: "/ month", description: "Pay month by month across the 4-month course" },
+    },
+    highlights: ["Python", "Loops and lists", "Turtle graphics", "Their own 2D game"],
+  },
+
   "certified-game-developer": {
     id: "certified-game-developer",
     code: "10-MONTH PLAN",
@@ -362,7 +444,7 @@ export const COURSES: Record<string, Course> = {
   },
 };
 
-export const COURSE_ORDER = [CAMP_ID, "game-creator", "young-ai-creators", TEN_MONTHS_ID, "scratch", "computer-basics"];
+export const COURSE_ORDER = [CAMP_ID, "game-creator", "python", "young-ai-creators", TEN_MONTHS_ID, "scratch", "computer-basics"];
 
 /** YYYY-MM-DD in Asia/Karachi for the given Date. */
 export function getKarachiDateString(now: Date = new Date()): string {
@@ -399,6 +481,18 @@ export function getEarlyBirdDaysRemaining(now: Date = new Date(), courseId = "")
 export function isRegistrationClosed(courseId: string, now: Date = new Date()): boolean {
   const last = COURSES[courseId]?.registrationCloses;
   return !!last && getKarachiDateString(now) > last;
+}
+
+/** The lowest fee of one camp course right now: what "from Rs. ..." shows. */
+export function campFromPrice(now: Date = new Date()): number {
+  const k = isEarlyBirdActive(now, CAMP_ID) ? "earlyBird" : "regular";
+  return Math.min(...CAMP_PARTS.map((p) => p[k]));
+}
+
+/** Fee of one camp course right now. */
+export function campPartPrice(id: CampPartId, now: Date = new Date()): number {
+  const p = CAMP_PARTS.find((x) => x.id === id)!;
+  return isEarlyBirdActive(now, CAMP_ID) ? p.earlyBird : p.regular;
 }
 
 export function formatPKR(amount: number): string {
@@ -448,13 +542,20 @@ export interface PlanPricing {
   timezone: string;
 }
 
-/** Resolves the authoritative price for a course + plan at a given instant. */
-export function getPlanPricing(courseId: string, planId: string, now: Date = new Date()): PlanPricing | null {
+/** Resolves the authoritative price for a course + plan at a given instant.
+    `campParts`: the camp courses a parent chose; the camp fee is then the sum of those courses only. */
+export function getPlanPricing(courseId: string, planId: string, now: Date = new Date(), campParts?: CampPartId[]): PlanPricing | null {
   const course = getCourse(courseId);
   if (!course) return null;
   const normalizedPlan = String(planId || "").toLowerCase().replace(/[^a-z]/g, "") as PlanId;
-  const plan = course.pricing[normalizedPlan];
+  let plan = course.pricing[normalizedPlan];
   if (!plan) return null;
+  const some = courseId === CAMP_ID && campParts && campParts.length > 0 && campParts.length < CAMP_PARTS.length ? campParts : null;
+  if (some) {
+    const picked = CAMP_PARTS.filter((p) => some.includes(p.id));
+    const days = picked.reduce((n, p) => n + p.dayCount, 0);
+    plan = { ...plan, regular: campSum("regular", some), earlyBird: campSum("earlyBird", some), periodLabel: `/ ${some.length} course${some.length === 1 ? "" : "s"}`, description: `${days} days, ${picked.reduce((n, p) => n + p.hours, 0)} hours of live classes` };
+  }
 
   const earlyBird = plan.earlyBird < plan.regular && isEarlyBirdActive(now, course.id);
   const activeAmount = earlyBird ? plan.earlyBird : plan.regular;
@@ -480,7 +581,7 @@ export function getPlanPricing(courseId: string, planId: string, now: Date = new
     compareAt: plan.compareAt,
     courseTotal: plan.id === "monthly" ? activeAmount * course.durationMonths : activeAmount,
     courseMonths: course.durationMonths,
-    wholeLabel: course.wholeLabel ?? `full ${course.durationMonths}-month course`,
+    wholeLabel: some ? `${some.length} camp course${some.length === 1 ? "" : "s"}: ${campPartsLabel(some)}` : course.wholeLabel ?? `full ${course.durationMonths}-month course`,
     formattedActive: formatPKR(activeAmount),
     formattedRegular: formatPKR(plan.regular),
     formattedEarlyBird: formatPKR(plan.earlyBird),

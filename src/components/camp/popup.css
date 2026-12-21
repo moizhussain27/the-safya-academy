@@ -36,6 +36,7 @@
 .wp-names li:nth-child(3) { padding: 5px 17px; font-size: 1.35rem; }
 .wp-names li:nth-child(1) { padding: 3px 11px; font-size: .86rem; }
 .wp-names .is-on { background: var(--pop); color: #fff; }
+.wp-names .is-ai { background: #17D7A0; color: var(--ink); white-space: nowrap; }
 .wp-when { margin-top: 14px; font-size: 1rem; }
 .wp-when b { display: block; font-size: 1.1rem; }
 .wp-deal { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; margin-top: 18px; }

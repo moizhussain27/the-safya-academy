@@ -1,11 +1,11 @@
-/* Page copy for Roblox Game Development and Young AI Creators. Fees, ages, class times and
+/* Page copy for Roblox Game Development, Young AI Creators and Python Programming. Fees, ages, class times and
    deadlines live in courses.ts; nothing here repeats them. */
 
-export type CampId = "game-creator" | "young-ai-creators";
+export type CampId = "game-creator" | "python" | "young-ai-creators";
 
 export interface CampContent {
   id: CampId;
-  tone: "lava" | "mint";
+  tone: "lava" | "mint" | "space";
   /** Hero headline: plain part, then the highlighted part. */
   title: [string, string];
   lead: string;
@@ -35,6 +35,27 @@ export const CAMPS: Record<CampId, CampContent> = {
       { q: "Do we pay for six months at once?", a: "No. You pay each month." },
       { q: "Can we join from a phone?", a: "No. Roblox Studio needs a Windows or Mac computer." },
       { q: "Do we have to buy Robux?", a: "No. Nothing in this course needs Robux or any in-game purchase." },
+    ],
+  },
+  python: {
+    id: "python",
+    tone: "space",
+    title: ["Python", "Programming"],
+    lead: "Your child learns Python, the programming language behind websites, apps, data and AI. They write real code from the first class, learn to solve problems step by step, and build programs and a game of their own.",
+    card: "Four months of Python: variables, conditions, loops, lists and functions, drawing with code, then programs and a game of their own.",
+    needs: [
+      { title: "A Windows or Mac computer", text: "Code is typed and run on a computer or laptop. Phones and tablets will not work for this course." },
+      { title: "Internet and a headset", text: "Classes are live, so your child can ask the teacher when their code does not run." },
+      { title: "Typing and simple English", text: "Python is written in English words. Your child should be able to read simple instructions and type them." },
+    ],
+    faqs: [
+      { q: "My child has never coded. Is that a problem?", a: "No. The course starts from the very first line of code. Children who have done Scratch will recognise loops and conditions, but Scratch is not required." },
+      { q: "Why Python?", a: "It reads close to plain English, so children can focus on thinking like a programmer. It is one of the most widely used programming languages, in websites, apps, data and AI, so what they learn stays useful as they grow." },
+      { q: "What will my child have built by the end?", a: "Working Python programs every month: a quiz, a guessing game, rock, paper, scissors, Hangman, drawings made with code, and a 2D game in the final month." },
+      { q: "Which class time is it?", a: "Tuesday and Thursday, 6:30 PM to 7:30 PM, Pakistan time, from 12 January 2027. If this time does not work for you, ask us on WhatsApp." },
+      { q: "Do we pay for four months at once?", a: "No. You pay each month." },
+      { q: "Do we need to buy any software?", a: "No. Python and the tools used in class are free." },
+      { q: "Can we join from a phone or tablet?", a: "No. Your child needs a Windows or Mac computer or laptop." },
     ],
   },
   "young-ai-creators": {

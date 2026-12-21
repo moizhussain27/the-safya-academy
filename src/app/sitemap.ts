@@ -8,6 +8,7 @@ const PAGES: { path: string; priority: number }[] = [
   { path: "/courses/computer-basics", priority: 0.9 },
   { path: "/courses/game-dev-camp", priority: 0.9 },
   { path: "/courses/game-creator", priority: 0.9 },
+  { path: "/courses/python", priority: 0.9 },
   { path: "/courses/young-ai-creators", priority: 0.9 },
   { path: "/courses/certified-game-developer", priority: 0.7 },
   { path: "/enroll", priority: 0.8 },
