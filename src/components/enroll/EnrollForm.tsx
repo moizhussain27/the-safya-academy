@@ -31,6 +31,9 @@ const COURSE_THUMBS: Record<string, string> = {
   "certified-game-developer": "/assets/camp/ten-months-700.webp",
 };
 
+/** The course that is already chosen when a parent opens the form with no course in the link. */
+const DEFAULT_COURSE = "game-creator";
+
 /** The first class time is already picked; parents change it only if it does not suit them. */
 const firstBatch = (courseId: string) => getCourse(courseId)?.schedule.batches[0]?.id ?? "";
 
@@ -75,7 +78,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
   const receiptInputRef = useRef<HTMLInputElement>(null);
   const uploadIdRef = useRef(0);
 
-  const [courseId, setCourseId] = useState(lock ?? COURSE_ORDER[0]);
+  const [courseId, setCourseId] = useState(lock ?? DEFAULT_COURSE);
   /* A parent who came from a course page sees only that course, with a way to change it. */
   const [onlyPicked, setOnlyPicked] = useState(false);
   /* Winter Camp: the camp courses the parent chose (at least two). */
@@ -133,7 +136,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
     const qBatch = params.get("batch") || params.get("slot");
     const qPlan = params.get("plan");
     if (!lock && qCourse === TEN_MONTHS_ID) { window.location.replace(TEN_MONTHS_ENROLL); return; }
-    const c = lock ?? (qCourse && getCourse(qCourse) ? qCourse : COURSE_ORDER.find((id) => !isRegistrationClosed(id))!); // the first open course
+    const c = lock ?? (qCourse && getCourse(qCourse) ? qCourse : !isRegistrationClosed(DEFAULT_COURSE) ? DEFAULT_COURSE : COURSE_ORDER.find((id) => !isRegistrationClosed(id))!);
     setCourseId(c);
     setBatchId(firstBatch(c));
     if (!lock && qCourse === c) setOnlyPicked(true);

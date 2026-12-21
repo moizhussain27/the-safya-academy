@@ -23,8 +23,8 @@ export default function CourseFacts({ id }: { id: string }) {
           {c.schedule.batches.length > 1 ? null : <dd><small>Pakistan time</small></dd>}
         </div>
         <div className="fx-fee">
-          <dt>Monthly fee</dt>
-          <dd><CampPrice id={id} /> <s data-early-bird-only="" data-eb-course={id}><CampPrice id={id} part="regular" /></s> <small data-early-bird-only="" data-eb-course={id}>Early Bird fee</small></dd>
+          <dt>Fee</dt>
+          <dd><CampPrice id={id} /> <s data-early-bird-only="" data-eb-course={id}><CampPrice id={id} part="regular" /></s> <small>a month</small></dd>
         </div>
       </dl>
       <Link className="btn btn-lg" href={enrollHref(id)}>Enroll Now</Link>

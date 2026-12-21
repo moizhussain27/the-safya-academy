@@ -162,7 +162,7 @@ export default function CampPage({ id }: { id: CampId }) {
               <img className="cp-fee-art" src={isGame ? "/assets/camp/sheru-roblox-stand.webp" : isPy ? "/assets/camp/sheru-python-stand.webp" : "/assets/camp/robot.webp"} width={isGame ? 420 : isPy ? 339 : 603} height={isGame ? 620 : isPy ? 609 : 1000} alt="" loading="lazy" decoding="async" />
               <h2 id="cpFeeTitle">Monthly fee</h2>
               <p className="cp-fee-now"><CampPrice id={id} /> <s data-early-bird-only="" data-eb-course={id}><CampPrice id={id} part="regular" /></s></p>
-              <p data-early-bird-only="" data-eb-course={id}>Early Bird fee until {NEW_COURSES_EARLY_BIRD_LABEL}, 11:59 PM (PKT).</p>
+              <p data-early-bird-only="" data-eb-course={id}>Early Bird, until {NEW_COURSES_EARLY_BIRD_LABEL}, 11:59 PM (PKT).</p>
               <ul>
                 <li>2 live classes a week, 1 hour each</li>
                 {times.length > 1 ? null : <li>{times[0].days}, {times[0].time}</li>}
