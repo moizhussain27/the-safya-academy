@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-export type NavKey = "home" | "courses" | "about" | "contact" | "enroll";
+export type NavKey = "home" | "camp" | "courses" | "about" | "contact" | "enroll";
 
 export interface HeaderCta {
   label: string;
@@ -13,6 +13,7 @@ export interface HeaderCta {
 
 const NAV: { key: NavKey; label: string; href: string }[] = [
   { key: "home", label: "Home", href: "/" },
+  { key: "camp", label: "Winter Camp", href: "/courses/game-dev-camp" },
   { key: "courses", label: "Our Courses", href: "/courses" },
   { key: "about", label: "About Us", href: "/about" },
   { key: "contact", label: "Contact", href: "/contact" },
@@ -34,17 +35,24 @@ export default function Header({
   useEffect(() => {
     /* Hide the navbar while scrolling down, bring it back on any scroll up. */
     let lastY = window.scrollY;
+    let jumpUntil = 0;
+    const onJump = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.("a");
+      if (a && a.hash && a.pathname === location.pathname && a.closest(".hm")) jumpUntil = Date.now() + 1500;
+    };
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 8);
-      if (y < 120) setHidden(false);
+      if (Date.now() < jumpUntil) setHidden(y >= 120);
+      else if (y < 120) setHidden(false);
       else if (y > lastY + 6) setHidden(true);
       else if (y < lastY - 6) setHidden(false);
       if (Math.abs(y - lastY) > 6) lastY = y;
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    document.addEventListener("click", onJump);
+    return () => { window.removeEventListener("scroll", onScroll); document.removeEventListener("click", onJump); };
   }, []);
 
   useEffect(() => {
@@ -83,7 +91,7 @@ export default function Header({
               <li key={item.key}>
                 <Link
                   href={item.href}
-                  className={active === item.key ? "active" : undefined}
+                  className={[active === item.key && "active", item.key === "camp" && "is-camp"].filter(Boolean).join(" ") || undefined}
                   aria-current={active === item.key ? "page" : undefined}
                   onClick={() => setOpen(false)}
                 >

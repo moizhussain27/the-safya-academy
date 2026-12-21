@@ -2,10 +2,13 @@
    themselves live in promoCodes.ts, which only the server imports. */
 
 /** The promo box on the enrollment page is hidden after this moment. */
-export const PROMO_ENDS_AT = "2026-12-19T23:59:59+05:00";
+export const PROMO_ENDS_AT = "2026-12-20T23:59:59+05:00";
 
 /** The advertised code, shown on the enrollment page until PROMO_ENDS_AT. */
 export const PUBLIC_PROMO = { code: "7KSTRONG", percent: 70 };
+
+/** "today" or "tomorrow" in Pakistan time: the offer ends at the end of a day. */
+export const promoEndDay = (msLeft: number) => (msLeft >= 86_400_000 ? "tomorrow" : "today");
 
 export const isPromoLive = (now = Date.now()) => now <= Date.parse(PROMO_ENDS_AT);
 

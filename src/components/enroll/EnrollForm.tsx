@@ -15,7 +15,7 @@ import EbTicket from "./EbTicket";
 import PromoTicket from "@/components/PromoTicket";
 import SeatsSticker from "@/components/SeatsSticker";
 import {
-  formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, SEATS_LEFT, type PlanId,
+  CAMP_ID, COURSE_ORDER, TEN_MONTHS_ID, formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, isRegistrationClosed, SEATS_LEFT, type PlanId,
 } from "@/lib/courses";
 import { promoDiscount, PROMO_ENDS_AT, PUBLIC_PROMO, type AppliedPromo } from "@/lib/promo";
 import { useEarlyBird } from "@/lib/useEarlyBird";
@@ -24,7 +24,14 @@ import { FIELD_ORDER as ORDER, fieldError, type FieldName, type TextField } from
 const COURSE_THUMBS: Record<string, string> = {
   scratch: "/assets/home/course-scratch-2k-700.webp",
   "computer-basics": "/assets/home/course-computer-basics-2k-700.webp",
+  "game-dev-camp": "/assets/camp/game-dev-camp-700.webp",
+  "game-creator": "/assets/camp/game-creator-700.webp",
+  "young-ai-creators": "/assets/camp/young-ai-creators-700.webp",
+  "certified-game-developer": "/assets/camp/ten-months-700.webp",
 };
+
+/** The first class time is already picked; parents change it only if it does not suit them. */
+const firstBatch = (courseId: string) => getCourse(courseId)?.schedule.batches[0]?.id ?? "";
 
 /** "3:00 PM – 4:00 PM" -> "3:00 – 4:00 PM" when both ends share AM/PM. */
 function shortTime(t: string) {
@@ -56,16 +63,20 @@ function copyText(text: string): Promise<void> {
   });
 }
 
-export default function EnrollForm() {
+/** The 10-month plan has its own premium enrollment page. */
+export const TEN_MONTHS_ENROLL = "/enroll/certified-game-developer";
+
+/** `lock`: one course only, with no course choice and no page hero (the premium page brings its own). */
+export default function EnrollForm({ lock }: { lock?: string } = {}) {
   const { now } = useEarlyBird();
   const formRef = useRef<HTMLFormElement>(null);
   const router = useRouter();
   const receiptInputRef = useRef<HTMLInputElement>(null);
   const uploadIdRef = useRef(0);
 
-  const [courseId, setCourseId] = useState("scratch");
+  const [courseId, setCourseId] = useState(lock ?? COURSE_ORDER[0]);
   const [batchId, setBatchId] = useState("");
-  const [planId, setPlanId] = useState<PlanId>("monthly");
+  const [chosenPlan, setPlanId] = useState<PlanId>("monthly");
   const [values, setValues] = useState<Record<TextField, string>>({ studentName: "", studentAge: "", parentName: "", whatsapp: "", email: "" });
   const [errors, setErrors] = useState<Partial<Record<FieldName, string>>>({});
   const [receipt, setReceipt] = useState<Receipt>({ status: "idle", message: "", url: "", hasFile: false });
@@ -116,8 +127,10 @@ export default function EnrollForm() {
     const qCourse = params.get("course");
     const qBatch = params.get("batch") || params.get("slot");
     const qPlan = params.get("plan");
-    const c = qCourse && getCourse(qCourse) ? qCourse : "scratch";
+    if (!lock && qCourse === TEN_MONTHS_ID) { window.location.replace(TEN_MONTHS_ENROLL); return; }
+    const c = lock ?? (qCourse && getCourse(qCourse) ? qCourse : COURSE_ORDER.find((id) => !isRegistrationClosed(id))!); // the first open course
     setCourseId(c);
+    setBatchId(firstBatch(c));
     if (qBatch) {
       const b = getBatch(c, qBatch);
       if (b) setBatchId(b.id);
@@ -131,6 +144,8 @@ export default function EnrollForm() {
   }, []);
 
   const course = getCourse(courseId)!;
+  // Some courses have one plan only; the parent's choice comes back on the others.
+  const planId: PlanId = course.pricing[chosenPlan] ? chosenPlan : course.pricing.monthly ? "monthly" : "onetime";
   const batch = getBatch(courseId, batchId);
   const pricingNow = now ?? new Date("2026-12-01T12:00:00+05:00");
   const pricing = getPlanPricing(courseId, planId, pricingNow);
@@ -140,7 +155,7 @@ export default function EnrollForm() {
   const dueNow = pricing ? formatPKR(pricing.activeAmount - (promo?.amount ?? 0)) : "—";
   const promoLive = now !== null && !promoEnded && now.getTime() <= Date.parse(PROMO_ENDS_AT);
   const monthlyPrice = getPlanPricing(courseId, "monthly", pricingNow);
-  const promoOpen = !!applied || !!promoError || (now !== null && now.getTime() <= Date.parse(PROMO_ENDS_AT));
+  const promoOpen = !!monthlyPrice && (!!applied || !!promoError || (now !== null && now.getTime() <= Date.parse(PROMO_ENDS_AT)));
 
   /* ---------- Validation (shared with the /api/register endpoint) ---------- */
   const validate = useCallback(
@@ -154,9 +169,9 @@ export default function EnrollForm() {
   /* ---------- Choice handlers ---------- */
   function onCourseChange(id: string) {
     setCourseId(id);
-    setBatchId(""); // Never carry over another course's batch
+    setBatchId(firstBatch(id)); // Never carry over another course's batch
     setErrors((e) => {
-      const next = { ...e, courseId: getCourse(id) ? "" : "Please select a course.", batchId: "" };
+      const next = { ...e, courseId: validate("courseId", values, id), batchId: "" };
       if (values.studentAge.trim()) next.studentAge = validate("studentAge", values, id);
       if (e.parentName) next.parentName = validate("parentName", values, id);
       return next;
@@ -449,10 +464,10 @@ export default function EnrollForm() {
   const payLine = pricing
     ? pricing.planId === "monthly"
       ? `${pricing.courseMonths} monthly payments · ${formatPKR(pricing.courseTotal - (promo?.amount ?? 0))} in total`
-      : `One payment for the full ${pricing.courseMonths}-month course`
+      : `One payment for the ${pricing.wholeLabel}`
     : "";
 
-  const courses = useMemo(() => getAllCourses(), []);
+  const courses = useMemo(() => getAllCourses().filter((c) => c.id !== TEN_MONTHS_ID), []);
 
   const err = (name: FieldName) => (
     <p className="err" id={`${name}-err`} aria-live="polite">{errors[name] || ""}</p>
@@ -478,7 +493,7 @@ export default function EnrollForm() {
   return (
     <>
       {/* ---------- Hero with the 3D Early Bird ticket ---------- */}
-      <section className="er-hero" aria-labelledby="enrollTitle">
+      {lock ? null : <section className="er-hero" aria-labelledby="enrollTitle">
         <div className="container er-hero-grid">
           <div className="er-hero-copy">
             <nav className="breadcrumb" aria-label="Breadcrumb">
@@ -496,10 +511,10 @@ export default function EnrollForm() {
               onApply={() => void claimPromo()} onEnd={() => setPromoEnded(true)}
             />
           ) : ebActive ? (
-            <EbTicket saving={pricing!.savingsFromEarlyBird} perMonth={pricing!.planId === "monthly"} total={ebTotal} courseName={course.shortName || course.name} />
+            <EbTicket saving={pricing!.savingsFromEarlyBird} perMonth={pricing!.planId === "monthly"} total={ebTotal} whole={course.wholeLabel ?? `full ${course.shortName} course`} deadlineDate={pricing!.deadlineDate} deadlineLabel={pricing!.deadlineLabel} />
           ) : null}
         </div>
-      </section>
+      </section>}
 
       <section className="er-main" id="enroll" aria-label="Registration form">
         <div className="container er-grid">
@@ -520,13 +535,19 @@ export default function EnrollForm() {
             <form id="enrollForm" ref={formRef} noValidate onSubmit={onSubmit}>
               {/* ===== Step 1: course, time, plan ===== */}
               <div className="er-step" hidden={step !== 1}>
-                <fieldset className={`er-group${errors.courseId ? " invalid" : ""}`} aria-describedby="courseId-err">
+                {lock ? (
+                  <div className="er-locked">
+                    <p className="er-locked-tag">Premium · 10-month program</p>
+                    <b>Certified Game Developer: Scratch + Roblox</b>
+                    <small>{course.ageGroup} · {course.duration} · starts {course.startsOn}</small>
+                  </div>
+                ) : <fieldset className={`er-group${errors.courseId ? " invalid" : ""}`} aria-describedby="courseId-err">
                   <legend>Choose a course</legend>
                   <div className="er-courses" id="courseChoices">
                     {courses.map((c) => {
-                      const from = getPlanPricing(c.id, "monthly", pricingNow);
+                      const from = getPlanPricing(c.id, c.pricing.monthly ? "monthly" : "onetime", pricingNow);
                       return (
-                        <label className="er-course" key={c.id}>
+                        <label className={`er-course${c.id === CAMP_ID || from?.compareAt ? " is-wide" : ""}`} key={c.id}>
                           <input type="radio" name="courseId" value={c.id} checked={courseId === c.id} onChange={() => onCourseChange(c.id)} required />
                           <span className="er-course-card">
                             <span className="er-course-img">
@@ -538,9 +559,15 @@ export default function EnrollForm() {
                               <small>{c.ageGroup} · {c.duration} · {c.schedule.shortDays}</small>
                               {from ? (
                                 <span className="er-course-price">
-                                  <strong>{from.formattedActive}</strong><em>/ month</em>
-                                  {from.isEarlyBird && from.regularAmount > from.activeAmount ? <s>{from.formattedRegular}</s> : null}
+                                  <strong>{from.formattedActive}</strong>{from.compareAt ? <s>{formatPKR(from.compareAt)}</s> : <em>{from.periodLabel}</em>}
+                                  {from.compareAt ? null : from.isEarlyBird ? <s>{from.formattedRegular}</s> : null}
                                 </span>
+                              ) : null}
+                              {from?.compareAt ? (
+                                <>
+                                  <span className="er-course-save">You save {formatPKR(from.compareAt - from.activeAmount)}</span>
+                                  <small>Paid once. That is {formatPKR(from.activeAmount / c.durationMonths)} a month.</small>
+                                </>
                               ) : null}
                             </span>
                             {check}
@@ -550,11 +577,11 @@ export default function EnrollForm() {
                     })}
                   </div>
                   {err("courseId")}
-                </fieldset>
+                </fieldset>}
 
                 <fieldset className={`er-group${errors.batchId ? " invalid" : ""}`} aria-describedby="batchId-err">
-                  <legend id="batchLegend">Pick a class time</legend>
-                  <p className="er-hint">Classes on <b>{course.schedule.days}</b> · Pakistan time</p>
+                  <legend id="batchLegend">{course.schedule.batches.length > 1 ? "Pick a class time" : "Class time"}</legend>
+                  <p className="er-hint">Classes on <b>{course.schedule.days}</b>{course.startsOn && !course.schedule.batches[0].startsOn ? <>, {course.lastClass ? "" : "from "}{course.startsOn}</> : null} · Pakistan time</p>
                   <div className="er-slots" id="batchChoices">
                     {course.schedule.batches.map((b) => (
                       <label className="er-slot" key={b.id}>
@@ -564,16 +591,18 @@ export default function EnrollForm() {
                         />
                         <span className="er-slot-card">
                           <span className={`slot-ico ${b.icon}`} aria-hidden="true" />
-                          <span className="er-slot-copy"><b>{shortTime(b.time)}</b><small>{b.icon === "moon" ? "Evening class" : "Afternoon class"}</small></span>
+                          <span className="er-slot-copy"><b>{shortTime(b.time)}</b><small>{b.startsOn ? `${b.days}, from ${b.startsOn}` : b.icon === "moon" ? "Evening class" : "Afternoon class"}</small></span>
                           {check}
                         </span>
                       </label>
                     ))}
                   </div>
+                  {course.schedule.note ? <p className="er-hint er-note">{course.schedule.note}</p> : null}
                   {err("batchId")}
                 </fieldset>
 
-                <fieldset className={`er-group${errors.paymentPlan ? " invalid" : ""}`} aria-describedby="paymentPlan-err">
+                {/* Asked only when there really are two ways to pay. */}
+                {course.pricing.monthly && course.pricing.onetime ? <fieldset className={`er-group${errors.paymentPlan ? " invalid" : ""}`} aria-describedby="paymentPlan-err">
                   <legend>How would you like to pay?</legend>
                   <div className="er-plans" id="planChoices">
                     {(["monthly", "onetime"] as PlanId[]).map((pid) => {
@@ -592,7 +621,7 @@ export default function EnrollForm() {
                               <strong>{p.formattedActive}</strong><em>{p.periodLabel}</em>
                             </span>
                             {p.isEarlyBird && p.regularAmount > p.activeAmount ? <s>{p.formattedRegular}</s> : null}
-                            <small>{pid === "monthly" ? `${p.courseMonths} payments · ${formatPKR(p.courseTotal)} total` : `Whole ${p.courseMonths}-month course`}</small>
+                            <small>{pid === "monthly" ? `${p.courseMonths} payments · ${formatPKR(p.courseTotal)} total` : `Covers the ${p.wholeLabel}`}</small>
                             {check}
                           </span>
                         </label>
@@ -600,7 +629,7 @@ export default function EnrollForm() {
                     })}
                   </div>
                   {err("paymentPlan")}
-                </fieldset>
+                </fieldset> : null}
               </div>
 
               {/* ===== Step 2: student & parent ===== */}
@@ -611,7 +640,7 @@ export default function EnrollForm() {
                   <div className="field">
                     <label htmlFor="studentName">Student name</label>
                     <input {...textProps("studentName")} type="text" autoComplete="off" placeholder="Enter student&apos;s name" required minLength={2} maxLength={60} />
-                    <small className="er-field-hint">This name will appear on the course certificate.</small>
+                    {course.noCertificate ? null : <small className="er-field-hint">This name will appear on the course certificate.</small>}
                     {err("studentName")}
                   </div>
                   <div className="field field-age">
@@ -684,11 +713,11 @@ export default function EnrollForm() {
                   <div className="er-pay-due">
                     <div>
                       <h2 id="easypaisaHeading">Amount due now</h2>
-                      <p className="er-pay-amount">{dueNow}{promo && pricing ? <s>{pricing.formattedActive}</s> : null}</p>
+                      <p className="er-pay-amount">{dueNow}{promo && pricing ? <s>{pricing.formattedActive}</s> : pricing?.compareAt ? <s>{formatPKR(pricing.compareAt)}</s> : null}</p>
                       <p className="er-pay-for">
                         {pricing?.planId === "monthly"
                           ? `Month 1 of ${pricing.courseMonths} · Monthly plan`
-                          : pricing ? `Full ${pricing.courseMonths}-month course · One-time payment` : ""}
+                          : pricing ? `${pricing.wholeLabel[0].toUpperCase()}${pricing.wholeLabel.slice(1)} · One-time payment` : ""}
                       </p>
                     </div>
                     {pricing?.isEarlyBird && <span className="er-pay-eb">Early Bird price applied</span>}
@@ -801,7 +830,7 @@ export default function EnrollForm() {
               </div>
             </div>
             <dl className="er-receipt-rows">
-              <div><dt>Class time</dt><dd id="sumBatch">{batch ? `${course.schedule.shortDays} · ${batch.time}` : <em>Not chosen yet</em>}</dd></div>
+              <div><dt>Class time</dt><dd id="sumBatch">{batch ? `${batch.shortDays} · ${batch.time}` : <em>Not chosen yet</em>}</dd></div>
               <div><dt>Plan</dt><dd id="sumPlan">{pricing ? pricing.planName : <em>Not chosen yet</em>}</dd></div>
               {values.studentName.trim() ? <div><dt>Student</dt><dd>{values.studentName.trim()}</dd></div> : null}
             </dl>
@@ -810,6 +839,12 @@ export default function EnrollForm() {
                 <>
                   <div><span>Regular fee</span><s>{pricing!.formattedRegular}</s></div>
                   <div className="er-receipt-eb"><span>Early Bird discount</span><b>− {formatPKR(pricing!.savingsFromEarlyBird)}</b></div>
+                </>
+              ) : null}
+              {pricing?.compareAt ? (
+                <>
+                  <div><span>Both courses separately</span><s>{formatPKR(pricing.compareAt)}</s></div>
+                  <div className="er-receipt-eb"><span>You save</span><b>− {formatPKR(pricing.compareAt - pricing.activeAmount)}</b></div>
                 </>
               ) : null}
               {promo && pricing ? (
@@ -832,7 +867,7 @@ export default function EnrollForm() {
       {/* ---------- Phone: price + next step always in reach ---------- */}
       <div className={`er-mbar${barOn ? " is-on" : ""}`} role="region" aria-label="Fee and next step">
         <div className="er-mbar-price">
-          <small>{ebActive ? <s>{pricing!.formattedRegular}</s> : "You pay"}</small>
+          <small>{ebActive ? <s>{pricing!.formattedRegular}</s> : pricing?.compareAt ? <s>{formatPKR(pricing.compareAt)}</s> : "You pay"}</small>
           <b>{dueNow}<em>{pricing?.planId === "monthly" ? (promo ? " first month" : " /mo") : ""}</em></b>
         </div>
         <button type="button" className={`btn ${step === 3 ? "btn-accent" : "btn-primary"}`} onClick={goNext} disabled={submitting}>

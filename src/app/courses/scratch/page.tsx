@@ -8,6 +8,7 @@ import Roadmap from "@/components/scratch/Roadmap";
 import ProjectShowcase from "@/components/scratch/ProjectShowcase";
 import LiveClasses from "@/components/scratch/LiveClasses";
 import Confidence from "@/components/scratch/Confidence";
+import CertTeaser from "@/components/home/CertTeaser";
 import Certification from "@/components/scratch/Certification";
 import StickyRegister from "@/components/scratch/StickyRegister";
 import MotionRoot from "@/components/scratch/MotionRoot";
@@ -164,6 +165,7 @@ export default function ScratchCoursePage() {
         <LiveClasses />
         <Confidence />
         <Certification />
+        <CertTeaser />
 
         {/* ============ MID-PAGE REGISTRATION CTA ============ */}
         <section className="sx-mid-cta" aria-labelledby="midCtaTitle">
