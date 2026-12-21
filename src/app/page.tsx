@@ -17,7 +17,7 @@ import "./home.css";
 
 export const metadata: Metadata = pageMeta(
   "/",
-  "The Safya Academy | Live Online Scratch, Roblox, Python, AI & Computer Classes",
+  "The Safya Academy",
   "Live online classes in Scratch, Python, Roblox game making, AI and Computer Basics. Students learn with a live teacher and build real projects.",
   "The Safya Academy | Live Scratch, Roblox, AI & Computer Classes",
 );
