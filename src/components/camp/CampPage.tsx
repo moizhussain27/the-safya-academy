@@ -193,9 +193,6 @@ export default function CampPage({ id }: { id: CampId }) {
                 </details>
               ))}
             </div>
-            {isGame || isPy ? null : <p className="wc-legal">ChatGPT, Claude, Gemini and Antigravity are names of their own companies. This course is run by The Safya Academy and is not affiliated with them.</p>}
-            {isPy ? <p className="wc-legal">Python is a trademark of the Python Software Foundation. This course is run by The Safya Academy and is not affiliated with it.</p> : null}
-            {isGame ? <p className="wc-legal">Roblox and Roblox Studio are trademarks of Roblox Corporation. This course is run by The Safya Academy and is not affiliated with Roblox.</p> : null}
           </div>
         </section>
 

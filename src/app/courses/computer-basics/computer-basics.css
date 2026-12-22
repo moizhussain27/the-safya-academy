@@ -139,4 +139,3 @@
 .cbm-logo svg { width: 24px; height: 24px; }
 .cbm-logo.is-kb svg { color: var(--c); }
 .cbm:hover .cbm-logo { transform: rotate(-6deg) scale(1.06); }
-.cbm-tm { max-width: 760px; margin: 22px auto 0; text-align: center; font-size: .8rem; color: var(--muted); line-height: 1.5; }

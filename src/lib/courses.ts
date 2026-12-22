@@ -129,8 +129,6 @@ export interface Course {
   /** Last day a new student can still start with the class (YYYY-MM-DD): the first class of the last batch.
       The site stops suggesting the course after it. Without one, the course has no fixed start date. */
   joinBy?: string;
-  /** No certificate has been promised for this course. */
-  noCertificate?: boolean;
   /** Last class of a camp (YYYY-MM-DD). */
   lastClass?: string;
   /** Last day to register (YYYY-MM-DD). */
@@ -243,8 +241,8 @@ export const COURSES: Record<string, Course> = {
       parentRequiredUnderAge: 16,
     },
     pricing: {
-      monthly: { id: "monthly", name: "Monthly Plan", shortName: "Monthly", regular: 3500, earlyBird: 3000, periodLabel: "/ month", description: "Pay month by month across the 2-month course" },
-      onetime: { id: "onetime", name: "One-Time Payment Plan", shortName: "One-Time", regular: 6000, earlyBird: 5500, periodLabel: "/ 2 months", description: "Complete 2-month package paid upfront" },
+      monthly: { id: "monthly", name: "Monthly Plan", shortName: "Monthly", regular: 3000, earlyBird: 3000, periodLabel: "/ month", description: "Pay month by month across the 2-month course" },
+      onetime: { id: "onetime", name: "One-Time Payment Plan", shortName: "One-Time", regular: 6000, earlyBird: 6000, periodLabel: "/ 2 months", description: "Complete 2-month package paid upfront" },
     },
     highlights: [
       "English typing speed & accuracy",
@@ -307,7 +305,6 @@ export const COURSES: Record<string, Course> = {
     durationMonths: 6,
     startsOn: NEW_COURSES_START_LABEL,
     joinBy: "2027-01-16",
-    noCertificate: true,
     earlyBirdDeadline: NEW_COURSES_EARLY_BIRD_DEADLINE,
     earlyBirdLabel: NEW_COURSES_EARLY_BIRD_LABEL,
     format: "Live Online Classes",
@@ -350,7 +347,6 @@ export const COURSES: Record<string, Course> = {
     durationMonths: 4,
     startsOn: NEW_COURSES_START_LABEL,
     joinBy: "2027-01-11",
-    noCertificate: true,
     earlyBirdDeadline: NEW_COURSES_EARLY_BIRD_DEADLINE,
     earlyBirdLabel: NEW_COURSES_EARLY_BIRD_LABEL,
     format: "Live Online Classes",
@@ -390,7 +386,6 @@ export const COURSES: Record<string, Course> = {
     durationMonths: 4,
     startsOn: PYTHON_START_LABEL,
     joinBy: "2027-01-12",
-    noCertificate: true,
     earlyBirdDeadline: NEW_COURSES_EARLY_BIRD_DEADLINE,
     earlyBirdLabel: NEW_COURSES_EARLY_BIRD_LABEL,
     format: "Live Online Classes",
