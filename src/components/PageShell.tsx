@@ -20,7 +20,7 @@ export default function PageShell({
       A page without a bar of its own shows the Winter Camp. */
   ebCourse?: string;
   waText?: string;
-  /** The 10-month plan above the footer; off on its own pages. */
+  /** The 10-month plan above the footer; off on its own pages and on the course pages. */
   certBand?: boolean;
   children: React.ReactNode;
 }) {

@@ -7,7 +7,7 @@ import "./certband.css";
 const SEPARATE = COURSES.scratch.pricing.onetime!.regular + COURSES["game-creator"].pricing.monthly!.regular * COURSES["game-creator"].durationMonths;
 const rs = (n: number) => `Rs. ${n.toLocaleString("en-PK")}`;
 
-/** Above the footer on every page: the 10-month plan and its title. */
+/** Above the footer, except on the course pages: the 10-month plan and its title. */
 export default function CertBand() {
   const plan = COURSES[TEN_MONTHS_ID];
   return (

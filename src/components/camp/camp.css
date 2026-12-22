@@ -145,7 +145,7 @@
 .cp-end .container { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 30px; }
 .cp-end h2 { max-width: 9em; font-size: clamp(2.7rem, 7vw, 6.4rem); line-height: .88; letter-spacing: -.06em; color: inherit; }
 .cp-end .container > div { padding-block: clamp(64px, 8vw, 120px); }
-body:has(.cp-end) .site-footer, body:has(.jn) .site-footer { margin-top: 0; }
+body:has(.cp-end) .site-footer, body:has(.jn) .site-footer, body:has(.cp.gd) .site-footer { margin-top: 0; }
 body:has(.sx-sticky-cta.is-visible) .wpl { visibility: hidden; }
 .cp-end img { align-self: end; width: auto; height: clamp(360px, 38vw, 560px); margin-bottom: -30px; }
 
