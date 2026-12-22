@@ -61,7 +61,7 @@ const M: Module[] = [
     detail: "Builds first complete 2D games with a goal, obstacles and win or lose rules.",
     learn: ["Giving a game a goal", "Obstacles and moving hazards", "Win and lose rules with if blocks", "Stopping and restarting a game"],
     build: "A complete mini game with a goal and obstacles",
-    blocks: [{ cat: "events", text: "when right arrow pressed", hat: true }, { cat: "motion", text: "move 10 steps" }, { cat: "sensing", text: "if touching Crate?" }, { cat: "control", text: "stop all" }],
+    blocks: [{ cat: "events", text: "when right arrow pressed", hat: true }, { cat: "motion", text: "move 10 steps" }, { cat: "sensing", text: "if touching Flag?" }, { cat: "looks", text: "say You win!" }],
   },
   {
     n: 5, title: "Score, Sound & Level Up", topic: "Adding scores, sounds and game levels", icon: "i-star", anim: "score",

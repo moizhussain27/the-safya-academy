@@ -195,8 +195,8 @@ html { scroll-padding-top: calc(var(--header-h) + 72px); }
 .sx-m-costume .c-a { animation: sxCostA 1s steps(1) infinite; }
 .sx-m-costume .c-b { animation: sxCostB 1s steps(1) infinite; }
 .sx-mini-hop .sx-m-actor { animation: sxHop 1.2s cubic-bezier(.3,.7,.4,1) infinite; }
-.sx-mini-walk .sx-m-actor { animation: sxWalk 4s linear infinite; }
-.sx-mini-walk .sx-m-crate { animation: sxCrate 4s linear infinite; }
+.sx-mini-walk .sx-m-actor { animation: sxWalkJump 4.4s linear infinite; }
+.sx-mini-walk .sx-m-win { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: sxWin 4.4s ease-out infinite; }
 .sx-mini-glide .sx-m-actor { animation: sxGlide 3.2s var(--ease) infinite alternate; }
 .sx-mini-levels .sx-m-actor { animation: sxLevels 3.6s ease-in-out infinite; }
 .sx-mini-levels .sx-m-level, .sx-mini-levels .sx-m-level-t { animation: sxBlink 3.6s steps(1) infinite; }
@@ -214,7 +214,20 @@ html { scroll-padding-top: calc(var(--header-h) + 72px); }
 @keyframes sxCostB { 0% { opacity: 0; } 50% { opacity: 1; } }
 @keyframes sxHop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-60px); } 70% { transform: translateY(0); } 78% { transform: translateY(-6px); } }
 @keyframes sxWalk { from { transform: translateX(-60px); } to { transform: translateX(300px); } }
-@keyframes sxCrate { from { transform: translateX(330px); } to { transform: translateX(-40px); } }
+/* Walk to the crate, jump clear over it (the cat is above the crate's top while they overlap), land, reach the flag. */
+@keyframes sxWalkJump {
+  0% { transform: translate(-10px, 0); opacity: 0; }
+  4% { transform: translate(0, 0); opacity: 1; }
+  16% { transform: translate(30px, 0); }
+  21% { transform: translate(65px, -48px); }
+  26% { transform: translate(100px, -64px); }
+  31% { transform: translate(135px, -48px); }
+  36% { transform: translate(170px, 0); }
+  46% { transform: translate(206px, 0); }
+  90% { transform: translate(206px, 0); opacity: 1; }
+  97%, 100% { transform: translate(206px, 0); opacity: 0; }
+}
+@keyframes sxWin { 0%, 46% { opacity: 0; transform: scale(.6); } 52%, 90% { opacity: 1; transform: scale(1); } 97%, 100% { opacity: 0; transform: scale(1); } }
 @keyframes sxGlide { from { transform: translate(0, 0) scale(1); } to { transform: translate(190px, -40px); } }
 @keyframes sxLevels { 0% { transform: translate(0, 0); } 30% { transform: translate(150px, 0); } 45% { transform: translate(170px, -34px); } 70% { transform: translate(220px, -58px); } 100% { transform: translate(220px, -58px); } }
 @keyframes sxBlink { 0%, 60% { opacity: 0; } 61%, 100% { opacity: 1; } }

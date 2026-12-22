@@ -2,19 +2,18 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
-import HeroVisual from "@/components/scratch/HeroVisual";
 import SectionNav from "@/components/scratch/SectionNav";
 import Roadmap from "@/components/scratch/Roadmap";
 import ProjectShowcase from "@/components/scratch/ProjectShowcase";
-import LiveClasses from "@/components/scratch/LiveClasses";
-import Confidence from "@/components/scratch/Confidence";
 import CertTeaser from "@/components/home/CertTeaser";
-import Certification from "@/components/scratch/Certification";
 import StickyRegister from "@/components/scratch/StickyRegister";
 import MotionRoot from "@/components/scratch/MotionRoot";
-import { PROJECT_RANGE } from "@/lib/scratchProgram";
+import { CERT_PASS_MARK, PROJECT_RANGE } from "@/lib/scratchProgram";
+import { SCRATCH_BATCH_START_LABEL } from "@/lib/courses";
 import { SAFYA_CONFIG, waLink } from "@/lib/config";
 import "./scratch.css";
+import "@/components/camp/camp.css";
+import "./scratch-page.css";
 
 export const metadata: Metadata = pageMeta(
   "/courses/scratch",
@@ -40,13 +39,6 @@ const jsonLd = {
   },
 };
 
-const WHY = [
-  { icon: "i-code", title: "Real programming ideas", text: "Loops, events, variables and conditions, the same ideas professional programmers use." },
-  { icon: "i-bulb", title: "Logical thinking", text: "Planning step by step and thinking in “if this, then that”." },
-  { icon: "i-repeat", title: "Problem-solving", text: "Finding and fixing bugs builds patience and confidence." },
-  { icon: "i-sparkle", title: "Creativity", text: "Their own characters, sounds, stories and worlds." },
-];
-
 const FAQS = [
   {
     q: "Is Scratch suitable for complete beginners?",
@@ -67,222 +59,182 @@ const FAQS = [
   },
 ];
 
+const NAV = [
+  { id: "curriculum", label: "4-Month Plan" },
+  { id: "projects", label: "Projects" },
+  { id: "live-classes", label: "Live Classes" },
+  { id: "certificate", label: "Certificate" },
+  { id: "pricing", label: "Fees & Times" },
+  { id: "faqs", label: "FAQs" },
+];
+
+const ENROLL = "/enroll?course=scratch";
+const WA_TEXT = "Hello The Safya Academy! I have a question about the Scratch Programming course.";
+
+const CLASS_POINTS = [
+  { title: "Live, never recorded", text: "Two 1-hour classes every Saturday and Sunday, with an instructor who sees your child’s work and answers back." },
+  { title: "Show and tell, every class", text: "Children present what they built, explain how their code works and ask questions. Speaking up becomes normal." },
+  { title: "Help between classes", text: "Homework after every class, and 24/7 learning support on WhatsApp when a sprite will not move." },
+  { title: "Student of the Month", text: "Every month one student is recognised for growing the most as a learner, not for being the fastest coder." },
+];
+
+/** Monthly fee with its Early Bird price; SiteEffects keeps the numbers right after the deadline. */
+function Price({ plan, part }: { plan: "monthly" | "onetime"; part: string }) {
+  const fallback: Record<string, string> = {
+    "monthly:active": "Rs. 4,200", "monthly:regular": "Rs. 5,000", "monthly:course-total": "Rs. 16,800",
+    "onetime:active": "Rs. 10,000", "onetime:regular": "Rs. 15,000", "onetime:per-month": "Rs. 2,500", "onetime:bundle-savings": "Rs. 6,800",
+  };
+  return <span data-price-course="scratch" data-price-plan={plan} data-price-part={part} suppressHydrationWarning>{fallback[`${plan}:${part}`]}</span>;
+}
+
 export default function ScratchCoursePage() {
   return (
     <PageShell
       active="courses"
-      cta={{ label: "Register Now", href: "/enroll?course=scratch" }}
-      waText="Hello The Safya Academy! I have a question about the Scratch Programming course."
+      cta={{ label: "Enroll Now", href: ENROLL, variant: "primary" }}
+      waText={WA_TEXT}
       ebBar={
       <>
         <span className="eb-tag">Early Bird</span>
         <span>Full 4-month course for <strong>Rs. 10,000</strong> <s>Rs. 15,000</s>. You save <strong>Rs. 5,000</strong>. <b className="eb-count" data-eb-countdown="">Ends 20 December 2026</b></span>
-        <Link className="eb-bar-link" href="/enroll?course=scratch">Register Now →</Link>
+        <Link className="eb-bar-link" href={ENROLL}>Register Now →</Link>
       </>
     }
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <MotionRoot>
+      <div className="cp is-scratch">
         {/* ============ HERO ============ */}
-        <section className="hero sx-hero" aria-labelledby="heroTitle">
-          <div className="container">
-            <nav className="breadcrumb" aria-label="Breadcrumb">
-              <Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/courses">Our Courses</Link> <span aria-hidden="true">/</span> <span>Scratch Programming</span>
-            </nav>
-          </div>
-          <div className="container hero-grid">
-            <div className="hero-copy">
-              <p className="eyebrow sx-eyebrow">
-                <span className="sx-live-tag"><span className="sx-live-dot" />LIVE ONLINE</span>
-                Ages 7–15 · Turn screen time into creative time
-              </p>
-              <h1 id="heroTitle">Scratch Coding Classes <span className="hl">for Kids</span></h1>
-              <p className="lead">Your child learns to code by building real games, animations and interactive apps in live online classes with an instructor.</p>
-
-              {/* Key facts, kept to one quiet list. The duration detail lives in the roadmap. */}
-              <ul className="sx-hero-points" aria-label="Course highlights">
-                <li><svg><use href="#i-check" /></svg><span><b>4-month course</b> · new batch starts <b>26 Dec 2026</b></span></li>
-                <li><svg><use href="#i-check" /></svg><span><b>{PROJECT_RANGE}</b> practical projects</span></li>
-                <li><svg><use href="#i-check" /></svg><span><b>100% live</b> online classes · Sat &amp; Sun</span></li>
-              </ul>
-
-              <div className="hero-ctas" id="heroCtas">
-                <Link href="/enroll?course=scratch" className="btn btn-accent btn-lg">Register Now <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
-                <a href="#curriculum" className="btn btn-ghost btn-lg">Explore Curriculum</a>
+        <section className="cp-hero sc-hero" aria-labelledby="heroTitle">
+          <div className="container sc-hero-grid">
+            <div className="cp-hero-copy">
+              <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/courses">Courses</Link> <span aria-hidden="true">/</span> <span>Scratch Programming</span></nav>
+              <h1 id="heroTitle">Scratch <span>Programming</span></h1>
+              <p className="cp-lead">Your child snaps code blocks together and builds real games, animations and stories, live with an instructor. The first step into coding for ages 7 to 15.</p>
+              <div className="cp-cta" id="heroCtas">
+                <Link className="btn btn-lg cp-btn cp-go" href={ENROLL}>Enroll Now <svg className="btn-ico" aria-hidden="true"><use href="#i-arrow" /></svg></Link>
+                <a className="cp-plan" href="#curriculum">See the 4-month plan</a>
               </div>
-              <p className="sx-hero-price">
-                From <b data-price-course="scratch" data-price-plan="monthly" data-price-part="active">Rs. 4,200</b> / month
-                <span data-early-bird-only=""> · Early Bird until 20 Dec 2026</span>
-              </p>
             </div>
-
-            <HeroVisual />
+            <figure className="sc-hero-art" aria-hidden="true">
+              <div className="sc-window">
+                <div className="sc-window-bar"><span className="sc-flag"><svg><use href="#i-flag" /></svg></span><span className="sc-stop" /><b>my-first-game.sb3</b></div>
+                <img src="/assets/camp/world-scratch.svg" width={800} height={500} alt="" fetchPriority="high" />
+              </div>
+              <img className="sc-hero-sheru" src="/assets/camp/sheru-scratch-run.svg" width={346} height={440} alt="" />
+            </figure>
           </div>
         </section>
 
-        <SectionNav />
-
-        {/* ============ WHY SCRATCH (compact) ============ */}
-        <section className="sx-why" aria-labelledby="whyTitle">
+        {/* ============ FACTS ============ */}
+        <div className="fx-bar">
           <div className="container">
-            <h2 id="whyTitle" className="sr-only">Why learn Scratch?</h2>
-            <ul className="sx-why-grid">
-              {WHY.map((w) => (
-                <li key={w.title} className="reveal">
-                  <span className="sx-why-ico"><svg><use href={`#${w.icon}`} /></svg></span>
-                  <span><b>{w.title}</b><small>{w.text}</small></span>
-                </li>
-              ))}
-            </ul>
+            <div className="fx">
+              <dl>
+                <div><dt>Age</dt><dd>7 to 15 <small>years old</small></dd></div>
+                <div><dt>Course length</dt><dd>4 months <small>starts {SCRATCH_BATCH_START_LABEL}</small></dd></div>
+                <div className="fx-time"><dt>Live classes, pick one</dt><dd>Sat &amp; Sun, 3–4 PM</dd><dd>Sat &amp; Sun, 8–9 PM</dd></div>
+                <div className="fx-fee"><dt>Fee</dt><dd><Price plan="monthly" part="active" /> <s data-early-bird-only=""><Price plan="monthly" part="regular" /></s> <small>a month</small></dd></div>
+              </dl>
+              <Link className="btn btn-lg" href={ENROLL}>Enroll Now</Link>
+            </div>
           </div>
-        </section>
+        </div>
+
+        <SectionNav links={NAV} label="Scratch course sections" />
 
         <Roadmap />
 
         {/* ============ PROJECTS ============ */}
-        <section className="section section-tint sx-proj-section" id="projects" aria-labelledby="projTitle">
+        <section className="sc-proj" id="projects" aria-labelledby="projTitle">
           <div className="container">
-            <div className="sx-proj-head reveal">
-              <div className="sx-proj-count" aria-hidden="true"><b>{PROJECT_RANGE}</b><small>practical projects</small></div>
-              <div>
-                <p className="kicker">Learning by making</p>
-                <h2 id="projTitle">Every concept becomes something your child built</h2>
-                <p className="section-sub">Across the course, students complete about <b>{PROJECT_RANGE} practical projects</b>. Here are the kinds of things they make. Two of them you can play right here.</p>
-                <ul className="sx-kinds" aria-label="Project types">
-                  <li className="sx-kind k-game">Games</li>
-                  <li className="sx-kind k-anim">Animations</li>
-                  <li className="sx-kind k-app">Interactive apps</li>
-                  <li className="sx-kind k-story">Stories</li>
-                  <li className="sx-kind k-exp">Creative coding &amp; experiments</li>
-                </ul>
-              </div>
+            <div className="sc-proj-head">
+              <h2 id="projTitle"><span className="sc-big">{PROJECT_RANGE}</span> things they build. <span className="sc-pop">Play two of them here.</span></h2>
+              <p>Games, animations, stories, quiz apps and moving art. Every idea in the course turns into something your child made and can show.</p>
             </div>
             <ProjectShowcase />
             <p className="sx-disclaimer">Example projects created by The Safya Academy to show the types of work students build. They are not student submissions.</p>
           </div>
         </section>
 
-        <LiveClasses />
-        <Confidence />
-        <Certification />
-        <CertTeaser />
-
-        {/* ============ MID-PAGE REGISTRATION CTA ============ */}
-        <section className="sx-mid-cta" aria-labelledby="midCtaTitle">
+        {/* ============ HOW CLASSES WORK ============ */}
+        <section className="sc-class" id="live-classes" aria-labelledby="classTitle">
           <div className="container">
-            <div className="sx-mid-inner reveal">
-              <div>
-                <h2 id="midCtaTitle">Ready to start coding?</h2>
-                <p>4 months · live online · Sat &amp; Sun · ages 7–15 · new batch starts 26 December 2026.</p>
-              </div>
-              <div className="sx-mid-actions">
-                <Link href="/enroll?course=scratch" className="btn btn-accent btn-lg">Register Now <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
-                <a href={waLink("Hello The Safya Academy! I have a question about the Scratch Programming course.")} target="_blank" rel="noopener" className="btn sx-btn-glass btn-lg">
-                  <svg className="btn-ico"><use href="#i-whatsapp" /></svg> Ask a question
-                </a>
-              </div>
+            <h2 id="classTitle">A real teacher. <span>Every class live.</span></h2>
+            <ol className="sc-points">
+              {CLASS_POINTS.map((p, i) => (
+                <li key={p.title}><b>0{i + 1}</b><h3>{p.title}</h3><p>{p.text}</p></li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ============ CERTIFICATE ============ */}
+        <section className="sc-cert" id="certificate" aria-labelledby="certTitle">
+          <div className="container sc-cert-grid">
+            <p className="sc-cert-mark" aria-hidden="true">{CERT_PASS_MARK}<small>%</small></p>
+            <div>
+              <h2 id="certTitle">A certificate they earn, not one they are given.</h2>
+              <p>The course ends with a final exam. A score of <b>{CERT_PASS_MARK}% or above</b> earns The Safya Academy certificate of course completion.</p>
+              <ol className="sc-tries">
+                <li><b>Final exam</b><span>First attempt</span></li>
+                <li><b>Retest 1</b><span>One week later, if below {CERT_PASS_MARK}%</span></li>
+                <li><b>Retest 2</b><span>One more week to prepare</span></li>
+              </ol>
             </div>
           </div>
         </section>
 
-        {/* ============ PRICING ============ */}
-        <section className="section" id="pricing" aria-labelledby="priceTitle">
-          <div className="container">
-            <div className="section-head reveal">
-              <p className="kicker">Fees</p>
-              <h2 id="priceTitle">One 4-month course, two ways to pay</h2>
-              <p className="section-sub">Both options cover the complete course. Paying for all 4 months upfront simply costs less.</p>
-            </div>
+        <CertTeaser />
 
-            <div className="eb-notice reveal" data-early-bird-only="">
-              <span className="eb-tag">Early Bird Discount</span>
-              <span>Register by <strong>20 December 2026</strong> to lock in Early Bird pricing. Regular fees apply automatically after the deadline.</span>
-            </div>
-
-            <div className="price-grid sx-price-grid">
-              <article className="price-card sx-plan reveal" aria-labelledby="planMonthly">
-                <p className="sx-plan-kicker">Flexible</p>
-                <h3 id="planMonthly">Pay monthly</h3>
-                <p className="price">
-                  <span className="cur">Rs.</span>{" "}
-                  <span data-price-course="scratch" data-price-plan="monthly" data-price-part="active-number">4,200</span>{" "}
-                  <span className="per">/ month</span>
-                </p>
-                <p className="price-compare" data-early-bird-only="">
-                  <s data-price-course="scratch" data-price-plan="monthly" data-price-part="regular">Rs. 5,000</s>
-                  <span className="eb-save-chip">Early Bird · Save <span data-price-course="scratch" data-price-plan="monthly" data-price-part="savings">Rs. 800</span>/mo</span>
-                </p>
-                <div className="sx-plan-total">
-                  <span>4 monthly payments</span>
-                  <b><span data-price-course="scratch" data-price-plan="monthly" data-price-part="course-total">Rs. 16,800</span> <small>total</small></b>
-                </div>
-                <ul className="price-list">
-                  <li><svg><use href="#i-check" /></svg>Spread the fee across the 4 months</li>
-                  <li><svg><use href="#i-check" /></svg>Same complete 4-month course</li>
-                  <li><svg><use href="#i-check" /></svg>Live weekend classes (Sat &amp; Sun) + 24/7 support</li>
-                </ul>
-                <Link href="/enroll?course=scratch&plan=monthly" className="btn btn-outline btn-block">Register · Pay monthly</Link>
-              </article>
-
-              <article className="price-card sx-plan featured reveal" aria-labelledby="planOnetime">
-                <span className="ribbon">Recommended</span>
-                <p className="sx-plan-kicker">Best value</p>
-                <h3 id="planOnetime">Pay once for all 4 months</h3>
-                <p className="price">
-                  <span className="cur">Rs.</span>{" "}
-                  <span data-price-course="scratch" data-price-plan="onetime" data-price-part="active-number">10,000</span>{" "}
-                  <span className="per">/ 4 months</span>
-                </p>
-                <p className="price-compare" data-early-bird-only="">
-                  <s data-price-course="scratch" data-price-plan="onetime" data-price-part="regular">Rs. 15,000</s>
-                  <span className="eb-save-chip">Early Bird · Save <span data-price-course="scratch" data-price-plan="onetime" data-price-part="savings">Rs. 5,000</span></span>
-                </p>
-                <div className="sx-plan-total is-save">
-                  <span>Works out to <span data-price-course="scratch" data-price-plan="onetime" data-price-part="per-month">Rs. 2,500</span> / month</span>
-                  <b><span data-price-course="scratch" data-price-plan="onetime" data-price-part="bundle-savings">Rs. 6,800</span> less than monthly</b>
-                </div>
-                <ul className="price-list">
-                  <li><svg><use href="#i-check" /></svg>Lowest total cost for the full course</li>
-                  <li><svg><use href="#i-check" /></svg>Same complete 4-month course</li>
-                  <li><svg><use href="#i-check" /></svg>One payment, nothing to remember each month</li>
-                </ul>
-                <Link href="/enroll?course=scratch&plan=onetime" className="btn btn-accent btn-block">Register · Pay once</Link>
-              </article>
-            </div>
-
-            {/* Side-by-side totals so parents can see the difference at a glance */}
-            <div className="sx-price-compare reveal" role="group" aria-label="Total cost for the full 4 months">
-              <div><span>Monthly × 4</span><b><span data-price-course="scratch" data-price-plan="monthly" data-price-part="course-total">Rs. 16,800</span></b></div>
-              <div className="is-best"><span>One-time, all 4 months</span><b><span data-price-course="scratch" data-price-plan="onetime" data-price-part="active">Rs. 10,000</span></b></div>
-              <div className="is-save"><span>Saving when you pay upfront</span><b><span data-price-course="scratch" data-price-plan="onetime" data-price-part="bundle-savings">Rs. 6,800</span></b></div>
-            </div>
-
-            <div className="sx-included reveal" aria-labelledby="includedTitle">
-              <h3 id="includedTitle">Included in the 4-month course</h3>
-              <div className="sx-included-stages" style={{ gridTemplateColumns: "1fr" }}>
-                <div><span className="sx-inc-tag">Months 1–4 · starts 26 Dec 2026</span><b>Scratch Fundamentals</b><small>8 modules, from the first block to their own 2D platformer game.</small></div>
+        {/* ============ FEES & TIMES ============ */}
+        <section className="cp-info sc-fees" id="pricing" aria-labelledby="priceTitle">
+          <div className="container cp-info-grid">
+            <div>
+              <h2 id="priceTitle">One course, two ways to pay.</h2>
+              <p className="sc-fees-sub">Both cover the complete 4 months. Paying once costs less.</p>
+              <div className="sc-plans">
+                <article className="sc-plan">
+                  <h3>Pay monthly</h3>
+                  <p className="sc-plan-now"><Price plan="monthly" part="active" /> <small>a month</small></p>
+                  <p className="sc-plan-was" data-early-bird-only=""><s><Price plan="monthly" part="regular" /></s> Early Bird price</p>
+                  <p>4 payments, <Price plan="monthly" part="course-total" /> in total.</p>
+                  <Link className="btn btn-lg sc-plan-btn" href={`${ENROLL}&plan=monthly`}>Pay monthly</Link>
+                </article>
+                <article className="sc-plan is-best">
+                  <span className="sc-plan-tag">Best value</span>
+                  <h3>Pay once</h3>
+                  <p className="sc-plan-now"><Price plan="onetime" part="active" /> <small>for 4 months</small></p>
+                  <p className="sc-plan-was" data-early-bird-only=""><s><Price plan="onetime" part="regular" /></s> Early Bird price</p>
+                  <p>Works out to <Price plan="onetime" part="per-month" /> a month, <Price plan="onetime" part="bundle-savings" /> less than monthly.</p>
+                  <Link className="btn btn-lg sc-plan-btn" href={`${ENROLL}&plan=onetime`}>Pay once</Link>
+                </article>
               </div>
-              <ul className="sx-included-list">
-                <li><svg><use href="#i-video" /></svg>2 live classes a week, 1 hour each (Sat &amp; Sun)</li>
-                <li><svg><use href="#i-code" /></svg><span><b>{PROJECT_RANGE}</b> practical projects</span></li>
-                <li><svg><use href="#i-chat" /></svg>24/7 learning support on WhatsApp</li>
-                <li><svg><use href="#i-repeat" /></svg>Homework and practice after every class</li>
-                <li><svg><use href="#i-trophy" /></svg>Final exam, with a certificate for students who pass</li>
-              </ul>
             </div>
+            <aside className="cp-fee sc-times" aria-labelledby="timesTitle">
+              <img className="cp-fee-art" src="/assets/camp/sheru-scratch-stand.svg" width={312} height={440} alt="" loading="lazy" decoding="async" />
+              <h2 id="timesTitle">Pick your class time</h2>
+              <div className="cp-times">
+                <Link href={`${ENROLL}&batch=afternoon`}><b>Afternoon</b><span>3–4 PM</span><small>Saturday &amp; Sunday · Pakistan time</small></Link>
+                <Link href={`${ENROLL}&batch=evening`}><b>Evening</b><span>8–9 PM</span><small>Saturday &amp; Sunday · Pakistan time</small></Link>
+              </div>
+              <ul>
+                <li>2 live classes a week, 1 hour each</li>
+                <li><b>{PROJECT_RANGE}</b> practical projects</li>
+                <li>24/7 learning support on WhatsApp</li>
+                <li>Homework and practice after every class</li>
+                <li>Final exam, with a certificate for students who pass</li>
+              </ul>
+              <p className="cp-fee-both">First class on {SCRATCH_BATCH_START_LABEL}. Questions? <a href={waLink(WA_TEXT)} target="_blank" rel="noopener">Ask on WhatsApp</a></p>
+            </aside>
           </div>
         </section>
 
         {/* ============ FAQ ============ */}
-        <section className="section section-tint" id="faqs" aria-labelledby="faqTitle">
-          <div className="container faq-grid">
-            <div className="faq-intro reveal">
-              <p className="kicker">FAQs</p>
-              <h2 id="faqTitle">A few more questions</h2>
-              <p className="section-sub">Course length, projects, live classes and the certificate are explained above. Here are the other questions parents often ask.</p>
-              <a href={waLink("Hello The Safya Academy! I have a question about the Scratch Programming course.")} target="_blank" rel="noopener" className="btn btn-ghost"><svg className="btn-ico"><use href="#i-whatsapp" /></svg> Ask on WhatsApp: {SAFYA_CONFIG.whatsappDisplay}</a>
-            </div>
-            <div className="faq-list reveal">
+        <section className="cp-faq" id="faqs" aria-labelledby="faqTitle">
+          <div className="container">
+            <h2 id="faqTitle">Questions parents ask</h2>
+            <div className="faq-list">
               {FAQS.map((f) => (
                 <details className="faq" key={f.q} open={f.open}>
                   <summary>{f.q}<span className="faq-ico" aria-hidden="true"></span></summary>
@@ -290,21 +242,24 @@ export default function ScratchCoursePage() {
                 </details>
               ))}
             </div>
+            <a className="sc-faq-wa" href={waLink(WA_TEXT)} target="_blank" rel="noopener">Another question? Ask on WhatsApp: {SAFYA_CONFIG.whatsappDisplay}</a>
           </div>
         </section>
 
         {/* ============ FINAL CTA ============ */}
-        <section className="final-cta" id="final-cta" aria-labelledby="ctaTitle">
-          <div className="container final-inner reveal">
-            <div className="final-blocks" aria-hidden="true">
-              <div className="blk hat events">when <svg className="flag-ico"><use href="#i-flag" /></svg> clicked</div>
-              <div className="blk looks">say <span className="pill">I made this!</span></div>
+        <section className="cp-end" id="final-cta" aria-labelledby="ctaTitle">
+          <div className="container">
+            <div>
+              <h2 id="ctaTitle">Their first game starts 26 December.</h2>
+              <div className="cp-cta">
+                <Link className="btn btn-lg cp-btn" href={ENROLL}>Enroll Now</Link>
+                <a className="cp-wa" href={waLink(WA_TEXT)} target="_blank" rel="noopener">Ask on WhatsApp</a>
+              </div>
             </div>
-            <h2 id="ctaTitle">Join the batch starting 26 December</h2>
-            <p>Register now and pick the afternoon or evening slot. Have a question first? Message us on WhatsApp.</p>
-            <Link href="/enroll?course=scratch" className="btn btn-accent btn-lg">Register for Scratch Coding <svg className="btn-ico"><use href="#i-arrow" /></svg></Link>
+            <img src="/assets/camp/sheru-scratch-fly.svg" width={346} height={440} alt="" loading="lazy" decoding="async" />
           </div>
         </section>
+      </div>
       </MotionRoot>
       <StickyRegister />
     </PageShell>

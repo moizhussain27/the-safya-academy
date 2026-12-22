@@ -108,10 +108,9 @@ export default function Roadmap() {
   return (
     <section className="section sx-curriculum" id="curriculum" aria-labelledby="curriculumTitle">
       <div className="container">
-        <div className="section-head reveal">
-          <p className="kicker">Curriculum &amp; Learning Roadmap</p>
-          <h2 id="curriculumTitle">4 months, 8 modules, one game of their own</h2>
-          <p className="section-sub">Two modules each month, from the very first block to a 2D platformer they build themselves. The new batch starts on <b>{SCRATCH_BATCH_START_LABEL}</b>.</p>
+        <div className="sc-rm-head">
+          <h2 id="curriculumTitle">The <span className="nw">4-month</span> roadmap</h2>
+          <p className="gg-intro">8 modules, two a month, from the very first block to a 2D platformer they build themselves. The new batch starts on <b>{SCRATCH_BATCH_START_LABEL}</b>.</p>
         </div>
 
         {mode === "list" ? <RoadmapList /> : (
