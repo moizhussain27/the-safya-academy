@@ -8,8 +8,7 @@ import PageShell from "@/components/PageShell";
 import WinterCamps, { NewCourses } from "@/components/camp/WinterCamps";
 import { waLink } from "@/lib/config";
 import LiveClass from "@/components/home/LiveClass";
-import AgePicker from "@/components/home/AgePicker";
-import AgeJump from "@/components/home/AgeJump";
+import GuideStart from "@/components/guide/GuideStart";
 import SkillPanels from "@/components/home/SkillPanels";
 import CampPrice from "@/components/camp/CampPrice";
 import "./home.css";
@@ -61,7 +60,7 @@ const jsonLd = {
 
 const FIRST = [
   { id: "scratch", name: "Scratch Programming", href: "/courses/scratch", img: "/assets/home/course-scratch-2k-700.webp", text: "First games and animations, built with colourful code blocks.", when: "Ages 7–15. 4 months, Sat & Sun." },
-  { id: "computer-basics", name: "Computer Basics", href: "/courses/computer-basics", img: "/assets/home/course-computer-basics-2k-700.webp", text: "Typing, Word, Excel and Canva, from the very beginning.", when: "All beginners. 2 months, Tue & Thu." },
+  { id: "computer-basics", name: "Computer Basics", href: "/courses/computer-basics", img: "/assets/home/course-computer-basics-2k-700.webp", text: "Typing, Word, Excel and Canva, from the very beginning.", when: "All beginners. 2 months, Sat & Sun." },
 ];
 
 const STARTS = [
@@ -70,7 +69,7 @@ const STARTS = [
   { id: "game-creator", name: "Roblox Game Development", from: "11 January" },
   { id: "python", name: "Python Programming", from: "12 January" },
   { id: "young-ai-creators", name: "Young AI Creators", from: "11 January" },
-  { id: "computer-basics", name: "Computer Basics", from: "Open now" },
+  { id: "computer-basics", name: "Computer Basics", from: "26 December" },
 ];
 
 const TOOLS = [
@@ -105,17 +104,12 @@ export default function HomePage() {
             ))}
           </ul>
         </div>
-        <AgeJump />
       </section>
+      <GuideStart />
 
       <WinterCamps />
 
       <div id="courses"><NewCourses /></div>
-      {/* ============ COURSE FINDER ============ */}
-      <section className="fc" id="find-course" aria-labelledby="fcTitle">
-        <div className="container"><h2 id="fcTitle">Still not sure? Find the right course by age.</h2></div>
-        <AgePicker />
-      </section>
       {/* ============ SCRATCH AND COMPUTER BASICS ============ */}
       <section className="fs" aria-labelledby="fsTitle">
         <div className="container">

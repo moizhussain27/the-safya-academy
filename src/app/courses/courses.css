@@ -12,107 +12,11 @@
 .oc-tag::before { left: -2px; top: -2px; }
 .oc-tag::after { right: -2px; bottom: -2px; }
 
-/* ---------- First screen: five answers, one scene ---------- */
-.mk { --bg: #0B1440; --fg: #fff; --hot: #FFD43B; background: var(--bg); color: var(--fg); overflow: hidden; transition: background .35s var(--ease); }
-.mk.is-roblox { --bg: #5414B4; }
-.mk.is-python { --bg: #1D2A8C; }
-.mk.is-ai { --bg: #17D7A0; --fg: var(--ink); --hot: var(--ink); }
-.mk.is-scratch { --bg: #FF9A1F; --fg: var(--ink); --hot: var(--ink); }
-.mk.is-cb { --bg: #1D4FE0; }
-.mk .container { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 24px clamp(28px, 5vw, 80px); min-height: clamp(540px, calc(100svh - 150px), 780px); }
-.mk-side { display: flex; flex-direction: column; justify-content: space-between; padding-top: clamp(32px, 4vw, 56px); }
-.mk h1 { color: inherit; font-size: clamp(2.8rem, 4.9vw, 4.9rem); line-height: .93; letter-spacing: -.055em; text-wrap: balance; }
-.mk-side img { align-self: center; width: auto; max-width: 100%; height: clamp(260px, calc(100svh - 440px), 440px); margin-top: 22px; object-fit: contain; object-position: 50% 100%; }
-.mk-tools { display: flex; gap: 14px; height: clamp(260px, calc(100svh - 440px), 440px); margin-top: 22px; align-items: center; }
-.mk-tools span { flex: 1; display: grid; place-items: center; max-width: 280px; aspect-ratio: 1; padding: clamp(14px, 2vw, 30px); border-radius: 26px; background: #fff; }
-.mk-side .mk-tools img { width: 100%; height: 100%; margin: 0; object-position: 50% 50%; }
-.mk ul { align-self: center; margin: 0; padding: clamp(28px, 4vw, 48px) 0; list-style: none; }
-.mk li + li { border-top: 2px solid color-mix(in srgb, var(--fg) 35%, transparent); }
-.mk li a { display: block; padding: 15px 0 16px; color: inherit; text-decoration: none; transition: transform .3s var(--ease); }
-.mk li b { display: block; font: 800 clamp(1.75rem, 3.1vw, 3rem)/1.02 var(--font-display); letter-spacing: -.05em; }
-.mk li span { display: block; margin-top: 5px; font-size: 1.08rem; font-weight: 600; }
-.mk li.is-on b { color: var(--hot); }
-.mk li a:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
-@media (hover: hover) { .mk li.is-on a { transform: translateX(16px); } }
-@media (prefers-reduced-motion: no-preference) { .mk-side img { animation: mkIn .4s var(--ease); } }
-@keyframes mkIn { from { opacity: 0; transform: translateY(26px); } }
-@media (max-width: 900px) {
-  .mk .container { grid-template-columns: minmax(0, 1fr); gap: 0; min-height: 0; }
-  .mk h1 { font-size: clamp(2.8rem, 12.5vw, 5rem); }
-  .mk-side img { height: 250px; margin-top: 14px; }
-  .mk-tools { height: auto; gap: 8px; margin: 20px 0 24px; }
-  .mk-tools span { max-width: 170px; border-radius: 18px; }
-  .mk ul { align-self: start; padding: 0 0 26px; }
-  .mk li:first-child { border-top: 2px solid color-mix(in srgb, var(--fg) 35%, transparent); }
-}
-
 /* ---------- Sections ---------- */
 .oc-section { padding: clamp(56px, 7vw, 96px) 0; }
 .oc-head { text-align: center; max-width: 720px; margin: 0 auto clamp(32px, 4vw, 52px); }
 .oc-head h2 { margin-top: 16px; font-size: clamp(1.9rem, 3.6vw, 2.8rem); letter-spacing: -.03em; }
 .oc-sub { margin-top: 12px; color: var(--muted); }
-
-/* ---------- Open for enrollment ---------- */
-.oc-open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); }
-.oc-card {
-  --tone: var(--blue); --tone-soft: var(--sky-100); --tone-ink: var(--blue);
-  display: flex; flex-direction: column; padding: 14px; border-radius: 30px;
-  background: #fff; box-shadow: 0 0 0 1px var(--line), 0 30px 60px -36px rgba(18, 58, 158, .5);
-  transition: transform .45s var(--ease), box-shadow .45s var(--ease);
-}
-.oc-card.is-orange { --tone: #F07A12; --tone-soft: #FFF1E3; --tone-ink: #C2570C; }
-.oc-card:hover { transform: translateY(-6px); box-shadow: 0 0 0 1px var(--sky-200), 0 40px 70px -36px rgba(18, 58, 158, .55); }
-
-/* Image sits in a little app window, like a project on screen. */
-.oc-frame { position: relative; padding: 34px 10px 10px; border-radius: 22px; background: linear-gradient(160deg, var(--tone-soft), #fff 80%); }
-.oc-dots { position: absolute; left: 18px; top: 14px; display: flex; gap: 6px; }
-.oc-dots i { width: 9px; height: 9px; border-radius: 50%; background: #FF6159; }
-.oc-dots i:nth-child(2) { background: #FFBD2E; }
-.oc-dots i:nth-child(3) { background: #28C840; }
-.oc-media { display: block; overflow: hidden; border-radius: 14px; aspect-ratio: 16 / 9; box-shadow: 0 18px 30px -20px rgba(15, 27, 61, .55); }
-.oc-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
-.oc-card:hover .oc-media img { transform: scale(1.03); }
-
-.oc-live {
-  position: absolute; right: 14px; top: 9px; z-index: 1; display: inline-flex; align-items: center; gap: 7px;
-  padding: 4px 11px; border-radius: 999px; background: #fff; color: #D92D3F;
-  font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
-  box-shadow: 0 6px 14px -8px rgba(15, 27, 61, .45), 0 0 0 1px rgba(217, 45, 63, .18);
-}
-.oc-live i { width: 7px; height: 7px; border-radius: 50%; background: #E5384F; }
-@media (prefers-reduced-motion: no-preference) {
-  .oc-live i { animation: ocPulse 1.6s ease-out infinite; }
-}
-@keyframes ocPulse { 0% { box-shadow: 0 0 0 0 rgba(229, 56, 79, .55); } 100% { box-shadow: 0 0 0 8px rgba(229, 56, 79, 0); } }
-
-.oc-body { display: flex; flex-direction: column; flex: 1; padding: 22px clamp(10px, 1.6vw, 18px) 8px; }
-.oc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.oc-chips li { padding: 6px 13px; border-radius: 999px; font-size: .84rem; font-weight: 600; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
-.oc-kind { margin-top: 18px; font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--tone-ink); }
-.oc-card h3 { margin-top: 6px; font-size: clamp(1.6rem, 2.4vw, 2rem); letter-spacing: -.025em; }
-.oc-card h3 a { color: var(--ink); text-decoration: none; }
-.oc-card h3 a:hover { color: var(--tone-ink); }
-.oc-desc { margin-top: 10px; color: var(--muted); }
-.oc-starts { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-weight: 700; color: var(--ink); font-size: .95rem; }
-.oc-starts svg { width: 18px; height: 18px; color: var(--tone-ink); }
-
-.oc-price {
-  display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
-  margin-top: auto; padding-top: 22px; border-top: 1px dashed var(--line);
-}
-.oc-body > .oc-starts + .oc-price { margin-top: 22px; }
-.oc-price strong { display: flex; align-items: baseline; gap: 6px; font-family: var(--font-display); font-size: clamp(1.7rem, 2.6vw, 2.1rem); font-weight: 800; letter-spacing: -.02em; color: var(--tone-ink); }
-.oc-price em { font-style: normal; font-family: var(--font-body); font-size: .88rem; font-weight: 600; color: var(--muted); letter-spacing: 0; }
-.oc-was s { font-size: .92rem; font-weight: 600; color: var(--muted); }
-.oc-price small { display: block; margin-top: 4px; font-size: .86rem; color: var(--muted); }
-.oc-price small span { font-weight: 700; color: var(--ink); }
-.oc-off {
-  flex: none; padding: 6px 10px; border-radius: 8px; font-size: .8rem; font-weight: 800; letter-spacing: .04em;
-  color: #1E7A34; background: #E7F7EA; box-shadow: inset 0 0 0 1px #BFE6C6;
-}
-.oc-actions { display: flex; gap: 10px; margin-top: 20px; }
-.oc-actions .btn { flex: 1; justify-content: center; }
-@keyframes ocShimmer { to { background-position: -200% 0; } }
 
 /* ---------- FAQ ---------- */
 .oc-faq-list { display: grid; gap: 12px; max-width: 860px; margin-inline: auto; }
@@ -129,3 +33,13 @@
 .oc-seats { position: absolute; right: 18px; bottom: -18px; z-index: 2; }
 .oc-body { padding-top: 34px; }
 @keyframes ocNow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+/* ---------- /courses: a short start, then the list ---------- */
+.ac-top { padding: clamp(28px, 5vw, 72px) 0 clamp(30px, 5vw, 72px); background: #1D4FE0; color: #fff; }
+.ac-top h1 { color: #fff; font-size: clamp(3rem, 9vw, 7rem); line-height: .9; letter-spacing: -.06em; }
+.ac-top p { margin-top: 14px; font-size: 1.2rem; font-weight: 500; }
+.ac-top .btn { --bg: #FFD43B; --fg: var(--ink); margin-top: 20px; box-shadow: none; font-weight: 800; }
+.ac-top .btn:hover { background: #FFE07A; }
+.ac-list { padding: clamp(36px, 5vw, 80px) 0 clamp(44px, 6vw, 90px); background: #fff; scroll-margin-top: 0; }
+.ac-list h2 { font-size: clamp(2.3rem, 5.6vw, 4.8rem); line-height: .94; letter-spacing: -.05em; }
+.ac-list h2 + p { margin-top: 12px; font-size: 1.15rem; font-weight: 500; }

@@ -58,7 +58,7 @@ export default function Footer() {
           <h3>Contact</h3>
           <ul id="contactList">
             <li className="f-line"><b>Scratch: Sat &amp; Sun</b> 3–4 PM / 8–9 PM</li>
-            <li className="f-line"><b>Computer Basics: Tue &amp; Thu</b> 3–4 PM / 8–9 PM</li>
+            <li className="f-line"><b>Computer Basics: Sat &amp; Sun</b> 11:30 AM – 1 PM</li>
             {WA_NUMBER ? (
               <li><a href={`https://wa.me/${WA_NUMBER}`} target="_blank" rel="noopener">WhatsApp {SAFYA_CONFIG.whatsappDisplay || "+" + WA_NUMBER}</a></li>
             ) : null}

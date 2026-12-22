@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { SAFYA_CONFIG, waLink, WA_NUMBER } from "@/lib/config";
 import {
-  EARLY_BIRD_LABEL, campFromPrice, formatPKR, getEarlyBirdDaysRemaining, getPlanPricing, isEarlyBirdActive,
+  CAMP_ID, EARLY_BIRD_LABEL, campFromPrice, formatPKR, getEarlyBirdDaysRemaining, getPlanPricing, isEarlyBirdActive, isOpenToJoin, liveText,
 } from "@/lib/courses";
 
 export default function SiteEffects() {
@@ -70,6 +70,16 @@ export default function SiteEffects() {
 
     // "from Rs. ..." for the Winter Camp: the lowest fee of one camp course today.
     $$("[data-camp-from]").forEach((el) => { el.textContent = formatPKR(campFromPrice(now)); });
+
+    // Fees and start dates written by <Live>: the same text, for today.
+    $$("[data-live]").forEach((el) => {
+      const text = liveText(el.dataset.live || "", now);
+      el.textContent = text;
+      el.hidden = !text;
+    });
+    // What is only true while the Winter Camp can still be joined.
+    const camp = isOpenToJoin(CAMP_ID, now);
+    $$("[data-camp-open]").forEach((el) => { el.hidden = !camp; });
 
     $$("[data-price-course]").forEach((el) => {
       const p = getPlanPricing(el.dataset.priceCourse || "", el.dataset.pricePlan || "monthly", now);
