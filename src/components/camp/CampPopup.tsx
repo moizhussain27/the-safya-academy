@@ -123,7 +123,8 @@ export default function CampPopup() {
       <div className={`wp-card is-${WORLDS[world].id}`} ref={cardRef} role="dialog" aria-modal="true" aria-labelledby="wpTitle">
         <div className="wp-stage" aria-hidden="true">
           <div className="wp-worlds">
-            {WORLDS.map((w, i) => <img key={w.id} className={i === world ? "is-on" : ""} src={`${A}world-${w.id}.svg`} width={800} height={500} alt="" />)}
+            {/* The Python world is cropped tall here, so it uses the copy without the code lines in its sky. */}
+            {WORLDS.map((w, i) => <img key={w.id} className={i === world ? "is-on" : ""} src={`${A}world-${w.id}${w.id === "python" ? "-plain" : ""}.svg`} width={800} height={500} alt="" />)}
             <i className="wp-rays" />
           </div>
           <div className="wp-shots">

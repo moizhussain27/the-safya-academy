@@ -46,13 +46,12 @@
 .tb-ai-copy > p:last-child { margin: 10px 0 0; max-width: 30em; font-size: 1.05rem; font-weight: 500; line-height: 1.45; }
 .tb-ai-demo { display: grid; gap: 12px; }
 .tb-ai-prompt { justify-self: start; max-width: 100%; margin: 0; padding: 10px 16px; border-radius: 16px 16px 16px 4px; background: #fff; font: 600 .98rem/1.3 ui-monospace, Consolas, monospace; box-shadow: 0 6px 0 rgba(11, 20, 64, .15); }
-.tb-ai-prompt span { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; border-right: 2px solid var(--ink); padding-right: 2px; animation: tb-type 6s steps(39) infinite; }
-@keyframes tb-type { 0% { width: 0; } 40%, 100% { width: 39ch; } }
-.tb-ai-out { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.tb-ai-out img { width: 100%; height: clamp(84px, 9vw, 124px); padding: 8px; border-radius: 18px; background: rgba(255, 255, 255, .6); object-fit: contain; animation: tb-pop 6s var(--ease) infinite both; }
+.tb-ai-prompt span { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; border-right: 2px solid var(--ink); padding-right: 2px; animation: tb-type 6s steps(31) infinite; }
+@keyframes tb-type { 0% { width: 0; } 40%, 100% { width: 31ch; } }
+.tb-ai-out { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tb-ai-out img { width: 100%; height: clamp(104px, 11vw, 150px); padding: 8px; border-radius: 18px; background: rgba(255, 255, 255, .6); object-fit: contain; animation: tb-pop 6s var(--ease) infinite both; }
 .tb-ai-out img:nth-child(2) { animation-delay: .25s; }
 .tb-ai-out img:nth-child(3) { animation-delay: .5s; }
-.tb-ai-out img:nth-child(4) { animation-delay: .75s; }
 @keyframes tb-pop { 0%, 38% { opacity: 0; transform: scale(.6) rotate(-6deg); } 48%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(.9); } }
 @media (max-width: 900px) { .tb-ai { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 480px) { .tb-ai-prompt { font-size: .82rem; } .tb-ai-out { gap: 6px; } }

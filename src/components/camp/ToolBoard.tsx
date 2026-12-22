@@ -104,12 +104,11 @@ export default function ToolBoard() {
           <p>Using AI image tools like ChatGPT and Gemini, your child creates the heroes and enemies for each game, then puts them into it.</p>
         </div>
         <div className="tb-ai-demo" aria-hidden="true">
-          <p className="tb-ai-prompt"><span>a lion hero in a blue suit, game style</span></p>
+          <p className="tb-ai-prompt"><span>a student, a hero and a teacher</span></p>
           <div className="tb-ai-out">
-            <img src={`${A}sheru-scratch-run.svg`} alt="" decoding="async" />
-            <img src={`${A}monster-python.svg`} alt="" decoding="async" />
+            <img src={`${A}ai-lion-student.webp`} width={284} height={480} alt="" decoding="async" />
             <img src={`${A}sheru-python-stand.webp`} alt="" decoding="async" />
-            <img src={`${A}monster-roblox.svg`} alt="" decoding="async" />
+            <img src={`${A}ai-teacher.webp`} width={429} height={480} alt="" decoding="async" />
           </div>
         </div>
       </div>

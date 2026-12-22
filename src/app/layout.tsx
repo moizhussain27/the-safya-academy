@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     siteName: "The Safya Academy",
     title: "The Safya Academy | Scratch Programming & Computer Basics",
     description: "Live online courses taught with patience and hands-on practice. Enroll in Scratch Programming or Computer Basics.",
-    images: [{ url: "/assets/og-hero.jpg", width: 1200, height: 630, alt: "A student in a live online class at The Safya Academy" }],
+    images: [{ url: "/assets/og-home.jpg", width: 1200, height: 630, alt: "The Safya Academy: live online classes in Scratch, Python and Roblox for ages 7 to 15" }],
   },
   twitter: { card: "summary_large_image" },
 };

@@ -15,7 +15,7 @@ export function pageMeta(path: string, title: string, description: string, share
       url: path,
       title: shareTitle,
       description,
-      images: [{ url: "/assets/og-hero.jpg", width: 1200, height: 630, alt: "A student in a live online class at The Safya Academy" }],
+      images: [{ url: "/assets/og-home.jpg", width: 1200, height: 630, alt: "The Safya Academy: live online classes in Scratch, Python and Roblox for ages 7 to 15" }],
     },
     twitter: { card: "summary_large_image", title: shareTitle, description },
   };
