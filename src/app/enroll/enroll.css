@@ -157,6 +157,7 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
 .er-course:hover .er-course-img img { transform: scale(1.04); }
 .er-seats { position: absolute; right: 10px; bottom: 10px; scale: .7; transform-origin: bottom right; }
 .er-course-body { display: grid; gap: 3px; padding: 14px 16px 16px; }
+.er-kind { justify-self: start; margin-bottom: 3px; padding: 3px 9px; border-radius: 7px; background: var(--ink); color: #fff; font-size: .8rem; font-style: normal; font-weight: 700; line-height: 1.3; }
 .er-course-body b { font-family: var(--font-display); font-size: 1.12rem; color: var(--ink); padding-right: 30px; }
 .er-course-body small { color: var(--muted); font-size: .84rem; }
 .er-course-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; margin-top: 6px; padding-right: 32px; }

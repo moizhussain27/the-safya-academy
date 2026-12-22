@@ -5,7 +5,7 @@ import { CAMP_DATES_LABEL, getCourse, NEW_COURSES_START_LABEL, SCRATCH_BATCH_STA
 const CAMP_DAYS = [["Mon", "28 Dec"], ["Tue", "29 Dec"], ["Wed", "30 Dec"], ["Thu", "31 Dec"], ["Fri", "1 Jan"], ["Sat", "2 Jan"], ["Sun", "3 Jan"]];
 const NOW = [
   { id: "scratch", name: "Scratch", tone: "scratch", from: `New batch from ${SCRATCH_BATCH_START_LABEL.replace(/ \d{4}$/, "")}` },
-  { id: "computer-basics", name: "Computer Basics", tone: "cb", from: "Enrollment open now" },
+  { id: "computer-basics", name: "Computer Basics", tone: "cb", from: `New batch from ${SCRATCH_BATCH_START_LABEL.replace(/ \d{4}$/, "")}` },
 ];
 const LATER = [
   { id: "game-creator", name: "Roblox Game Development", tone: "roblox" },

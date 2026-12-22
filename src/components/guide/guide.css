@@ -1,0 +1,75 @@
+/* The course guide. By itself: a small sheet at the bottom (phone) or in the corner (computer), page still usable.
+   From a "Help me choose" button: the same card with the page dimmed behind it.
+   The band on top takes the colour of the course it suggests. */
+.gu { --band: #FFD43B; --on: var(--ink); position: fixed; inset: auto 24px 24px auto; z-index: 300; width: min(420px, 100vw - 48px); max-width: none; max-height: calc(100dvh - 48px); margin: 0; padding: 0; overflow: auto; border: 0; border-radius: 28px; background: #fff; color: var(--ink); box-shadow: 0 34px 80px -20px rgba(11, 20, 64, .6), 0 0 0 1px rgba(11, 20, 64, .08); }
+.gu.is-scratch { --band: #FF9A1F; }
+.gu.is-ai { --band: #17D7A0; }
+.gu.is-cb { --band: #1D4FE0; --on: #fff; }
+.gu.is-python { --band: #1D2A8C; --on: #fff; }
+.gu.is-roblox { --band: #5414B4; --on: #fff; }
+.gu:modal { inset: 0; margin: auto; }
+.gu::backdrop { background: rgba(11, 20, 64, .62); }
+.gu[open] { animation: gu-in .4s var(--ease); }
+@keyframes gu-in { from { opacity: 0; transform: translateY(40px); } }
+
+.gu-band { padding: 14px 20px 20px; background: var(--band); color: var(--on); transition: background .3s var(--ease); }
+.gu-top { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; min-height: 44px; }
+.gu-round { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--on) 12%, transparent); color: inherit; font: 700 1.3rem/1 var(--font-body); cursor: pointer; }
+.gu-round:hover { background: color-mix(in srgb, var(--on) 24%, transparent); }
+.gu-round.is-x { grid-column: 3; font-size: 1.7rem; font-weight: 500; }
+.gu-dots { grid-column: 2; display: flex; justify-content: center; gap: 6px; }
+.gu-dots i { width: 26px; height: 6px; border-radius: 6px; background: color-mix(in srgb, var(--on) 25%, transparent); }
+.gu-dots i.is-on { background: var(--on); }
+.gu-hero { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; }
+.gu h2 { margin: 0; color: inherit; font-size: 2rem; line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
+.gu h2:focus { outline: none; }
+.gu-for { margin: 0 0 5px; font-weight: 700; }
+.gu-kind { display: inline-block; margin: 11px 0 0; padding: 4px 10px; border-radius: 7px; background: var(--ink); color: #fff; font-size: .86rem; font-weight: 700; line-height: 1.3; }
+.is-python .gu-kind { background: #fff; color: var(--ink); }
+.gu-art { display: flex; flex: none; }
+.gu-art img { width: 84px; height: 84px; padding: 10px; border-radius: 22px; background: #fff; object-fit: contain; }
+.gu-art.n2 img { width: 66px; height: 66px; padding: 8px; border-radius: 18px; box-shadow: 0 0 0 4px var(--band); }
+.gu-art.n2 img + img { margin: 18px 0 0 -14px; }
+
+.gu-in { padding: 18px 20px 20px; }
+.gu-ages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.gu-ages button { min-height: 54px; border: 0; border-radius: 16px; background: #EEF3FF; color: var(--ink); font: 800 1.4rem/1 var(--font-display); cursor: pointer; transition: background .15s, transform .15s var(--ease); }
+.gu-ages button:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
+.gu-exp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gu-exp button { display: grid; justify-items: center; align-content: start; gap: 10px; padding: 16px 6px 14px; border: 0; border-radius: 18px; background: #EEF3FF; color: var(--ink); font: inherit; text-align: center; cursor: pointer; transition: background .15s, transform .15s var(--ease); }
+.gu-exp button:hover { background: #D7E3FF; transform: translateY(-2px); }
+.gu-exp span { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: #fff; color: #1D4FE0; }
+.gu-exp svg { width: 32px; height: 32px; }
+.gu-exp img { width: 44px; height: 44px; object-fit: contain; }
+.gu-exp b { font: 800 1.02rem/1.15 var(--font-display); letter-spacing: -.02em; }
+
+.gu-why { margin: 0; font-size: 1.05rem; line-height: 1.4; }
+.gu-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); margin: 14px 0; }
+.gu-facts > div + div { margin-left: 16px; padding-left: 16px; border-left: 2px solid #DCE4F5; }
+.gu-facts dt { color: var(--ink-2); font-size: .86rem; font-weight: 600; }
+.gu-facts dd { margin: 1px 0 0; font-weight: 800; line-height: 1.3; }
+.gu-facts dd span { display: block; }
+.gu-facts small { display: inline-block; font-size: .95rem; font-weight: 600; color: var(--ink-2); }
+.gu-fee { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin: 0; padding: 14px 16px; border-radius: 18px; background: #EEF3FF; }
+.gu-fee b { font: 800 2rem/1 var(--font-display); letter-spacing: -.05em; }
+.gu-fee span { font-weight: 700; }
+.gu-fee s { margin-left: 4px; color: #56607C; font-weight: 600; }
+.gu-fee em { flex-basis: 100%; margin-top: 3px; color: #A84300; font-size: .95rem; font-style: normal; font-weight: 700; }
+.gu-go { width: 100%; justify-content: center; margin-top: 14px; font-weight: 800; }
+.gu-links { display: flex; justify-content: center; gap: 6px 26px; margin: 8px 0 0; }
+.gu-links a { padding: 8px 0; color: #1D4FE0; font-weight: 700; text-underline-offset: 4px; }
+.gu-other { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: 8px; padding: 14px 4px 0; border-top: 2px solid #EEF3FF; color: var(--ink); text-decoration: none; }
+.gu-other img { width: 34px; height: 34px; object-fit: contain; }
+.gu-other i { font-style: normal; font-weight: 800; color: #1D4FE0; transition: transform .2s var(--ease); }
+.gu-other:hover i { transform: translateX(4px); }
+.gu button:focus-visible, .gu a:focus-visible { outline: 3px solid #FF8A1F; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .gu-hero { animation: gu-step .35s var(--ease); } }
+@keyframes gu-step { from { opacity: 0; transform: translateX(18px); } }
+@media (max-width: 640px) {
+  .gu, .gu:modal { inset: auto 0 0 0; width: 100%; max-height: 92dvh; margin: 0; border-radius: 26px 26px 0 0; }
+  .gu-band { padding: 10px 16px 14px; }
+  .gu-hero { margin-top: 6px; }
+  .gu h2 { font-size: 1.75rem; }
+  .gu-in { padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .gu[open] { animation: none; } }

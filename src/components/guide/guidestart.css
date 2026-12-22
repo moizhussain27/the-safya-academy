@@ -1,0 +1,30 @@
+/* The guide's first question on the homepage: a dark band between the blue hero and the yellow camp.
+   The robot leans out over the top edge and is cut off at the bottom one. */
+.gs { position: relative; z-index: 2; background: var(--ink); color: #fff; clip-path: inset(-80px 0 0 0); }
+.gs-in { display: grid; grid-template-columns: 136px minmax(0, 1fr) minmax(0, 640px); align-items: center; gap: 28px; min-height: 164px; }
+.gs-bot { align-self: start; width: 136px; height: auto; margin: -46px 0 -100px; }
+.gs h2 { margin: 0; color: #fff; font-size: clamp(1.9rem, 2.7vw, 2.6rem); line-height: .98; letter-spacing: -.045em; text-wrap: balance; }
+.gs-ask p { margin: 9px 0 0; color: #FFD43B; font-size: 1.1rem; font-weight: 700; }
+.gs-ages { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 9px; }
+.gs-ages a { display: grid; place-items: center; height: 72px; border-radius: 18px; background: #fff; color: var(--ink); font: 800 1.75rem/1 var(--font-display); letter-spacing: -.04em; text-decoration: none; transition: background .15s, transform .2s var(--ease); }
+.gs-ages a:hover { background: #FFD43B; transform: translateY(-5px); }
+.gs-ages a:active { transform: scale(.95); }
+.gs-ages a:focus-visible { outline: 3px solid #FF8A1F; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .gs-bot { animation: gs-think 4s ease-in-out infinite; transform-origin: 50% 60%; }
+  @keyframes gs-think { 0%, 60%, 100% { transform: none; } 75% { transform: rotate(-4deg); } 88% { transform: rotate(3deg); } }
+}
+@media (max-width: 1180px) { /* the ages go under the question; the robot stands behind them */
+  .gs-in { grid-template-columns: minmax(0, 1fr) 104px; gap: 18px 12px; min-height: 0; padding-block: 24px 26px; }
+  .gs-bot { grid-column: 2; grid-row: 1; width: 104px; margin: -42px 0 -200px; }
+  .gs-ask { grid-column: 1; grid-row: 1; }
+  .gs-ages { grid-column: 1 / -1; position: relative; }
+  .gs-ages::before { content: ""; position: absolute; inset: 8px 0 -30px; background: var(--ink); }
+  .gs-ages a { position: relative; }
+  .gs h2 { font-size: 1.9rem; }
+  .gs-ages a { height: 58px; }
+}
+@media (max-width: 640px) {
+  .gs-ages { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .gs-ages a { border-radius: 16px; font-size: 1.5rem; }
+}

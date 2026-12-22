@@ -15,7 +15,7 @@ import EbTicket from "./EbTicket";
 import PromoTicket from "@/components/PromoTicket";
 import SeatsSticker from "@/components/SeatsSticker";
 import {
-  CAMP_ID, CAMP_MIN_PARTS, CAMP_PARTS, COURSE_ORDER, TEN_MONTHS_ID, campFromPrice, campPartPrice, campPartsDates, campPartsLabel, formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, isRegistrationClosed, parseCampParts, SEATS_LEFT, type CampPartId, type PlanId,
+  CAMP_ID, CAMP_MIN_PARTS, CAMP_PARTS, COURSE_ORDER, TEN_MONTHS_ID, campFromPrice, courseKind, campPartPrice, campPartsDates, campPartsLabel, formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, isRegistrationClosed, parseCampParts, SEATS_LEFT, type CampPartId, type PlanId,
 } from "@/lib/courses";
 import { promoDiscount, PROMO_ENDS_AT, PUBLIC_PROMO, type AppliedPromo } from "@/lib/promo";
 import { useEarlyBird } from "@/lib/useEarlyBird";
@@ -579,6 +579,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                               {SEATS_LEFT[c.id] ? <SeatsSticker course={c.id} className="er-seats" /> : null}
                             </span>
                             <span className="er-course-body">
+                              <i className="er-kind">{courseKind(c.id)}</i>
                               <b>{c.name}</b>
                               <small>{c.id === CAMP_ID ? `${c.ageGroup} · ${c.startsOn} · any 2 or all 3 courses` : `${c.ageGroup} · ${c.duration} · ${c.schedule.shortDays}`}</small>
                               {c.id === CAMP_ID ? (

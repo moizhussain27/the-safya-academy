@@ -61,6 +61,14 @@ export function campPartsLabel(ids: CampPartId[]): string {
   return ids.length === CAMP_PARTS.length ? `Full camp: ${names}` : names;
 }
 
+/** The chosen camp days in words: "28 December to 31 December", or "28–29 December and 1–3 January" with a gap. */
+export function campSpan(ids: CampPartId[]): string {
+  const p = CAMP_PARTS.filter((x) => ids.includes(x.id));
+  if (!p.length) return CAMP_DATES_LABEL;
+  const gap = p.length === 2 && !ids.includes("python");
+  return gap ? p.map((x) => x.dates).join(" and ") : `${p[0].dates.replace(/–\d+/, "")} to ${p[p.length - 1].dates.replace(/\d+–/, "")}`;
+}
+
 /** Class dates of the chosen camp courses: "28–29 Dec, 1–3 Jan". */
 export function campPartsDates(ids: CampPartId[]): string {
   return ids.length === CAMP_PARTS.length ? CAMP_DATES_LABEL : CAMP_PARTS.filter((p) => ids.includes(p.id)).map((p) => p.shortDates).join(", ");
@@ -118,6 +126,9 @@ export interface Course {
   earlyBirdLabel?: string;
   /** First class, or the camp dates, for the enrollment form. */
   startsOn?: string;
+  /** Last day a new student can still start with the class (YYYY-MM-DD): the first class of the last batch.
+      The site stops suggesting the course after it. Without one, the course has no fixed start date. */
+  joinBy?: string;
   /** No certificate has been promised for this course. */
   noCertificate?: boolean;
   /** Last class of a camp (YYYY-MM-DD). */
@@ -161,6 +172,8 @@ export const COURSES: Record<string, Course> = {
     tagline: "Turn screen time into creative time by building games, animations & interactive projects.",
     duration: "4 Months",
     durationMonths: 4,
+    startsOn: SCRATCH_BATCH_START_LABEL,
+    joinBy: "2026-12-26",
     format: "Live Online Classes",
     classDuration: "1 Hour",
     classesPerWeek: 2,
@@ -205,19 +218,20 @@ export const COURSES: Record<string, Course> = {
     tagline: "Master essential everyday computer skills — fast English typing, MS Word, MS Excel & Canva design.",
     duration: "2 Months",
     durationMonths: 2,
+    startsOn: SCRATCH_BATCH_START_LABEL,
+    joinBy: "2026-12-26",
     format: "Live Online Classes",
-    classDuration: "1 Hour",
+    classDuration: "1.5 Hours",
     classesPerWeek: 2,
     ageGroup: "Beginners & Students (Ages 7+)",
     pagePath: "/courses/computer-basics",
     schedule: {
-      days: "Tuesday & Thursday",
-      shortDays: "Tue & Thu",
-      activeDayIndices: [1, 3],
+      days: "Saturday & Sunday",
+      shortDays: "Sat & Sun",
+      activeDayIndices: [5, 6],
       batchFieldLabel: "Preferred Time Slot",
       batches: [
-        { id: "batch-1", label: "Afternoon", time: "3:00 PM – 4:00 PM", days: "Tuesday & Thursday", shortDays: "Tue & Thu", icon: "sun" },
-        { id: "batch-2", label: "Evening", time: "8:00 PM – 9:00 PM", days: "Tuesday & Thursday", shortDays: "Tue & Thu", icon: "moon" },
+        { id: "morning", label: "Morning", time: "11:30 AM – 1:00 PM", days: "Saturday & Sunday", shortDays: "Sat & Sun", icon: "sun" },
       ],
     },
     enrollment: {
@@ -250,6 +264,7 @@ export const COURSES: Record<string, Course> = {
     duration: "7 Days",
     durationMonths: 1,
     startsOn: CAMP_DATES_LABEL,
+    joinBy: CAMP_REGISTRATION_CLOSES,
     wholeLabel: "full 7-day camp",
     earlyBirdDeadline: CAMP_EARLY_BIRD_DEADLINE,
     earlyBirdLabel: CAMP_EARLY_BIRD_LABEL,
@@ -291,6 +306,7 @@ export const COURSES: Record<string, Course> = {
     duration: "6 Months",
     durationMonths: 6,
     startsOn: NEW_COURSES_START_LABEL,
+    joinBy: "2027-01-16",
     noCertificate: true,
     earlyBirdDeadline: NEW_COURSES_EARLY_BIRD_DEADLINE,
     earlyBirdLabel: NEW_COURSES_EARLY_BIRD_LABEL,
@@ -333,6 +349,7 @@ export const COURSES: Record<string, Course> = {
     duration: "4 Months",
     durationMonths: 4,
     startsOn: NEW_COURSES_START_LABEL,
+    joinBy: "2027-01-11",
     noCertificate: true,
     earlyBirdDeadline: NEW_COURSES_EARLY_BIRD_DEADLINE,
     earlyBirdLabel: NEW_COURSES_EARLY_BIRD_LABEL,
@@ -372,6 +389,7 @@ export const COURSES: Record<string, Course> = {
     duration: "4 Months",
     durationMonths: 4,
     startsOn: PYTHON_START_LABEL,
+    joinBy: "2027-01-12",
     noCertificate: true,
     earlyBirdDeadline: NEW_COURSES_EARLY_BIRD_DEADLINE,
     earlyBirdLabel: NEW_COURSES_EARLY_BIRD_LABEL,
@@ -411,6 +429,7 @@ export const COURSES: Record<string, Course> = {
     duration: "10 Months",
     durationMonths: 10,
     startsOn: TEN_MONTHS_START_LABEL,
+    joinBy: "2027-01-09",
     wholeLabel: "full 10-month plan",
     format: "Live Online Classes",
     classDuration: "1 Hour",
@@ -589,4 +608,87 @@ export function getPlanPricing(courseId: string, planId: string, now: Date = new
     deadlineLabel: course.earlyBirdLabel ?? EARLY_BIRD_LABEL,
     timezone: TIMEZONE,
   };
+}
+
+/* ---------- Short facts for the course cards and the course guide ----------
+   Pages print them on the server; SiteEffects prints them again in the browser (data-live="..."),
+   so a page that was built before a deadline is still right after it. */
+
+/** The name parents see on the course cards and in the guide. */
+export const courseTitle = (courseId: string): string =>
+  courseId === CAMP_ID ? "Winter Camp" : courseId === TEN_MONTHS_ID ? "Certified Game Developer" : COURSES[courseId].name;
+
+/** Can a new student still start this course with the class? */
+export function isOpenToJoin(courseId: string, now: Date = new Date()): boolean {
+  const by = COURSES[courseId]?.joinBy;
+  return !by || getKarachiDateString(now) <= by;
+}
+
+/** "Monthly course · 4 months", "10-month plan", or for the camp its number of days.
+    Two camp courses are 4 or 5 days; only all three are 7. */
+export function courseKind(courseId: string, campParts?: CampPartId[]): string {
+  const c = COURSES[courseId];
+  if (courseId === CAMP_ID) {
+    const sum = (n: number[]) => n.reduce((a, b) => a + b, 0);
+    if (campParts?.length) return `Holiday camp · ${sum(CAMP_PARTS.filter((p) => campParts.includes(p.id)).map((p) => p.dayCount))} days`;
+    const days = CAMP_PARTS.map((p) => p.dayCount).sort((a, b) => a - b);
+    return `Holiday camp · ${sum(days.slice(0, CAMP_MIN_PARTS))} to ${sum(days)} days`;
+  }
+  return c.pricing.monthly ? `Monthly course · ${c.durationMonths} months` : `${c.durationMonths}-month plan`;
+}
+
+const noYear = (label: string) => label.replace(/ \d{4}$/, "");
+
+/** "26 December", or "11 or 16 January" when two groups start on different days. */
+export function startText(courseId: string, now: Date = new Date()): string {
+  const c = COURSES[courseId];
+  if (!isOpenToJoin(courseId, now)) return "Ask us";
+  const dates = c.schedule.batches.flatMap((b) => (b.startsOn ? [noYear(b.startsOn)] : []));
+  if (dates.length < 2) return noYear(c.startsOn ?? "Open now");
+  const month = dates[0].split(" ")[1];
+  return dates.every((d) => d.endsWith(month)) ? `${dates.map((d) => d.split(" ")[0]).join(" or ")} ${month}` : dates.join(" or ");
+}
+
+/** "3:00 PM – 4:00 PM" -> "3–4 PM", with spaces that never break across lines. */
+const shortTime = (t: string) => t.replace(/:00/g, "").replace(/^(\S+) (AM|PM) – (\S+) \2$/, "$1–$3 $2").replace(/ /g, "\u00a0");
+
+/** Class days with their times: [{ days: "Sat & Sun", time: "3–4 PM or 8–9 PM" }]. */
+export function classTimes(courseId: string): { days: string; time: string }[] {
+  const byDays = new Map<string, string[]>();
+  for (const b of COURSES[courseId].schedule.batches) byDays.set(b.shortDays, [...(byDays.get(b.shortDays) ?? []), shortTime(b.time)]);
+  return [...byDays].map(([days, times]) => ({ days, time: times.join(" or\u00a0") }));
+}
+
+/** The least a parent can really pay for the camp: its cheapest two courses. */
+export function campMinTotal(now: Date = new Date()): number {
+  return CAMP_PARTS.map((p) => campPartPrice(p.id, now)).sort((a, b) => a - b).slice(0, CAMP_MIN_PARTS).reduce((n, x) => n + x, 0);
+}
+
+/** A fee in parts: the price, its unit, the old price, and at most one short line about an offer. */
+export function feeParts(courseId: string, now: Date = new Date(), campParts?: CampPartId[]): { fee: string; per: string; was: string; offer: string; total: string } {
+  const c = COURSES[courseId];
+  const mo = courseId === CAMP_ID ? null : getPlanPricing(courseId, "monthly", now);
+  const one = getPlanPricing(courseId, "onetime", now, campParts);
+  const p = mo ?? one!;
+  const till = p.isEarlyBird && p.activeAmount < p.regularAmount ? `Offer till ${noYear(p.deadlineLabel)}` : "";
+  const saves = mo && one ? mo.courseTotal - one.activeAmount : 0;
+  return {
+    fee: p.formattedActive,
+    per: mo ? "/month" : "paid once",
+    was: till ? p.formattedRegular : p.compareAt ? formatPKR(p.compareAt) : "",
+    offer: till || (saves > 0 ? `Pay once: ${one!.formattedActive}. Save ${formatPKR(saves)}` : ""),
+    total: mo ? `${formatPKR(mo.courseTotal)} for ${c.durationMonths} months` : "",
+  };
+}
+
+/** Text for one data-live="kind:course" slot. */
+export function liveText(key: string, now: Date = new Date()): string {
+  const [kind, id] = key.split(":");
+  switch (kind) {
+    case "start": return startText(id, now);
+    case "fee": case "was": case "offer": return feeParts(id, now)[kind];
+    case "seats": return SEATS_LEFT[id] && isOpenToJoin(id, now) ? `${SEATS_LEFT[id]} seats left` : "";
+    case "camp-min": return formatPKR(campMinTotal(now));
+    default: return "";
+  }
 }

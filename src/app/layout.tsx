@@ -3,7 +3,7 @@ import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import IconSprite from "@/components/IconSprite";
 import SiteEffects from "@/components/SiteEffects";
-import CampPopup from "@/components/camp/CampPopup";
+import Guide from "@/components/guide/Guide";
 import "./globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -62,7 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a className="skip-link" href="#main">Skip to content</a>
         {children}
         <SiteEffects />
-        <CampPopup />
+        <Guide />
       </body>
     </html>
   );

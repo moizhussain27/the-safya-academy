@@ -110,6 +110,7 @@
 .ncv-card ul { display: grid; gap: 6px; margin: 6px 0 0; padding: 14px 0 0; border-top: 2px solid currentColor; list-style: none; font-size: 1.05rem; font-weight: 600; }
 .ncv-card li::before { content: "✓"; margin-right: 8px; font-weight: 800; }
 .ncv-or { align-self: center; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #FF7A1A; color: #fff; font: 800 1.1rem var(--font-display); }
+.ncv-next { margin-top: 8px; font-weight: 800; text-decoration: underline; text-underline-offset: 5px; }
 .ncv-tip { margin: 22px 0 0; font-size: 1.12rem; font-weight: 600; }
 @media (max-width: 760px) {
   .ncv-pair { grid-template-columns: minmax(0, 1fr); }
