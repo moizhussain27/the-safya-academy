@@ -6,7 +6,6 @@ import SectionNav from "@/components/scratch/SectionNav";
 import Roadmap from "@/components/scratch/Roadmap";
 import ProjectShowcase from "@/components/scratch/ProjectShowcase";
 import LiveClasses from "@/components/scratch/LiveClasses";
-import Confidence from "@/components/scratch/Confidence";
 import Certification from "@/components/scratch/Certification";
 import StickyRegister from "@/components/scratch/StickyRegister";
 import MotionRoot from "@/components/scratch/MotionRoot";
@@ -65,7 +64,6 @@ const NAV = [
   { id: "curriculum", label: "4-Month Plan" },
   { id: "projects", label: "Projects" },
   { id: "live-classes", label: "Live Classes" },
-  { id: "confidence", label: "Confidence" },
   { id: "certificate", label: "Certificate" },
   { id: "pricing", label: "Fees & Times" },
   { id: "faqs", label: "FAQs" },
@@ -154,7 +152,6 @@ export default function ScratchCoursePage() {
         </section>
 
         <LiveClasses />
-        <Confidence />
         <Certification />
 
 
