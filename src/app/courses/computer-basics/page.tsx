@@ -46,13 +46,6 @@ export default function ComputerBasicsPage() {
       active="courses"
       cta={{"label":"Enroll in Computer Basics","href":"/enroll?course=computer-basics","variant":"accent"}}
       waText="Hello The Safya Academy! I have a question about the Computer Basics course."
-      ebBar={
-      <>
-        <span className="eb-tag">Early Bird</span>
-        <span>Pay <strong>Rs. 3,000/month</strong> <s>Rs. 3,500</s> and save <strong>Rs. 1,000</strong> on the course. <b className="eb-count" data-eb-countdown="">Ends 20 December 2026</b></span>
-        <Link className="eb-bar-link" href="/enroll?course=computer-basics">Enroll Now →</Link>
-      </>
-    }
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* ============ HERO ============ */}
@@ -194,7 +187,6 @@ export default function ComputerBasicsPage() {
               </div>
             </article>
           </div>
-          <p className="cbm-tm">Microsoft Word and Microsoft Excel are trademarks of Microsoft Corporation. Canva is a trademark of Canva Pty Ltd. They are named here only to describe the software students learn; The Safya Academy is not affiliated with or endorsed by these companies.</p>
         </div>
       </section>
       {/* ============ COURSE DETAILS & SCHEDULE (SATURDAY & SUNDAY) ============ */}
@@ -265,15 +257,13 @@ export default function ComputerBasicsPage() {
           <div className="section-head reveal">
             <p className="kicker">Computer Basics Fees</p>
             <h2 id="priceTitle">Fees for the complete 2-month course</h2>
-            <p className="section-sub">Choose monthly payments or save more with a single one-time payment for all 4 modules.</p>
+            <p className="section-sub">Pay month by month, or once for both months.</p>
           </div>
-          <div className="eb-notice reveal" data-early-bird-only=""><span className="eb-tag">Early Bird Discount</span> <span>Register by <strong>20 December 2026</strong> (Asia/Karachi time) to get Early Bird pricing. Regular pricing applies automatically after the deadline.</span></div>
           <div className="price-grid">
             <article className="price-card reveal" aria-labelledby="cbMonthly">
               <h3 id="cbMonthly">Monthly Plan</h3>
               <p className="price"><span className="cur">Rs.</span> <span data-price-course="computer-basics" data-price-plan="monthly" data-price-part="active-number">3,000</span> <span className="per">/ month</span></p>
-              <p className="price-compare" data-early-bird-only=""><s data-price-course="computer-basics" data-price-plan="monthly" data-price-part="regular">Rs. 3,500</s> <span className="eb-save-chip">Save <span data-price-course="computer-basics" data-price-plan="monthly" data-price-part="savings">Rs. 500</span>/mo</span></p>
-              <p className="price-note" data-regular-only="">Regular monthly fee · Pay month by month</p>
+              <p className="price-note">2 payments, Rs. 6,000 in total</p>
               <ul className="price-list">
                 <li><svg><use href="#i-check"></use></svg>Flexible monthly payments across 2 months</li>
                 <li><svg><use href="#i-check"></use></svg>Includes Typing, MS Word, MS Excel &amp; Canva</li>
@@ -282,11 +272,9 @@ export default function ComputerBasicsPage() {
               <Link href="/enroll?course=computer-basics&plan=monthly" className="btn btn-outline btn-block">Enroll Monthly</Link>
             </article>
             <article className="price-card featured reveal" aria-labelledby="cbOnetime">
-              <span className="ribbon">Best Value · Save <span data-price-course="computer-basics" data-price-plan="onetime" data-price-part="bundle-savings">Rs. 500</span></span>
               <h3 id="cbOnetime">One-Time Payment Plan</h3>
-              <p className="price"><span className="cur">Rs.</span> <span data-price-course="computer-basics" data-price-plan="onetime" data-price-part="active-number">5,500</span> <span className="per">/ 2 months</span></p>
-              <p className="price-compare" data-early-bird-only=""><s data-price-course="computer-basics" data-price-plan="onetime" data-price-part="regular">Rs. 6,000</s> <span className="eb-save-chip">Early Bird · Save Rs. 500</span></p>
-              <p className="price-note" data-regular-only="">Regular one-time fee · Save Rs. 1,000 vs monthly</p>
+              <p className="price"><span className="cur">Rs.</span> <span data-price-course="computer-basics" data-price-plan="onetime" data-price-part="active-number">6,000</span> <span className="per">/ 2 months</span></p>
+              <p className="price-note">One payment for both months</p>
               <ul className="price-list">
                 <li><svg><use href="#i-check"></use></svg>Complete 2-month Computer Basics course paid once</li>
                 <li><svg><use href="#i-check"></use></svg>Includes Typing, MS Word, MS Excel &amp; Canva</li>
@@ -323,12 +311,6 @@ export default function ComputerBasicsPage() {
               <summary>Do students need prior computer knowledge?<span className="faq-ico" aria-hidden="true"></span></summary>
               <div className="faq-body">
                 <p>Not at all. The course is beginner-friendly and starts with clear, step-by-step guidance.</p>
-              </div>
-            </details>
-            <details className="faq">
-              <summary>How long does the Early Bird discount last?<span className="faq-ico" aria-hidden="true"></span></summary>
-              <div className="faq-body">
-                <p>Early Bird pricing (<b>Rs. 3,000/month</b> or <b>Rs. 5,500 one-time</b>) is valid for registrations completed by <b>20 December 2026</b> (Asia/Karachi time). Regular pricing (Rs. 3,500/month or Rs. 6,000 one-time) applies automatically afterward.</p>
               </div>
             </details>
           </div>
