@@ -198,8 +198,10 @@ export const COURSES: Record<string, Course> = {
       parentRequiredUnderAge: 16,
     },
     pricing: {
-      monthly: { id: "monthly", name: "Monthly Plan", shortName: "Monthly", regular: 5000, earlyBird: 4200, periodLabel: "/ month", description: "Pay month by month across the 4-month course" },
-      onetime: { id: "onetime", name: "One-Time Payment Plan", shortName: "One-Time", regular: 15000, earlyBird: 10000, periodLabel: "/ 4 months", description: "Complete 4-month course paid upfront" },
+      // The Early Bird offer (Rs. 4,200 a month / Rs. 10,000 once) ended on 20 December 2026.
+      // Setting it equal to the regular fee means no page can show it, even before the date check runs.
+      monthly: { id: "monthly", name: "Monthly Plan", shortName: "Monthly", regular: 5000, earlyBird: 5000, periodLabel: "/ month", description: "Pay month by month across the 4-month course" },
+      onetime: { id: "onetime", name: "One-Time Payment Plan", shortName: "One-Time", regular: 15000, earlyBird: 15000, periodLabel: "/ 4 months", description: "Complete 4-month course paid upfront" },
     },
     highlights: [
       "Scratch visual block programming",

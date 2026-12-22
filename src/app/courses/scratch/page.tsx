@@ -10,7 +10,7 @@ import Certification from "@/components/scratch/Certification";
 import StickyRegister from "@/components/scratch/StickyRegister";
 import MotionRoot from "@/components/scratch/MotionRoot";
 import { PROJECT_RANGE } from "@/lib/scratchProgram";
-import { SCRATCH_BATCH_START_LABEL } from "@/lib/courses";
+import { COURSES, SCRATCH_BATCH_START_LABEL, formatPKR } from "@/lib/courses";
 import { SAFYA_CONFIG, waLink } from "@/lib/config";
 import "./scratch.css";
 import "@/components/camp/camp.css";
@@ -40,6 +40,11 @@ const jsonLd = {
   },
 };
 
+// The Early Bird offer ended on 20 December 2026: Scratch is at its regular fees everywhere.
+const SCRATCH_PLANS = COURSES.scratch.pricing;
+const MONTHLY_FEE = formatPKR(SCRATCH_PLANS.monthly!.regular);
+const ONETIME_FEE = formatPKR(SCRATCH_PLANS.onetime!.regular);
+
 const FAQS = [
   {
     q: "Is Scratch suitable for complete beginners?",
@@ -51,8 +56,8 @@ const FAQS = [
     a: <>The course runs for <b>4 months</b> and the new batch starts on <b>26 December 2026</b>. You can pay monthly, or pay once for all 4 months and save compared with paying month by month.</>,
   },
   {
-    q: "How does Early Bird pricing work?",
-    a: <>Registrations completed by <b>20 December 2026</b> (Pakistan time) qualify for Early Bird fees: <b>Rs. 10,000</b> one-time for all 4 months, or <b>Rs. 4,200/month</b>. After 20 December 2026, regular fees apply automatically: Rs. 15,000 one-time, or Rs. 5,000/month.</>,
+    q: "What are the fees?",
+    a: <><b>{MONTHLY_FEE}</b> a month, or <b>{ONETIME_FEE}</b> paid once for all 4 months.</>,
   },
   {
     q: "Is support available outside class hours?",
@@ -72,28 +77,12 @@ const NAV = [
 const ENROLL = "/enroll?course=scratch";
 const WA_TEXT = "Hello The Safya Academy! I have a question about the Scratch Programming course.";
 
-/** Monthly fee with its Early Bird price; SiteEffects keeps the numbers right after the deadline. */
-function Price({ plan, part }: { plan: "monthly" | "onetime"; part: string }) {
-  const fallback: Record<string, string> = {
-    "monthly:active": "Rs. 4,200", "monthly:regular": "Rs. 5,000", "monthly:course-total": "Rs. 16,800",
-    "onetime:active": "Rs. 10,000", "onetime:regular": "Rs. 15,000", "onetime:per-month": "Rs. 2,500", "onetime:bundle-savings": "Rs. 6,800",
-  };
-  return <span data-price-course="scratch" data-price-plan={plan} data-price-part={part} suppressHydrationWarning>{fallback[`${plan}:${part}`]}</span>;
-}
-
 export default function ScratchCoursePage() {
   return (
     <PageShell
       active="courses"
       cta={{ label: "Enroll Now", href: ENROLL, variant: "primary" }}
       waText={WA_TEXT}
-      ebBar={
-      <>
-        <span className="eb-tag">Early Bird</span>
-        <span>Full 4-month course for <strong>Rs. 10,000</strong> <s>Rs. 15,000</s>. You save <strong>Rs. 5,000</strong>. <b className="eb-count" data-eb-countdown="">Ends 20 December 2026</b></span>
-        <Link className="eb-bar-link" href={ENROLL}>Register Now →</Link>
-      </>
-    }
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <MotionRoot>
@@ -128,7 +117,7 @@ export default function ScratchCoursePage() {
                 <div><dt>Age</dt><dd>7 to 15 <small>years old</small></dd></div>
                 <div><dt>Course length</dt><dd>4 months <small>starts {SCRATCH_BATCH_START_LABEL}</small></dd></div>
                 <div className="fx-time"><dt>Live classes, pick one</dt><dd>Sat &amp; Sun, 3–4 PM</dd><dd>Sat &amp; Sun, 8–9 PM</dd></div>
-                <div className="fx-fee"><dt>Fee</dt><dd><Price plan="monthly" part="active" /> <s data-early-bird-only=""><Price plan="monthly" part="regular" /></s> <small>a month</small></dd></div>
+                <div className="fx-fee"><dt>Fee</dt><dd>{MONTHLY_FEE} <small>a month</small></dd></div>
               </dl>
               <Link className="btn btn-lg" href={ENROLL}>Enroll Now</Link>
             </div>
@@ -164,17 +153,13 @@ export default function ScratchCoursePage() {
               <div className="sc-plans">
                 <article className="sc-plan">
                   <h3>Pay monthly</h3>
-                  <p className="sc-plan-now"><Price plan="monthly" part="active" /> <small>a month</small></p>
-                  <p className="sc-plan-was" data-early-bird-only=""><s><Price plan="monthly" part="regular" /></s> Early Bird price</p>
-                  <p>4 payments, <Price plan="monthly" part="course-total" /> in total.</p>
+                  <p className="sc-plan-now">{MONTHLY_FEE} <small>a month</small></p>
                   <Link className="btn btn-lg sc-plan-btn" href={`${ENROLL}&plan=monthly`}>Pay monthly</Link>
                 </article>
                 <article className="sc-plan is-best">
                   <span className="sc-plan-tag">Best value</span>
                   <h3>Pay once</h3>
-                  <p className="sc-plan-now"><Price plan="onetime" part="active" /> <small>for 4 months</small></p>
-                  <p className="sc-plan-was" data-early-bird-only=""><s><Price plan="onetime" part="regular" /></s> Early Bird price</p>
-                  <p>Works out to <Price plan="onetime" part="per-month" /> a month, <Price plan="onetime" part="bundle-savings" /> less than monthly.</p>
+                  <p className="sc-plan-now">{ONETIME_FEE} <small>for all 4 months</small></p>
                   <Link className="btn btn-lg sc-plan-btn" href={`${ENROLL}&plan=onetime`}>Pay once</Link>
                 </article>
               </div>
