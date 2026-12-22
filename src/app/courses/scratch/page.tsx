@@ -149,8 +149,8 @@ export default function ScratchCoursePage() {
         <section className="sc-proj" id="projects" aria-labelledby="projTitle">
           <div className="container">
             <div className="sc-proj-head">
-              <h2 id="projTitle"><span className="sc-big">{PROJECT_RANGE}</span> things they build. <span className="sc-pop">Play two of them here.</span></h2>
-              <p>Games, animations, stories, quiz apps and moving art. Every idea in the course turns into something your child made and can show.</p>
+              <h2 id="projTitle"><span className="sc-big">{PROJECT_RANGE}</span> projects, <span className="nw">step by step.</span> <span className="sc-pop">Try two of them here.</span></h2>
+              <p>From a first talking character to a full platformer game. Each project is a little harder than the last, and every one is something your child made and can show.</p>
             </div>
             <ProjectShowcase />
             <p className="sx-disclaimer">Example projects created by The Safya Academy to show the types of work students build. They are not student submissions.</p>
