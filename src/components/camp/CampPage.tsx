@@ -65,6 +65,7 @@ export default function CampPage({ id }: { id: CampId }) {
   return (
     <PageShell
       active="courses"
+      certBand={!isGame}
       cta={{ label: "Enroll Now", href: enroll, variant: "primary" }}
       waText={`Hello The Safya Academy! I have a question about the ${course.name} course.`}
       ebCourse={id}
