@@ -28,7 +28,14 @@ function MiniStage({ anim }: { anim: Anim }) {
       <rect y="138" width="320" height="42" fill="#7FCB7A" />
       <rect y="138" width="320" height="6" fill="#5DB35A" />
 
-      {anim === "walk" && <g className="sx-m-crate"><rect x="0" y="112" width="26" height="26" rx="3" fill="#C98A4B" stroke="#9A6430" strokeWidth="2.5" /></g>}
+      {anim === "walk" && (
+        <>
+          {/* The crate stays put; the cat jumps over it and reaches the flag. */}
+          <g className="sx-m-crate"><rect x="150" y="112" width="26" height="26" rx="3" fill="#C98A4B" stroke="#9A6430" strokeWidth="2.5" /><path d="M153 115l20 20M173 115l-20 20" stroke="#9A6430" strokeWidth="2" /></g>
+          <g className="sx-m-goal"><rect x="292" y="86" width="3" height="52" fill="#0F1B3D" /><path d="M295 88h20l-6 8 6 8h-20z" fill="#FF8C1A" /></g>
+          <g className="sx-m-win"><rect x="104" y="20" width="112" height="30" rx="10" fill="#0F1B3D" /><text x="160" y="40" textAnchor="middle" fontSize="15" fontWeight="800" fill="#FFD43B" fontFamily="sans-serif">You win!</text></g>
+        </>
+      )}
       {(anim === "score" || anim === "collect" || anim === "repeat") && (
         <g className="sx-m-stars">
           <use href="#i-star-fill" x="150" y="70" width="22" height="22" />

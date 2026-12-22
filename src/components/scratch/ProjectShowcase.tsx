@@ -5,12 +5,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 type Kind = "Game" | "Animation" | "Story" | "Interactive App";
 
 const TABS: { id: string; num: string; title: string; sub: string; kind: Kind }[] = [
-  { id: "game", num: "01", title: "Platform Games", sub: "Jump, dodge and win", kind: "Game" },
-  { id: "story", num: "02", title: "Animated Stories", sub: "Characters that talk", kind: "Story" },
+  // Easiest first, in the order the course teaches them.
+  { id: "story", num: "01", title: "Animated Stories", sub: "Characters that talk", kind: "Story" },
+  { id: "art", num: "02", title: "Creative Animations", sub: "Patterns and effects", kind: "Animation" },
   { id: "move", num: "03", title: "Character Movement", sub: "Control with arrow keys", kind: "Interactive App" },
   { id: "score", num: "04", title: "Score-Based Games", sub: "Play it right here", kind: "Game" },
   { id: "quiz", num: "05", title: "Quiz App", sub: "Ask, answer, score", kind: "Interactive App" },
-  { id: "art", num: "06", title: "Creative Animations", sub: "Patterns and effects", kind: "Animation" },
+  { id: "game", num: "06", title: "Platform Games", sub: "Jump, dodge and win", kind: "Game" },
 ];
 
 const KIND_CLASS: Record<Kind, string> = { Game: "k-game", Animation: "k-anim", Story: "k-story", "Interactive App": "k-app" };
@@ -151,7 +152,7 @@ function Spiro() {
 }
 
 export default function ProjectShowcase() {
-  const [active, setActive] = useState("game");
+  const [active, setActive] = useState(TABS[0].id);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   function activate(id: string, focus: boolean) {
