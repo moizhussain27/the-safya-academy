@@ -5,10 +5,13 @@ import PageShell from "@/components/PageShell";
 import SectionNav from "@/components/scratch/SectionNav";
 import Roadmap from "@/components/scratch/Roadmap";
 import ProjectShowcase from "@/components/scratch/ProjectShowcase";
+import LiveClasses from "@/components/scratch/LiveClasses";
+import Confidence from "@/components/scratch/Confidence";
+import Certification from "@/components/scratch/Certification";
 import CertTeaser from "@/components/home/CertTeaser";
 import StickyRegister from "@/components/scratch/StickyRegister";
 import MotionRoot from "@/components/scratch/MotionRoot";
-import { CERT_PASS_MARK, PROJECT_RANGE } from "@/lib/scratchProgram";
+import { PROJECT_RANGE } from "@/lib/scratchProgram";
 import { SCRATCH_BATCH_START_LABEL } from "@/lib/courses";
 import { SAFYA_CONFIG, waLink } from "@/lib/config";
 import "./scratch.css";
@@ -63,6 +66,7 @@ const NAV = [
   { id: "curriculum", label: "4-Month Plan" },
   { id: "projects", label: "Projects" },
   { id: "live-classes", label: "Live Classes" },
+  { id: "confidence", label: "Confidence" },
   { id: "certificate", label: "Certificate" },
   { id: "pricing", label: "Fees & Times" },
   { id: "faqs", label: "FAQs" },
@@ -70,13 +74,6 @@ const NAV = [
 
 const ENROLL = "/enroll?course=scratch";
 const WA_TEXT = "Hello The Safya Academy! I have a question about the Scratch Programming course.";
-
-const CLASS_POINTS = [
-  { title: "Live, never recorded", text: "Two 1-hour classes every Saturday and Sunday, with an instructor who sees your child’s work and answers back." },
-  { title: "Show and tell, every class", text: "Children present what they built, explain how their code works and ask questions. Speaking up becomes normal." },
-  { title: "Help between classes", text: "Homework after every class, and 24/7 learning support on WhatsApp when a sprite will not move." },
-  { title: "Student of the Month", text: "Every month one student is recognised for growing the most as a learner, not for being the fastest coder." },
-];
 
 /** Monthly fee with its Early Bird price; SiteEffects keeps the numbers right after the deadline. */
 function Price({ plan, part }: { plan: "monthly" | "onetime"; part: string }) {
@@ -157,33 +154,9 @@ export default function ScratchCoursePage() {
           </div>
         </section>
 
-        {/* ============ HOW CLASSES WORK ============ */}
-        <section className="sc-class" id="live-classes" aria-labelledby="classTitle">
-          <div className="container">
-            <h2 id="classTitle">A real teacher. <span>Every class live.</span></h2>
-            <ol className="sc-points">
-              {CLASS_POINTS.map((p, i) => (
-                <li key={p.title}><b>0{i + 1}</b><h3>{p.title}</h3><p>{p.text}</p></li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* ============ CERTIFICATE ============ */}
-        <section className="sc-cert" id="certificate" aria-labelledby="certTitle">
-          <div className="container sc-cert-grid">
-            <p className="sc-cert-mark" aria-hidden="true">{CERT_PASS_MARK}<small>%</small></p>
-            <div>
-              <h2 id="certTitle">A certificate they earn, not one they are given.</h2>
-              <p>The course ends with a final exam. A score of <b>{CERT_PASS_MARK}% or above</b> earns The Safya Academy certificate of course completion.</p>
-              <ol className="sc-tries">
-                <li><b>Final exam</b><span>First attempt</span></li>
-                <li><b>Retest 1</b><span>One week later, if below {CERT_PASS_MARK}%</span></li>
-                <li><b>Retest 2</b><span>One more week to prepare</span></li>
-              </ol>
-            </div>
-          </div>
-        </section>
+        <LiveClasses />
+        <Confidence />
+        <Certification />
 
         <CertTeaser />
 
