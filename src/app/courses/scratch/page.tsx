@@ -150,41 +150,47 @@ export default function ScratchCoursePage() {
 
         {/* ============ FEES & TIMES ============ */}
         <section className="cp-info sc-fees" id="pricing" aria-labelledby="priceTitle">
-          <div className="container cp-info-grid">
-            <div>
+          <div className="container">
+            <div className="sc-fees-head">
               <h2 id="priceTitle">One course, two ways to pay.</h2>
               <p className="sc-fees-sub">Both cover the complete 4 months. Paying once costs less.</p>
+            </div>
+            <div className="sc-fees-grid">
               <div className="sc-plans">
                 <article className="sc-plan">
                   <h3>Pay monthly</h3>
                   <p className="sc-plan-now">{MONTHLY_FEE} <small>a month</small></p>
+                  <p className="sc-plan-note">{MONTHLY_TOTAL} in total</p>
                   <Link className="btn btn-lg sc-plan-btn" href={`${ENROLL}&plan=monthly`}>Pay monthly</Link>
                 </article>
                 <article className="sc-plan is-best">
                   <span className="sc-plan-tag">Best value</span>
                   <h3>Pay once</h3>
                   <p className="sc-plan-now">{ONETIME_FEE} <small>for all 4 months</small></p>
-                  <p className="sc-save"><b>You save {ONETIME_SAVES}</b><span>Monthly adds up to <s>{MONTHLY_TOTAL}</s></span></p>
+                  <p className="sc-plan-note is-save">You save {ONETIME_SAVES}</p>
                   <Link className="btn btn-lg sc-plan-btn" href={`${ENROLL}&plan=onetime`}>Pay once</Link>
                 </article>
               </div>
-            </div>
-            <aside className="cp-fee sc-times" aria-labelledby="timesTitle">
-              <img className="cp-fee-art sc-fee-cat" src="/images/scratch-cat.webp" width={320} height={320} alt="" loading="lazy" decoding="async" />
-              <h2 id="timesTitle">Pick your class time</h2>
-              <div className="cp-times">
-                <Link href={`${ENROLL}&batch=afternoon`}><b>Afternoon</b><span>3–4 PM</span><small>Saturday &amp; Sunday · Pakistan time</small></Link>
-                <Link href={`${ENROLL}&batch=evening`}><b>Evening</b><span>8–9 PM</span><small>Saturday &amp; Sunday · Pakistan time</small></Link>
+              <div className="sc-both">
+                <h3>Included both ways</h3>
+                <ul>
+                  <li>2 live classes a week, 1 hour each</li>
+                  <li><b>{PROJECT_RANGE}</b> practical projects</li>
+                  <li>24/7 learning support on WhatsApp</li>
+                  <li>Homework and practice after every class</li>
+                  <li>Final exam, with a certificate for students who pass</li>
+                </ul>
               </div>
-              <ul>
-                <li>2 live classes a week, 1 hour each</li>
-                <li><b>{PROJECT_RANGE}</b> practical projects</li>
-                <li>24/7 learning support on WhatsApp</li>
-                <li>Homework and practice after every class</li>
-                <li>Final exam, with a certificate for students who pass</li>
-              </ul>
-              <p className="cp-fee-both">First class on {SCRATCH_BATCH_START_LABEL}. Questions? <a href={waLink(WA_TEXT)} target="_blank" rel="noopener">Ask on WhatsApp</a></p>
-            </aside>
+              <aside className="cp-fee sc-times" aria-labelledby="timesTitle">
+                <img className="cp-fee-art sc-fee-cat" src="/images/scratch-cat.webp" width={320} height={320} alt="" loading="lazy" decoding="async" />
+                <h2 id="timesTitle">Pick your class time</h2>
+                <div className="cp-times">
+                  <Link href={`${ENROLL}&batch=afternoon`}><b>Afternoon</b><span>3–4 PM</span><small>Saturday &amp; Sunday · Pakistan time</small></Link>
+                  <Link href={`${ENROLL}&batch=evening`}><b>Evening</b><span>8–9 PM</span><small>Saturday &amp; Sunday · Pakistan time</small></Link>
+                </div>
+                <p className="cp-fee-both">First class on {SCRATCH_BATCH_START_LABEL}. Questions? <a href={waLink(WA_TEXT)} target="_blank" rel="noopener">Ask on WhatsApp</a></p>
+              </aside>
+            </div>
           </div>
         </section>
 
