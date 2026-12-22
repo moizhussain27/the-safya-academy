@@ -116,3 +116,11 @@
 @media (prefers-reduced-motion: reduce) {
   .sc-plan-btn:hover { transform: none; }
 }
+
+/* Projects on wide screens: the open project follows the reader down the tab list. */
+@media (min-width: 1081px) {
+  .is-scratch .sx-projects .proj-tabs,
+  .is-scratch .sx-projects .proj-panels { position: sticky; top: calc(var(--header-h) + 88px); }
+  body:has(.site-header.is-hidden) .is-scratch .sx-projects .proj-tabs,
+  body:has(.site-header.is-hidden) .is-scratch .sx-projects .proj-panels { top: 88px; }
+}
