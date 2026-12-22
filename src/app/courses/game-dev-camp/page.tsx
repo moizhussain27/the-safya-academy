@@ -53,6 +53,7 @@ export default function GameDevCampPage() {
   return (
     <PageShell
       active="camp"
+      certBand={false}
       cta={{ label: "Enroll Now", href: choose }}
       waText="Hello The Safya Academy! I have a question about the Game Dev Camp."
       ebCourse={CAMP_ID}

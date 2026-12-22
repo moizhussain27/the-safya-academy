@@ -85,6 +85,7 @@ export default function ScratchCoursePage() {
   return (
     <PageShell
       active="courses"
+      certBand={false}
       cta={{ label: "Enroll Now", href: ENROLL, variant: "primary" }}
       waText={WA_TEXT}
     >

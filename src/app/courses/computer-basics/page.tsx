@@ -44,6 +44,7 @@ export default function ComputerBasicsPage() {
   return (
     <PageShell
       active="courses"
+      certBand={false}
       cta={{"label":"Enroll in Computer Basics","href":"/enroll?course=computer-basics","variant":"accent"}}
       waText="Hello The Safya Academy! I have a question about the Computer Basics course."
     >
