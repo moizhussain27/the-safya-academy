@@ -5,7 +5,6 @@ import { NEW_COURSES_START_LABEL, NEW_COURSES_EARLY_BIRD_LABEL, formatPKR, getCo
 import { waLink } from "@/lib/config";
 import CampPrice from "./CampPrice";
 import CourseFacts from "./CourseFacts";
-import CertTeaser from "@/components/home/CertTeaser";
 import GameLevels from "./GameLevels";
 import GrowGame from "./GrowGame";
 import RobotCheck from "./RobotCheck";
@@ -23,7 +22,6 @@ const NAV = {
     { id: "curriculum", label: "6-Month Plan" },
     { id: "complete", label: "The Finished Game" },
     { id: "levels", label: "Game Ideas" },
-    { id: "ten-months", label: "Certificate" },
     { id: "needs", label: "What You Need" },
     { id: "pricing", label: "Fees & Schedule" },
     { id: "faqs", label: "FAQs" },
@@ -67,6 +65,7 @@ export default function CampPage({ id }: { id: CampId }) {
   return (
     <PageShell
       active="courses"
+      certBand={!isGame}
       cta={{ label: "Enroll Now", href: enroll, variant: "primary" }}
       waText={`Hello The Safya Academy! I have a question about the ${course.name} course.`}
       ebCourse={id}
@@ -151,7 +150,6 @@ export default function CampPage({ id }: { id: CampId }) {
           </>
         )}
 
-        {isGame ? <CertTeaser /> : null}
         <section className="cp-info" id="needs">
           <div className="container cp-info-grid">
             <div>
