@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getCourse, NEW_COURSES_START_LABEL, enrollHref } from "@/lib/courses";
-import CampClock from "./CampClock";
 import CampPrice from "./CampPrice";
+import EarlyBirdTicket from "./EarlyBirdTicket";
 
 const short = (t: string) => t.replace(/:00/g, "").replace(" PM – ", "–");
 
@@ -10,10 +10,7 @@ export default function CourseFacts({ id }: { id: string }) {
   const c = getCourse(id)!;
   return (
     <div className="fx">
-      <div className="fx-eb" data-early-bird-only="" data-eb-course={id}>
-        <p><strong>Early Bird discount: <CampPrice id={id} part="savings" /> off every month</strong> Last date {c.earlyBirdLabel}, 11:59 PM</p>
-        <CampClock id={id} />
-      </div>
+      <EarlyBirdTicket id={id} />
       <dl>
         <div><dt>Age</dt><dd>{c.enrollment.minAge} to {c.enrollment.maxAge} <small>years old</small></dd></div>
         <div><dt>Course length</dt><dd>{c.duration.toLowerCase()} <small>starts {c.startsOn ?? NEW_COURSES_START_LABEL}</small></dd></div>
