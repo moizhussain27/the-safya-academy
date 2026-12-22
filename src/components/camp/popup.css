@@ -31,12 +31,13 @@
 .wp-copy h2 span { display: block; color: var(--pop); }
 .wp-line { margin-top: 24px; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1.1; letter-spacing: -.025em; }
 .wp-line b { white-space: nowrap; }
-.wp-names { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.wp-names { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 12px 0 0; padding: 0; list-style: none; }
 .wp-names li { padding: 4px 13px; border-radius: 8px; background: #F2BE12; font-weight: 800; }
 .wp-names li:nth-child(3) { padding: 5px 17px; font-size: 1.35rem; }
 .wp-names li:nth-child(1) { padding: 3px 11px; font-size: .86rem; }
 .wp-names .is-on { background: var(--pop); color: #fff; }
 .wp-names .is-ai { background: #17D7A0; color: var(--ink); white-space: nowrap; }
+@media (max-width: 480px) { .wp-names { gap: 6px; } .wp-names li, .wp-names li:nth-child(1), .wp-names li:nth-child(3) { padding: 4px 10px; font-size: .92rem; } }
 .wp-when { margin-top: 14px; font-size: 1rem; }
 .wp-when b { display: block; font-size: 1.1rem; }
 .wp-deal { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; margin-top: 18px; }

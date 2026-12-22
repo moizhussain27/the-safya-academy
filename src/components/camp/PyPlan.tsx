@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 /* The four months of Python as one code editor. Pick a month and its program runs:
-   the code on the left, what it does on the right. It plays through once by itself when it
-   comes on screen; a tap, a hover or the Run button takes over. */
+   the code on the left, what it does on the right. While it is on screen it keeps moving to the
+   next month by itself, round and round; a tap, a hover or the Run button only restarts the wait. */
 type Scene = "term" | "turtle" | "game";
 const MONTHS: { n: number; title: string; learn: string; make: string; file: string; scene: Scene; code: string[]; out?: [string, string][] }[] = [
   { n: 1, title: "First lines of code", learn: "print, variables, input, if and else", make: "A quiz and a number guessing game", file: "guess.py", scene: "term",
@@ -71,23 +71,25 @@ function Output({ m }: { m: (typeof MONTHS)[number] }) {
 export default function PyPlan() {
   const [at, setAt] = useState(0);
   const [run, setRun] = useState(0);
-  const [auto, setAuto] = useState(false);
+  const [live, setLive] = useState(false); // on screen, and motion is welcome
   const box = useRef<HTMLDivElement>(null);
 
-  /* Plays through the four months once, the first time it is seen. Never for people who ask for less motion. */
+  /* Runs only while it can be seen, and starts each visit from the beginning of the month shown.
+     Never moves by itself for people who ask for less motion. */
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setAuto(true); setRun((r) => r + 1); io.disconnect(); } }, { threshold: 0.4 });
+    const io = new IntersectionObserver(([e]) => { setLive(e.isIntersecting); if (e.isIntersecting) setRun((r) => r + 1); }, { threshold: 0.35 });
     if (box.current) io.observe(box.current);
     return () => io.disconnect();
   }, []);
+  /* Every month waits its turn, then the next one runs. After the last month comes the first again. */
   useEffect(() => {
-    if (!auto || at === MONTHS.length - 1) return;
-    const t = window.setTimeout(() => setAt(at + 1), STAY_MS);
+    if (!live) return;
+    const t = window.setTimeout(() => setAt((at + 1) % MONTHS.length), STAY_MS);
     return () => window.clearTimeout(t);
-  }, [auto, at]);
+  }, [live, at, run]);
 
-  const pick = (i: number) => { setAuto(false); setAt(i); };
+  const pick = (i: number) => { setAt(i); setRun((r) => r + 1); };
   const m = MONTHS[at];
 
   return (
@@ -99,7 +101,7 @@ export default function PyPlan() {
               <span className="pyr-no">Month <i>{x.n}</i></span>
               <b>{x.title}</b>
               <small>{x.learn}</small>
-              {i === at && auto && i < MONTHS.length - 1 ? <em className="pyr-time" style={{ animationDuration: `${STAY_MS}ms` }} /> : null}
+              {i === at && live ? <em className="pyr-time" key={run} style={{ animationDuration: `${STAY_MS}ms` }} /> : null}
             </button>
           </li>
         ))}
@@ -109,7 +111,7 @@ export default function PyPlan() {
         <div className="pyr-bar">
           <span className="pyr-dots" aria-hidden="true"><i /><i /><i /></span>
           <span className="pyr-file">{m.file}</span>
-          <button type="button" className="pyr-run" onClick={() => { setAuto(false); setRun((r) => r + 1); }}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" /></svg>Run</button>
+          <button type="button" className="pyr-run" onClick={() => setRun((r) => r + 1)}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" /></svg>Run</button>
         </div>
         <div className="pyr-now">
           <b>{m.title}</b>
