@@ -8,7 +8,6 @@ import ProjectShowcase from "@/components/scratch/ProjectShowcase";
 import LiveClasses from "@/components/scratch/LiveClasses";
 import Confidence from "@/components/scratch/Confidence";
 import Certification from "@/components/scratch/Certification";
-import CertTeaser from "@/components/home/CertTeaser";
 import StickyRegister from "@/components/scratch/StickyRegister";
 import MotionRoot from "@/components/scratch/MotionRoot";
 import { PROJECT_RANGE } from "@/lib/scratchProgram";
@@ -158,7 +157,6 @@ export default function ScratchCoursePage() {
         <Confidence />
         <Certification />
 
-        <CertTeaser />
 
         {/* ============ FEES & TIMES ============ */}
         <section className="cp-info sc-fees" id="pricing" aria-labelledby="priceTitle">
