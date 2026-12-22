@@ -44,6 +44,10 @@ const jsonLd = {
 const SCRATCH_PLANS = COURSES.scratch.pricing;
 const MONTHLY_FEE = formatPKR(SCRATCH_PLANS.monthly!.regular);
 const ONETIME_FEE = formatPKR(SCRATCH_PLANS.onetime!.regular);
+// Paying month by month for the whole course, and what paying once saves.
+const MONTHLY_TOTAL_AMOUNT = SCRATCH_PLANS.monthly!.regular * COURSES.scratch.durationMonths;
+const MONTHLY_TOTAL = formatPKR(MONTHLY_TOTAL_AMOUNT);
+const ONETIME_SAVES = formatPKR(MONTHLY_TOTAL_AMOUNT - SCRATCH_PLANS.onetime!.regular);
 
 const FAQS = [
   {
@@ -104,7 +108,7 @@ export default function ScratchCoursePage() {
                 <div className="sc-window-bar"><span className="sc-flag"><svg><use href="#i-flag" /></svg></span><span className="sc-stop" /><b>my-first-game.sb3</b></div>
                 <img src="/assets/camp/world-scratch.svg" width={800} height={500} alt="" fetchPriority="high" />
               </div>
-              <img className="sc-hero-sheru" src="/assets/camp/sheru-scratch-run.svg" width={346} height={440} alt="" />
+              <img className="sc-hero-cat" src="/images/scratch-cat.webp" width={320} height={320} alt="" />
             </figure>
           </div>
         </section>
@@ -160,12 +164,13 @@ export default function ScratchCoursePage() {
                   <span className="sc-plan-tag">Best value</span>
                   <h3>Pay once</h3>
                   <p className="sc-plan-now">{ONETIME_FEE} <small>for all 4 months</small></p>
+                  <p className="sc-save"><b>You save {ONETIME_SAVES}</b><span>Monthly adds up to <s>{MONTHLY_TOTAL}</s></span></p>
                   <Link className="btn btn-lg sc-plan-btn" href={`${ENROLL}&plan=onetime`}>Pay once</Link>
                 </article>
               </div>
             </div>
             <aside className="cp-fee sc-times" aria-labelledby="timesTitle">
-              <img className="cp-fee-art" src="/assets/camp/sheru-scratch-stand.svg" width={312} height={440} alt="" loading="lazy" decoding="async" />
+              <img className="cp-fee-art sc-fee-cat" src="/images/scratch-cat.webp" width={320} height={320} alt="" loading="lazy" decoding="async" />
               <h2 id="timesTitle">Pick your class time</h2>
               <div className="cp-times">
                 <Link href={`${ENROLL}&batch=afternoon`}><b>Afternoon</b><span>3–4 PM</span><small>Saturday &amp; Sunday · Pakistan time</small></Link>
@@ -209,7 +214,7 @@ export default function ScratchCoursePage() {
                 <a className="cp-wa" href={waLink(WA_TEXT)} target="_blank" rel="noopener">Ask on WhatsApp</a>
               </div>
             </div>
-            <img src="/assets/camp/sheru-scratch-fly.svg" width={346} height={440} alt="" loading="lazy" decoding="async" />
+            <img className="sc-end-cat" src="/images/scratch-cat.webp" width={320} height={320} alt="" loading="lazy" decoding="async" />
           </div>
         </section>
       </div>
