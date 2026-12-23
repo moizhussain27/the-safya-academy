@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { COURSES, formatPKR, TEN_MONTHS_FEE, TEN_MONTHS_ID } from "@/lib/courses";
-import { PromoAmount, PromoTag } from "@/components/camp/PromoFee";
+import { COURSES, TEN_MONTHS_FEE, TEN_MONTHS_ID } from "@/lib/courses";
+import { PromoAmount, PromoTag, PromoWas } from "@/components/camp/PromoFee";
 import QuaidTicket from "@/components/camp/QuaidTicket";
 import NameOnIt from "./NameOnIt";
 import TenPlan from "./TenPlan";
@@ -12,10 +12,6 @@ const STEPS = [
   "First Scratch blocks", "A first complete game", "Scores, sound and levels", "Their own 2D platformer",
   "A 3D map in Roblox Studio", "Real code, in Lua", "Lives, a timer and menus", "An enemy that chases", "A shop and saved progress", "A finished Roblox game",
 ];
-
-/* Regular fees of the two courses. */
-const SCRATCH = COURSES.scratch.pricing.onetime!.regular;
-const ROBLOX = COURSES["game-creator"].pricing.monthly!.regular * COURSES["game-creator"].durationMonths;
 
 export default function TenMonths() {
   return (
@@ -55,16 +51,16 @@ export default function TenMonths() {
           <div className="tm-sum">
             <h2>What it costs</h2>
             <dl>
-              <div><dt>Scratch Programming, 4 months</dt><dd>{formatPKR(SCRATCH)}</dd></div>
-              <div><dt>Roblox Game Development, 6 months</dt><dd>{formatPKR(ROBLOX)}</dd></div>
-              <div><dt>Regular fees together</dt><dd>{formatPKR(SCRATCH + ROBLOX)}</dd></div>
+              <div><dt>Scratch Programming, 4 months</dt><dd><TenSaves of="scratch" /></dd></div>
+              <div><dt>Roblox Game Development, 6 months</dt><dd><TenSaves of="game-creator" /></dd></div>
+              <div><dt>Both, paid monthly</dt><dd><TenSaves of="both" /></dd></div>
             </dl>
             <div className="tm-price">
               <h3>The full 10-month plan, with all 10 extra steps</h3>
-              <p className="tm-now"><s><span className="sr-only">Regular fees </span>{formatPKR(SCRATCH + ROBLOX)}</s> <b><span className="sr-only">Plan fee </span><PromoAmount usual={TEN_MONTHS_FEE} /></b></p>
+              <p className="tm-now"><PromoWas usual={TEN_MONTHS_FEE} /> <b><span className="sr-only">Plan fee </span><PromoAmount usual={TEN_MONTHS_FEE} /></b></p>
               <div className="tm-ctas">
                 <PromoTag />
-                <p className="tm-cut">You save <TenSaves /></p>
+                <p className="tm-cut"><TenSaves /> less than paying monthly</p>
                 <Link className="btn btn-lg" href="/enroll/certified-game-developer">Enroll now</Link>
               </div>
             </div>

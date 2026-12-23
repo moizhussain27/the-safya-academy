@@ -21,7 +21,7 @@ const faqs = (at: number): { q: string; a: React.ReactNode }[] => [
   { q: "Which course should my child start with?", a: <StartHere at={at} /> },
   { q: "My child is 6. Can they join?", a: <>Not yet. Our courses start from age 7.</> },
   { q: "How do I enroll my child?", a: <>Choose a course and class time, fill in your child’s details, then pay with Easypaisa. We confirm the seat on WhatsApp.</> },
-  { q: "Do I pay for the whole course at once?", a: <>No. Monthly courses are paid every month. For Scratch you can also pay once for the full course, and it costs less. The Winter Camp is paid once.</> },
+  { q: "Do I pay for the whole course at once?", a: <>You can choose. Pay every month, or pay once for the full course. Paying once gives you one month free on Scratch, Python, Young AI Creators and Roblox. The Winter Camp is paid once.</> },
   { q: "What does my child need?", a: <>A computer or laptop and internet. For the Winter Camp, Python and Roblox it must be a Windows or Mac computer with a headset, not a phone or tablet.</> },
   { q: "Do students get a certificate?", a: <>Yes. Every course ends with a final exam. Students who score <b>75% or more</b> get a certificate.</> },
 ];

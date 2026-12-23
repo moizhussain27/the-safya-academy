@@ -34,6 +34,11 @@ export function PromoAmount({ usual, children }: { usual: number; children?: Rea
   return <><span data-promo-only="">{formatPKR(promoFee(usual))}</span>{children ?? <span>{formatPKR(usual)}</span>}</>;
 }
 
+/** The usual fee, crossed out, next to a PromoAmount. Only while the code is live. */
+export function PromoWas({ usual }: { usual: number }) {
+  return <s data-promo-only=""><span className="sr-only">Usual fee </span>{formatPKR(usual)}</s>;
+}
+
 /** The green "25% off" label. */
 export function PromoTag() {
   return <em className="promo-tag" data-promo-only="">{PUBLIC_PROMO.percent}% off</em>;
