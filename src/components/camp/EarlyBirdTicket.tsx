@@ -2,6 +2,7 @@ import Link from "next/link";
 import { enrollHref, getCourse, getPlanPricing } from "@/lib/courses";
 import CampClock from "./CampClock";
 import CampPrice from "./CampPrice";
+import "./ticket.css";
 
 const HERO: Record<string, { src: string; w: number; h: number }> = {
   "game-creator": { src: "/assets/camp/sheru-roblox-fly.webp", w: 547, h: 620 },

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
+import QuaidTicket from "@/components/camp/QuaidTicket";
 import { waLink } from "@/lib/config";
 import { SCRATCH_BATCH_START_LABEL } from "@/lib/courses";
 import "./computer-basics.css";
@@ -85,6 +86,7 @@ export default function ComputerBasicsPage() {
           </figure>
         </div>
       </section>
+      <div className="container"><QuaidTicket id="computer-basics" /></div>
       {/* ============ COMPLETE CURRICULUM ============ */}
       <section className="section section-tint" id="curriculum" aria-labelledby="currTitle">
         <div className="container">
