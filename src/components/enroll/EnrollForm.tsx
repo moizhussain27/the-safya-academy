@@ -593,7 +593,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
           {/* AI is part of every camp course, so it is shown as included, not as a choice. */}
           <div className="er-slot-card er-part-ai">
             <img className="er-part-logo" src="/assets/tools/sm/ai.webp" width={200} height={200} alt="" decoding="async" />
-            <span className="er-slot-copy"><b>AI</b><small>In every course</small></span>
+            <span className="er-slot-copy"><b>Artificial Intelligence</b></span>
             <span className="er-part-fee"><strong>FREE</strong></span>
           </div>
         </div>
@@ -968,7 +968,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                   <div className="er-receipt-eb"><span>{promo.code} · {promo.percent}% off{pricing.planId === "monthly" ? " every month" : ""}</span><b>− {formatPKR(promo.amount)}</b></div>
                 </>
               ) : null}
-              {isCamp && pricing ? <div className="er-receipt-eb"><span>AI, in every course</span><b>FREE</b></div> : null}
+              {isCamp && pricing ? <div className="er-receipt-eb"><span>Artificial Intelligence</span><b>FREE</b></div> : null}
               <div className="er-receipt-total">
                 <span>You pay</span>
                 <strong id="sumFee">{dueNow}</strong>
