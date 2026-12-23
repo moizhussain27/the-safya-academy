@@ -152,6 +152,7 @@ span[data-promo-only]:not([hidden]) + span { display: none; }
 .fx .fx-fee dd[data-promo-only] :is(s, small) { color: var(--ink); }
 .promo-note { width: fit-content; margin: 10px 0 12px; padding: 8px 13px; border-radius: 10px; background: #0A5230; color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.3; }
 .promo-note b { color: #FFD43B; }
+@media (max-width: 420px) { .promo-note { padding-inline: 10px; font-size: .94rem; white-space: nowrap; } }
 :is(.cp-fee-now, .sc-plan-now, .price)[data-promo-only] :is(s, small) { font-size: 1.15rem; font-weight: 600; letter-spacing: 0; }
 .is-slim .ebt-off > span { font-size: 1.12rem; line-height: 1.12; }
 @media (max-width: 700px) { .is-slim .ebt-off > span { font-size: 1.05rem; } }

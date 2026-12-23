@@ -38,6 +38,6 @@ export function offerFeeParts(courseId: string, now: Date, campParts?: CampPartI
     ...usual,
     fee: formatPKR(promoFee(p.activeAmount)),
     was: p.formattedRegular,
-    offer: `${PUBLIC_PROMO.percent}% off with code ${PUBLIC_PROMO.code}`,
+    offer: `${PUBLIC_PROMO.percent}% off with promo code ${PUBLIC_PROMO.code}`,
   };
 }
