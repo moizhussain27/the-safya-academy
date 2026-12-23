@@ -11,6 +11,7 @@ import LiveClass from "@/components/home/LiveClass";
 import GuideStart from "@/components/guide/GuideStart";
 import SkillPanels from "@/components/home/SkillPanels";
 import CampPrice from "@/components/camp/CampPrice";
+import { PromoRow } from "@/components/camp/PromoFee";
 import QuaidTicket from "@/components/camp/QuaidTicket";
 import "./home.css";
 
@@ -126,6 +127,7 @@ export default function HomePage() {
                   <p className="fs-when">{c.when}</p>
                 </div>
                 <div className="fs-buy">
+                  <PromoRow id={c.id} />
                   <p><strong><CampPrice id={c.id} /></strong> a month <s data-early-bird-only=""><CampPrice id={c.id} part="regular" /></s></p>
                   <Link className="btn btn-primary" href={enrollHref(c.id)}>Enroll<span className="sr-only"> in {c.name}</span></Link>
                 </div>

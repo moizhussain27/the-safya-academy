@@ -81,6 +81,9 @@
 .fs-copy .fs-when { font-weight: 700; color: var(--ink); }
 .fs-buy { display: flex; align-items: center; gap: 22px; }
 .fs-buy strong { display: block; font: 800 1.7rem/1.1 var(--font-display); letter-spacing: -.04em; white-space: nowrap; }
+.fs-off strong { margin: 7px 0 3px; color: #1D4FE0; }
+.fs-off s { margin-left: 4px; color: var(--ink-2); font-size: 1.1rem; font-weight: 600; letter-spacing: 0; }
+.fs-off small { font-size: .95rem; color: var(--ink-2); white-space: nowrap; }
 @media (max-width: 860px) {
   .fs-list li { grid-template-columns: 112px minmax(0, 1fr); }
   .fs-buy { grid-column: 1 / -1; justify-content: space-between; }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { classTimes, courseKind, courseTitle, enrollHref, feeParts, getCourse, TEN_MONTHS_ID } from "@/lib/courses";
 import Seal from "./home/Seal";
 import Live from "./Live";
+import { PromoPay } from "./camp/PromoFee";
 import "./home/ten.css";
 import "./courselist.css";
 
@@ -35,6 +36,7 @@ export default function CourseList() {
                     <div><dt>Starts</dt><dd><Live of={`start:${r.id}`} /></dd></div>
                     <div><dt>Class</dt><dd>{classTimes(r.id).map((t) => <span key={t.days}>{t.days} <small>{t.time}</small></span>)}</dd></div>
                   </dl>
+                  <PromoPay id={r.id} />
                   <div className="cl-pay">
                     <p className="cl-fee"><b><Live of={`fee:${r.id}`} /></b><span>/month</span><Live className="cl-was" of={`was:${r.id}`} /></p>
                     <Live className="cl-offer" of={`offer:${r.id}`} />
