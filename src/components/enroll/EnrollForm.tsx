@@ -244,6 +244,8 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
   async function applyPromo(code = promoInput) {
     if (promoBusy) return;
     if (!code.trim()) { setPromoError("Enter your promo code first."); return; }
+    // The advertised code needs no wait for the server: /api/register checks every code again before saving.
+    if (code.trim().toUpperCase() === PUBLIC_PROMO.code && isPromoLive()) { setPromoError(""); setPromo({ ...PUBLIC_PROMO }); return true; }
     setPromoBusy(true);
     setPromoError("");
     try {
