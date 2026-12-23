@@ -155,7 +155,7 @@ export interface Course {
     parentAlwaysRequired: boolean;
     parentRequiredUnderAge: number;
   };
-  /** A course may offer one plan only: the camp is paid once, the newest courses monthly. */
+  /** A course may offer one plan only: the camp and the 10-month plan are paid once. */
   pricing: { monthly?: Plan; onetime?: Plan };
   highlights: string[];
 }
@@ -334,6 +334,8 @@ export const COURSES: Record<string, Course> = {
     },
     pricing: {
       monthly: { id: "monthly", name: "Monthly Plan", shortName: "Monthly", regular: 10000, earlyBird: 7500, periodLabel: "/ month", description: "Pay month by month across the 6-month course" },
+      // Paying once gives one month free.
+      onetime: { id: "onetime", name: "One-Time Payment Plan", shortName: "One-Time", regular: 50000, earlyBird: 37500, periodLabel: "/ 6 months", description: "Complete 6-month course paid upfront" },
     },
     highlights: ["Roblox Studio", "Lua coding", "Level design", "A complete game"],
   },
@@ -373,6 +375,8 @@ export const COURSES: Record<string, Course> = {
     },
     pricing: {
       monthly: { id: "monthly", name: "Monthly Plan", shortName: "Monthly", regular: 5000, earlyBird: 4000, periodLabel: "/ month", description: "Pay month by month across the 4-month course" },
+      // Paying once gives one month free.
+      onetime: { id: "onetime", name: "One-Time Payment Plan", shortName: "One-Time", regular: 15000, earlyBird: 12000, periodLabel: "/ 4 months", description: "Complete 4-month course paid upfront" },
     },
     highlights: ["Storytelling with AI", "Image generation", "Video generation", "Build an app with Antigravity"],
   },
@@ -412,6 +416,8 @@ export const COURSES: Record<string, Course> = {
     },
     pricing: {
       monthly: { id: "monthly", name: "Monthly Plan", shortName: "Monthly", regular: 5000, earlyBird: 4000, periodLabel: "/ month", description: "Pay month by month across the 4-month course" },
+      // Paying once gives one month free.
+      onetime: { id: "onetime", name: "One-Time Payment Plan", shortName: "One-Time", regular: 15000, earlyBird: 12000, periodLabel: "/ 4 months", description: "Complete 4-month course paid upfront" },
     },
     highlights: ["Python", "Loops and lists", "Turtle graphics", "Their own 2D game"],
   },

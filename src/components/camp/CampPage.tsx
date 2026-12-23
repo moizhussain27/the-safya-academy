@@ -169,6 +169,11 @@ export default function CampPage({ id }: { id: CampId }) {
                 {times.length > 1 ? null : <li>{times[0].days}, {times[0].time}</li>}
                 <li>{course.durationMonths} monthly payments, <PromoAmount usual={getPlanPricing(id, "monthly")!.courseTotal}><span data-price-course={id} data-price-plan="monthly" data-price-part="course-total" suppressHydrationWarning>{formatPKR(getPlanPricing(id, "monthly")!.courseTotal)}</span></PromoAmount> in total</li>
               </ul>
+              <Link className="cp-once" href={`${enroll}&plan=onetime`}>
+                <span>Or pay once</span>
+                <b><PromoAmount usual={getPlanPricing(id, "onetime")!.activeAmount}><CampPrice id={id} plan="onetime" /></PromoAmount> <s data-early-bird-only="" data-eb-course={id}><CampPrice id={id} plan="onetime" part="regular" /></s></b>
+                <small>All {course.durationMonths} months, 1 month free</small>
+              </Link>
               {times.length > 1 ? (
                 <div className="cp-times">
                   <h3>Pick your class time</h3>

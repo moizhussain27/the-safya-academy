@@ -25,7 +25,7 @@ export default function CampOrCourse() {
             <b className="ncv-big">2–6 months</b>
             <span className="ncv-what">One subject, learned fully</span>
             <span className="ncv-logos is-pick"><img src="/assets/tools/sm/scratch.webp" width={480} height={480} alt="" loading="lazy" /><i>or</i><img src="/assets/tools/sm/python.webp" width={480} height={480} alt="" loading="lazy" /><i>or</i><img src="/assets/tools/sm/roblox.webp" width={480} height={480} alt="" loading="lazy" /></span>
-            <ul><li>2 classes a week</li><li>Choose 1 course</li><li>Paid every month</li></ul>
+            <ul><li>2 classes a week</li><li>Choose 1 course</li><li>Pay monthly or once</li></ul>
             <span className="ncv-next">See monthly courses ↓</span>
           </a>
         </div>
