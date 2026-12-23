@@ -81,3 +81,63 @@
 }
 /* Computer Basics has no facts bar: there the ticket stands alone between two sections. */
 .container > .ebt.is-quaid { margin: 0 0 clamp(36px, 4vw, 56px); }
+.ebt-stub i { font-style: normal; }
+/* Home hero: the same ticket, one line high, so the headline and buttons stay on the first screen. */
+.container > .ebt.is-slim { --cut: 11px; margin: 22px 0 0; }
+.is-slim .ebt-main, .is-slim .ebt-stub { min-height: 88px; padding-block: 10px; }
+.is-slim .ebt-moon { height: 58px; margin: 0; }
+.is-slim .ebt-text { display: flex; gap: 18px; }
+.is-slim .ebt-tag { align-self: center; white-space: nowrap; }
+.ebt.is-slim strong { font-size: 3.7rem; }
+.is-slim .ebt-off { display: flex; align-items: center; gap: 12px; }
+.is-slim .ebt-off b { margin: 0; padding: 4px 11px 6px; font-size: 1.7rem; }
+.is-slim .ebt-stub { grid-auto-flow: column; align-items: center; gap: 18px; }
+.is-slim .ebt-ends { display: none; }
+.is-slim .wcc span { min-width: 50px; padding: 8px 4px 6px; border-radius: 10px; font-size: .8rem; }
+.ebt.is-slim .wcc b { font-size: 1.5rem; }
+@media (max-width: 1140px) { .is-slim .ebt-stub i { display: none; } .is-slim .ebt-moon { display: none; } .is-slim .ebt-text { gap: 14px; } .is-slim .ebt-tag { padding-inline: 11px; font-size: 1rem; } }
+@media (max-width: 900px) {
+  .container > .ebt.is-slim { margin-top: 16px; }
+  .is-slim .ebt-stub { min-height: 0; justify-content: center; padding: 11px 16px 13px; }
+}
+@media (max-width: 700px) {
+  .is-slim .ebt-main { min-height: 0; padding: 12px 16px 14px; }
+  .is-slim .ebt-text { display: grid; width: auto; grid-template-columns: auto auto; gap: 7px 12px; }
+  .is-slim .ebt-tag { grid-column: 2; padding: 5px 10px; font-size: 1rem; }
+  .ebt.is-slim strong { grid-row: 1 / 3; font-size: 3.5rem; }
+  .is-slim .ebt-off { gap: 8px; font-size: 1.05rem; }
+  .is-slim .ebt-off b { padding: 3px 8px 5px; font-size: 1.15rem; }
+  .is-slim .ebt-code { font-size: 1.25rem; }
+  .is-slim .ebt-stub { justify-content: space-between; gap: 8px; }
+  .is-slim .wcc { gap: 5px; }
+  .is-slim .wcc span { min-width: 43px; padding: 7px 2px 5px; }
+  .ebt.is-slim .wcc b { font-size: 1.3rem; }
+}
+
+/* Early Bird and Quaid Day together: the total saving large, the sum on a paper slip. */
+.is-both .ebt-main { justify-content: space-between; }
+.is-both .ebt-tag { display: flex; align-items: center; gap: 7px; }
+.is-both .ebt-moon { position: static; height: 22px; margin: 0; fill: #0A5230; }
+.ebt.is-both strong { font-size: clamp(3rem, 5.3vw, 5rem); }
+.ebt-sum { position: relative; z-index: 2; flex: none; width: 244px; padding: 11px 18px 21px; background: #fff; color: var(--ink); font-size: 1.04rem; font-weight: 700; transform: rotate(2deg); -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; }
+.ebt-sum span { display: flex; justify-content: space-between; align-items: baseline; padding-block: 3px; white-space: nowrap; }
+.ebt-sum b { color: #0E6B3F; }
+.ebt-sum .is-total { margin-top: 7px; padding-top: 9px; border-top: 2px dashed #B9C1D6; }
+.ebt-sum .is-total b { color: var(--ink); font: 800 1.75rem/1 var(--font-display); letter-spacing: -.04em; }
+@media (prefers-reduced-motion: no-preference) { .ebt-sum { animation: ebtSlip 3.2s ease-in-out infinite alternate; transform-origin: 50% 0; } }
+@keyframes ebtSlip { from { transform: rotate(-.5deg); } to { transform: rotate(2.5deg); } }
+@media (max-width: 1140px) {
+  .is-both .ebt-text { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .is-both .ebt-off { display: flex; align-items: center; gap: 10px; }
+  .is-both .ebt-off b { margin: 0; font-size: 1.6rem; }
+  .ebt-sum { width: 220px; font-size: 1rem; }
+}
+@media (max-width: 900px) { .ebt.is-both { margin-top: 48px; } .ebt.is-both strong { font-size: 8.4vw; } }
+@media (max-width: 700px) {
+  .ebt.is-both { margin-top: 26px; }
+  .is-both .ebt-main { flex-direction: column; align-items: stretch; gap: 20px; }
+  .ebt.is-both strong { font-size: min(20.4vw, 6.4rem); }
+  .is-both .ebt-off b { font-size: 1.9rem; }
+  .ebt-sum { width: auto; margin: 0 6px; padding: 16px 18px 26px; font-size: 1.1rem; }
+}
+@media (max-width: 379px) { .is-slim .ebt-stub { padding-inline: 11px; } .is-slim .ebt-code { padding-inline: 8px; font-size: 1.1rem; } .is-slim .wcc span { min-width: 40px; } }

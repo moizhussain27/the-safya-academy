@@ -11,6 +11,7 @@ import LiveClass from "@/components/home/LiveClass";
 import GuideStart from "@/components/guide/GuideStart";
 import SkillPanels from "@/components/home/SkillPanels";
 import CampPrice from "@/components/camp/CampPrice";
+import QuaidTicket from "@/components/camp/QuaidTicket";
 import "./home.css";
 
 export const metadata: Metadata = pageMeta(
@@ -84,6 +85,7 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* ============ ACADEMY HERO ============ */}
       <section className="hm" aria-labelledby="heroTitle">
+        <div className="container"><QuaidTicket /></div>
         <div className="container hm-top">
           <div>
             <h1 id="heroTitle">{["Practical", "Digital Skills,"].map((w, i) => <Fragment key={w}>{i ? " " : ""}<span className="hm-w" style={{ "--d": i } as React.CSSProperties}>{w}</span></Fragment>)}<br /><span className="hm-w hm-care" style={{ "--d": 2 } as React.CSSProperties}>Taught With Care.</span></h1>
