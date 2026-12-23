@@ -148,7 +148,8 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
     // Chosen on the camp page: carried in the link, or remembered from this visit.
     let parts = parseCampParts(params.get("parts") ?? "");
     if (!parts.length) { try { parts = parseCampParts(sessionStorage.getItem("safya-camp-parts") ?? ""); } catch { /* private mode */ } }
-    setCampParts(parts);
+    // Nothing chosen yet: Scratch and Python are picked, so the fee shows and the parent can go on.
+    setCampParts(parts.length ? parts : ["scratch", "python"]);
     if (qBatch) {
       const b = getBatch(c, qBatch);
       if (b) setBatchId(b.id);
