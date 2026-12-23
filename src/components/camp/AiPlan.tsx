@@ -1,3 +1,4 @@
+import LazyVideo from "@/components/LazyVideo";
 /* Young AI Creators: 4 months, 16 weeks. Age rules checked on 20 December 2026: ChatGPT is 13+ with a
    parent's permission; Claude and Antigravity are 18+. So the teacher runs the tools on a shared screen. */
 const IMG = "/assets/camp/game-night-1600.webp";
@@ -54,7 +55,7 @@ export default function AiPlan() {
               <p className="ax-tool">with Gemini</p>
               <div className="ax-shot">
                 <div className="ax-player is-real">
-                  <video src="/assets/camp/ai-video-example.mp4" poster={IMG} width={1280} height={720} autoPlay muted loop playsInline preload="metadata" aria-label="Example: the campfire picture turned into a short AI video" />
+                  <LazyVideo src="/assets/camp/ai-video-example.mp4" poster={IMG} label="Example: the campfire picture turned into a short AI video" />
                 </div>
                 <p className="ax-cap">Their picture comes alive, then they add voice and music.</p>
               </div>

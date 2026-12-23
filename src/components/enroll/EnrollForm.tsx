@@ -583,7 +583,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
               <label className="er-slot" key={p.id}>
                 <input type="checkbox" name="campPart" value={p.id} checked={on} onChange={() => toggleCampPart(p.id)} />
                 <span className="er-slot-card">
-                  <img className="er-part-logo" src={`/assets/tools/${p.id}.webp`} width={96} height={96} alt="" decoding="async" />
+                  <img className="er-part-logo" src={`/assets/tools/sm/${p.id}.webp`} width={96} height={96} alt="" decoding="async" />
                   <span className="er-slot-copy"><b>{p.name}</b><small>{p.shortDates} · <span>{p.dayCount} days</span></small></span>
                   <span className="er-part-fee"><strong>{formatPKR(campPartPrice(p.id, pricingNow))}</strong>{pricing?.isEarlyBird || (!pricing && campPartPrice(p.id, pricingNow) < p.regular) ? <s>{formatPKR(p.regular)}</s> : null}</span>
                   {check}
@@ -591,6 +591,12 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
               </label>
             );
           })}
+          {/* AI is part of every camp course, so it is shown as included, not as a choice. */}
+          <div className="er-slot-card er-part-ai">
+            <img className="er-part-logo" src="/assets/tools/sm/ai.webp" width={200} height={200} alt="" decoding="async" />
+            <span className="er-slot-copy"><b>AI</b><small>In every course</small></span>
+            <span className="er-part-fee"><strong>FREE</strong></span>
+          </div>
         </div>
         <p className="er-parts-sum" aria-live="polite">
           {campParts.length === 0 ? "No course chosen yet." : campParts.length < CAMP_MIN_PARTS ? "1 chosen. Add one more course." : <><b>{campPartsLabel(campParts)}</b> · {campPartsDates(campParts)} · {promo ? <><s>{pricing?.formattedActive}</s> <b>{dueNow}</b> with {promo.code}</> : <b>{pricing?.formattedActive}</b>}</>}
@@ -718,7 +724,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                           <input type="radio" name="courseId" value={c.id} checked={courseId === c.id} onChange={() => onCourseChange(c.id)} required />
                           <span className="er-course-card">
                             <span className="er-course-img">
-                              <img src={COURSE_THUMBS[c.id]} alt="" width={700} height={438} loading="eager" decoding="async" />
+                              <img src={COURSE_THUMBS[c.id]} alt="" width={700} height={438} loading={i ? "lazy" : "eager"} decoding="async" />
                               {SEATS_LEFT[c.id] ? <SeatsSticker course={c.id} className="er-seats" /> : null}
                             </span>
                             <span className="er-course-body">
@@ -830,7 +836,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
 
                 <section className="er-pay" aria-labelledby="easypaisaHeading">
                   <div className="er-pay-brand">
-                    <img src="/images/brand/easypaisa.svg" alt="easypaisa" width="124" height="29" />
+                    <img src="/images/brand/easypaisa.svg" alt="easypaisa" width="124" height="29" loading="lazy" />
                     <span>Pay by mobile wallet</span>
                   </div>
                   <div className="er-pay-due">
@@ -969,6 +975,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                   <div className="er-receipt-eb"><span>{promo.code} · {promo.percent}% off</span><b>− {formatPKR(promo.amount)}</b></div>
                 </>
               ) : null}
+              {isCamp && pricing ? <div className="er-receipt-eb"><span>AI, in every course</span><b>FREE</b></div> : null}
               <div className="er-receipt-total">
                 <span>You pay</span>
                 <strong id="sumFee">{dueNow}</strong>

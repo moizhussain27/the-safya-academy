@@ -18,12 +18,12 @@ const HASH = "#help-me-choose";
 
 /** The colour and the picture of each course in the answer. */
 const LOOK: Record<string, { tone: string; art: string[] }> = {
-  [CAMP_ID]: { tone: "camp", art: ["/assets/tools/scratch.webp"] },
-  scratch: { tone: "scratch", art: ["/assets/tools/scratch.webp"] },
+  [CAMP_ID]: { tone: "camp", art: ["/assets/tools/sm/scratch.webp"] },
+  scratch: { tone: "scratch", art: ["/assets/tools/sm/scratch.webp"] },
   "computer-basics": { tone: "cb", art: ["/assets/camp/sheru-stand.webp"] },
-  "young-ai-creators": { tone: "ai", art: ["/assets/camp/robot.webp"] },
-  python: { tone: "python", art: ["/assets/tools/python.webp"] },
-  "game-creator": { tone: "roblox", art: ["/assets/tools/roblox.webp"] },
+  "young-ai-creators": { tone: "ai", art: ["/assets/camp/robot-420.webp"] },
+  python: { tone: "python", art: ["/assets/tools/sm/python.webp"] },
+  "game-creator": { tone: "roblox", art: ["/assets/tools/sm/roblox.webp"] },
 };
 
 function facts(s: Suggestion, now: Date) {
@@ -37,7 +37,7 @@ function facts(s: Suggestion, now: Date) {
     times: parts ? classTimes(CAMP_ID).map((t) => ({ days: "Every day", time: t.time })) : classTimes(s.courseId),
     pay: feeParts(s.courseId, now, parts),
     tone: LOOK[s.courseId].tone,
-    art: parts ? parts.map((p) => `/assets/tools/${p}.webp`) : LOOK[s.courseId].art,
+    art: parts ? parts.map((p) => `/assets/tools/sm/${p}.webp`) : LOOK[s.courseId].art,
     enroll: parts ? `/enroll?course=${CAMP_ID}&parts=${parts.join(",")}` : enrollHref(s.courseId),
     page: getCourse(s.courseId)!.pagePath,
   };
@@ -159,7 +159,7 @@ export default function Guide() {
           <div className="gu-exp" role="group" aria-labelledby="guTitle">
             {EXPERIENCE.map((x) => (
               <button type="button" key={x.id} onClick={() => setExp(x.id)}>
-                <span aria-hidden="true">{x.id === "knows-scratch" ? <img src="/assets/tools/scratch.webp" alt="" /> : <svg><use href={x.id === "computer-new" ? "#i-laptop" : "#i-code"} /></svg>}</span>
+                <span aria-hidden="true">{x.id === "knows-scratch" ? <img src="/assets/tools/sm/scratch.webp" alt="" /> : <svg><use href={x.id === "computer-new" ? "#i-laptop" : "#i-code"} /></svg>}</span>
                 <b>{x.label}</b>
               </button>
             ))}

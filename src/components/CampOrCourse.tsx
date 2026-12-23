@@ -14,7 +14,7 @@ export default function CampOrCourse() {
             <span className="ncv-tag">Winter Camp</span>
             <b className="ncv-big">4–7 days</b>
             <span className="ncv-what">A short try, ages 10–15</span>
-            <span className="ncv-logos">{["scratch", "python", "roblox"].map((t) => <img key={t} src={`/assets/tools/${t}.webp`} width={480} height={480} alt="" loading="lazy" />)}</span>
+            <span className="ncv-logos">{["scratch", "python", "roblox"].map((t) => <img key={t} src={`/assets/tools/sm/${t}.webp`} width={480} height={480} alt="" loading="lazy" />)}</span>
             <ul><li>{CAMP_DATES_LABEL}</li><li>Choose 2 or 3 small courses</li><li>From <Live of="camp-min:camp" />, paid once</li></ul>
             <span className="ncv-next">See the camp →</span>
           </Link>
@@ -23,7 +23,7 @@ export default function CampOrCourse() {
             <span className="ncv-tag">Monthly course</span>
             <b className="ncv-big">2–6 months</b>
             <span className="ncv-what">One subject, learned fully</span>
-            <span className="ncv-logos is-pick"><img src="/assets/tools/scratch.webp" width={480} height={480} alt="" loading="lazy" /><i>or</i><img src="/assets/tools/python.webp" width={480} height={480} alt="" loading="lazy" /><i>or</i><img src="/assets/tools/roblox.webp" width={480} height={480} alt="" loading="lazy" /></span>
+            <span className="ncv-logos is-pick"><img src="/assets/tools/sm/scratch.webp" width={480} height={480} alt="" loading="lazy" /><i>or</i><img src="/assets/tools/sm/python.webp" width={480} height={480} alt="" loading="lazy" /><i>or</i><img src="/assets/tools/sm/roblox.webp" width={480} height={480} alt="" loading="lazy" /></span>
             <ul><li>2 classes a week</li><li>Choose 1 course</li><li>Paid every month</li></ul>
             <span className="ncv-next">See monthly courses ↓</span>
           </a>

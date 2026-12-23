@@ -54,8 +54,12 @@ export class SheruGame {
 
   constructor(private canvas: HTMLCanvasElement, private cb: Callbacks, private still: boolean) {
     this.ctx = canvas.getContext("2d")!;
-    for (const id of WORLD_IDS) this.load(id);
     this.resize();
+  }
+
+  /** Fetches the pictures. Called when the game is close to the screen, so the page itself opens light. */
+  loadArt() {
+    for (const id of WORLD_IDS) this.load(id);
   }
 
   private load(id: WorldId) {

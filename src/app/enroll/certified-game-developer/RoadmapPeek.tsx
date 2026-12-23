@@ -39,11 +39,11 @@ export default function RoadmapPeek() {
         </div>
         <div className="rmp-phases">
           <button type="button" className="rmp-ph is-scratch" onClick={() => show(1)}>
-            <img src="/assets/tools/scratch.webp" alt="" width={40} height={40} />
+            <img src="/assets/tools/sm/scratch.webp" alt="" width={40} height={40} />
             <span><small>Months 1–4</small>Scratch coding</span>
           </button>
           <button type="button" className="rmp-ph is-roblox" onClick={() => show(5)}>
-            <img src="/assets/tools/roblox.webp" alt="" width={40} height={40} />
+            <img src="/assets/tools/sm/roblox.webp" alt="" width={40} height={40} />
             <span><small>Months 5–10</small>Roblox game development</span>
           </button>
         </div>

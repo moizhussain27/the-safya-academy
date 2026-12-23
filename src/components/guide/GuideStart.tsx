@@ -7,7 +7,7 @@ export default function GuideStart() {
   return (
     <section className="gs" aria-labelledby="gsTitle">
       <div className="container gs-in">
-        <img className="gs-bot" src="/assets/camp/robot.webp" width={603} height={1000} alt="" decoding="async" />
+        <img className="gs-bot" src="/assets/camp/robot-420.webp" width={603} height={1000} alt="" loading="lazy" decoding="async" />
         <div className="gs-ask">
           <h2 id="gsTitle">How old is your child?</h2>
           <p>2 taps to the right course.</p>

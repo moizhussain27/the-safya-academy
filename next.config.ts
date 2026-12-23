@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=()" },
         ],
       },
+      // Pictures and clips stay on the visitor's device, so the next page and the next visit do not ask again.
+      // A changed picture shows after a day at most; for an instant change, give the file a new name.
+      ...["/assets/:path*", "/images/:path*"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=2592000" }],
+      })),
     ];
   },
   // Old static URLs (e.g. /courses/scratch.html) keep working after the move to Next.js.

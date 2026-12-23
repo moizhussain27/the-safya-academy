@@ -102,7 +102,7 @@ export default function HomePage() {
           </div>
           <ul className="hm-tools">
             {TOOLS.map((t) => (
-              <li key={t.id}><Link href={t.href}><img src={`/assets/tools/${t.id}.webp`} width={t.w} height={t.h} alt="" fetchPriority="high" decoding="async" /><b>{t.name}</b><span>{t.what}</span></Link></li>
+              <li key={t.id}><Link href={t.href}><img src={`/assets/tools/sm/${t.id}.webp`} width={t.w} height={t.h} alt="" fetchPriority="high" decoding="async" /><b>{t.name}</b><span>{t.what}</span></Link></li>
             ))}
           </ul>
         </div>

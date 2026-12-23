@@ -65,8 +65,8 @@ function TenMonthCard() {
         <p className="cx-tag">Premium · {c.durationMonths} months</p>
         <h3 id="cxTitle"><Link href={c.pagePath}>{courseTitle(TEN_MONTHS_ID)}</Link></h3>
         <ol className="cx-path">
-          <li><img src="/assets/tools/scratch.webp" width={480} height={480} alt="" loading="lazy" /><b>Scratch</b><small>{scratch} months</small></li>
-          <li><img src="/assets/tools/roblox.webp" width={480} height={480} alt="" loading="lazy" /><b>Roblox</b><small>{c.durationMonths - scratch} months</small></li>
+          <li><img src="/assets/tools/sm/scratch.webp" width={480} height={480} alt="" loading="lazy" /><b>Scratch</b><small>{scratch} months</small></li>
+          <li><img src="/assets/tools/sm/roblox.webp" width={480} height={480} alt="" loading="lazy" /><b>Roblox</b><small>{c.durationMonths - scratch} months</small></li>
           <li><Seal id="cx-seal" /><b>Certificate</b><small>TSACGD</small></li>
         </ol>
       </div>

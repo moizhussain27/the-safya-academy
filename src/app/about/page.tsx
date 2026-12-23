@@ -56,7 +56,8 @@ export default function AboutPage() {
             <h1 id="abTitle">Children learn it here by building it.</h1>
             <p>The Safya Academy is an online academy. Students build, practise and present their own work in live classes with a teacher.</p>
           </div>
-          <img src="/assets/camp/sheru-live-class.webp" width={1600} height={1091} alt="Sheru Bhai, the academy's lion, stepping out of a live class on a laptop with the things students build" fetchPriority="high" decoding="async" />
+          {/* In a <picture>, other pages do not download it when they prefetch this one. */}
+          <picture style={{ display: "contents" }}><img src="/assets/camp/sheru-live-class.webp" srcSet="/assets/camp/sheru-live-class-1000.webp 1000w, /assets/camp/sheru-live-class.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" width={1600} height={1091} alt="Sheru Bhai, the academy's lion, stepping out of a live class on a laptop with the things students build" fetchPriority="high" decoding="async" /></picture>
         </div>
       </section>
 
@@ -77,7 +78,7 @@ export default function AboutPage() {
               <p>We began with Scratch and Computer Basics. Today there are six live courses, and a child can go from a first code block to a finished Roblox game.</p>
               <div className="ab-path-row" aria-label="Scratch, then Python, then Roblox">
                 {["scratch", "python", "roblox"].map((t, i) => (
-                  <span key={t}>{i ? <i aria-hidden="true">→</i> : null}<img src={`/assets/tools/${t}.webp`} width={480} height={480} alt={`${t[0].toUpperCase()}${t.slice(1)} logo`} loading="lazy" decoding="async" /></span>
+                  <span key={t}>{i ? <i aria-hidden="true">→</i> : null}<img src={`/assets/tools/sm/${t}.webp`} width={480} height={480} alt={`${t[0].toUpperCase()}${t.slice(1)} logo`} loading="lazy" decoding="async" /></span>
                 ))}
                 <Link href="/courses/certified-game-developer">See the 10-month path →</Link>
               </div>
@@ -105,7 +106,7 @@ export default function AboutPage() {
           <ol>
             {STEPS.map((s) => (
               <li key={s.t}>
-                <img src={`/assets/camp/stage-${s.img}.webp`} width={1200} height={752} alt="" loading="lazy" decoding="async" />
+                <img src={`/assets/camp/stage-${s.img}-700.webp`} width={1200} height={752} alt="" loading="lazy" decoding="async" />
                 <h3>{s.t}</h3><p>{s.d}</p>
               </li>
             ))}

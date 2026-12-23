@@ -73,7 +73,8 @@ export default function GameDevCampPage() {
             <nav className="breadcrumb" aria-label="Breadcrumb"><Link href="/">Home</Link> <span aria-hidden="true">/</span> <Link href="/courses">Courses</Link> <span aria-hidden="true">/</span> <span>{course.name}</span></nav>
             <p className="y27">Start <b>2027</b> by building your own game</p>
             <h1 id="gdTitle">Scratch, Python, Roblox and <span>AI</span> in 7 days.</h1>
-            <img className="gd-fly" src="/assets/camp/sheru-roblox-power.webp" width={1049} height={1300} alt="Sheru Bhai, the academy’s lion mascot" />
+            {/* Lazy: hidden on phones, so it is not downloaded there. */}
+            <img className="gd-fly" src="/assets/camp/sheru-roblox-power-780.webp" width={1049} height={1300} alt="Sheru Bhai, the academy’s lion mascot" loading="lazy" />
             <div className="gd-intro">
               <p className="cp-lead">A live online coding camp for ages 10 to 15. Pick the courses you want, and your child finishes each one with a game they built.</p>
               <CampFacts />
