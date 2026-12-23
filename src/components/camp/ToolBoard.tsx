@@ -103,7 +103,7 @@ export default function ToolBoard() {
 
       <div className="tb-ai">
         <div className="tb-ai-copy">
-          <p className="tb-ai-tag"><img className="tb-ai-logo" src="/assets/tools/sm/ai.webp" width={200} height={200} alt="AI" loading="lazy" decoding="async" /><span><b>AI</b>Included in every course</span></p>
+          <p className="tb-ai-tag"><img className="tb-ai-logo" src="/assets/tools/sm/ai.webp" width={200} height={200} alt="" loading="lazy" decoding="async" /><span><b>Artificial Intelligence</b>Included in every course</span></p>
           <h3>They design their own characters with AI</h3>
           <p>Using AI image tools like ChatGPT and Gemini, your child creates the heroes and enemies for each game, then puts them into it.</p>
         </div>
