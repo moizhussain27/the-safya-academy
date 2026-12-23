@@ -36,7 +36,7 @@
 .rm-save { display: grid; margin: 0; padding: 20px 26px 22px; border-radius: 24px; background: #FFD43B; color: var(--ink); transform: rotate(-2deg); box-shadow: 8px 8px 0 var(--ink); }
 .rm-save small { font-size: 1rem; font-weight: 700; }
 .rm-save b { font: 800 clamp(3rem, 7vw, 5.4rem)/.95 var(--font-display); letter-spacing: -.055em; }
-.rm-save span { max-width: 18em; margin-top: 6px; font-weight: 600; line-height: 1.35; }
+.rm-save > span { max-width: 18em; margin-top: 6px; font-weight: 600; line-height: 1.35; }
 .rm-vs s { margin-right: 8px; color: #7A8399; text-decoration-thickness: 2px; }
 .rm-big { font: 800 1.7rem/1 var(--font-display); letter-spacing: -.04em; }
 .rm-vs .is-save .is-plan { background: #FFD43B; }

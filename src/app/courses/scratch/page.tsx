@@ -9,7 +9,7 @@ import LiveClasses from "@/components/scratch/LiveClasses";
 import Certification from "@/components/scratch/Certification";
 import StickyRegister from "@/components/scratch/StickyRegister";
 import QuaidTicket from "@/components/camp/QuaidTicket";
-import { PromoEnroll, PromoFee, PromoNote, PromoPrice, PromoSum } from "@/components/camp/PromoFee";
+import { PromoAmount, PromoEnroll, PromoFee, PromoNote, PromoPrice } from "@/components/camp/PromoFee";
 import MotionRoot from "@/components/scratch/MotionRoot";
 import { PROJECT_RANGE } from "@/lib/scratchProgram";
 import { COURSES, SCRATCH_BATCH_START_LABEL, formatPKR } from "@/lib/courses";
@@ -48,8 +48,6 @@ const MONTHLY_FEE = formatPKR(SCRATCH_PLANS.monthly!.regular);
 const ONETIME_FEE = formatPKR(SCRATCH_PLANS.onetime!.regular);
 // Paying month by month for the whole course, and what paying once saves.
 const MONTHLY_TOTAL_AMOUNT = SCRATCH_PLANS.monthly!.regular * COURSES.scratch.durationMonths;
-const MONTHLY_TOTAL = formatPKR(MONTHLY_TOTAL_AMOUNT);
-const ONETIME_SAVES = formatPKR(MONTHLY_TOTAL_AMOUNT - SCRATCH_PLANS.onetime!.regular);
 
 const FAQS = [
   {
@@ -63,7 +61,7 @@ const FAQS = [
   },
   {
     q: "What are the fees?",
-    a: <><b>{MONTHLY_FEE}</b> a month, or <b>{ONETIME_FEE}</b> paid once for all 4 months.</>,
+    a: <><b><PromoAmount usual={SCRATCH_PLANS.monthly!.regular} /></b> a month, or <b><PromoAmount usual={SCRATCH_PLANS.onetime!.regular} /></b> paid once for all 4 months.</>,
   },
   {
     q: "Is support available outside class hours?",
@@ -165,15 +163,17 @@ export default function ScratchCoursePage() {
                   <h3>Pay monthly</h3>
                   <PromoPrice id="scratch" className="sc-plan-now" />
                   <p className="sc-plan-now">{MONTHLY_FEE} <small>a month</small></p>
-                  <PromoNote id="scratch" />
-                  <p className="sc-plan-note"><PromoSum id="scratch" /><span>{MONTHLY_TOTAL}</span> in total</p>
+                  <PromoNote />
+                  <p className="sc-plan-note"><PromoAmount usual={MONTHLY_TOTAL_AMOUNT} /> in total</p>
                   <Link className="btn btn-lg sc-plan-btn" href={`${ENROLL}&plan=monthly`}>Pay monthly</Link>
                 </article>
                 <article className="sc-plan is-best">
                   <span className="sc-plan-tag">Best value</span>
                   <h3>Pay once</h3>
+                  <PromoPrice id="scratch" plan="onetime" per="for all 4 months" className="sc-plan-now" />
                   <p className="sc-plan-now">{ONETIME_FEE} <small>for all 4 months</small></p>
-                  <p className="sc-plan-note is-save">You save <PromoSum id="scratch" saves /><span>{ONETIME_SAVES}</span></p>
+                  <PromoNote once />
+                  <p className="sc-plan-note is-save">You save <PromoAmount usual={MONTHLY_TOTAL_AMOUNT - SCRATCH_PLANS.onetime!.regular} /></p>
                   <Link className="btn btn-lg sc-plan-btn" href={`${ENROLL}&plan=onetime`}>Pay once</Link>
                 </article>
               </div>

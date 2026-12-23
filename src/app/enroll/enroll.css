@@ -164,6 +164,7 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
 .er-course-price strong { font-family: var(--font-display); font-size: 1.3rem; color: var(--blue); }
 .er-course-price em { font-style: normal; font-size: .82rem; color: var(--muted); font-weight: 600; }
 .er-course-price s { font-size: .85rem; color: #6F7A94; }
+.er-course-off { justify-self: start; margin-top: 6px; padding: 3px 10px; border-radius: 8px; background: #0A5230; color: #FFD43B; font-size: .88rem; font-weight: 800; }
 .er-course-save { justify-self: start; margin: 6px 0 4px; padding: 4px 12px; border-radius: 8px; background: #FFD43B; color: var(--ink); font-size: .92rem; font-weight: 800; }
 @media (min-width: 561px) { /* the camp and the two-course plan take a full row, picture beside the text */
   .er-course.is-wide { grid-column: 1 / -1; }
@@ -349,8 +350,6 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
 .er-promo.is-on p { margin: 0; color: #14562C; font-weight: 600; }
 .er-promo-x { padding: 8px; border: 0; background: none; color: #14562C; font: inherit; font-size: .86rem; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .er-pay-amount s { margin-left: 10px; font-size: .5em; font-weight: 600; letter-spacing: 0; opacity: .75; }
-.er-promo-plan p { margin: 0 0 12px; color: var(--ink-2); }
-.er-promo-plan .er-promo-x { margin-left: 8px; color: var(--ink-2); }
 
 /* The chosen course's own options, right under its card. Dense packing lets the card beside it stay in its row. */
 .er-courses { grid-auto-flow: dense; overflow-anchor: none; }

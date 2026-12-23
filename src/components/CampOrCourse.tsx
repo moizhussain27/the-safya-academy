@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { CAMP_DATES_LABEL, CAMP_ID, getCourse, isOpenToJoin } from "@/lib/courses";
+import { CAMP_DATES_LABEL, CAMP_ID, campMinTotal, getCourse, isOpenToJoin } from "@/lib/courses";
+import { PromoAmount } from "./camp/PromoFee";
 import Live from "./Live";
 import "./camp/nc.css";
 
@@ -15,7 +16,7 @@ export default function CampOrCourse() {
             <b className="ncv-big">4–7 days</b>
             <span className="ncv-what">A short try, ages 10–15</span>
             <span className="ncv-logos">{["scratch", "python", "roblox"].map((t) => <img key={t} src={`/assets/tools/sm/${t}.webp`} width={480} height={480} alt="" loading="lazy" />)}</span>
-            <ul><li>{CAMP_DATES_LABEL}</li><li>Choose 2 or 3 small courses</li><li>From <Live of="camp-min:camp" />, paid once</li></ul>
+            <ul><li>{CAMP_DATES_LABEL}</li><li>Choose 2 or 3 small courses</li><li>From <PromoAmount usual={campMinTotal()}><Live of="camp-min:camp" /></PromoAmount>, paid once</li></ul>
             <span className="ncv-next">See the camp →</span>
           </Link>
           <span className="ncv-or" aria-hidden="true">or</span>

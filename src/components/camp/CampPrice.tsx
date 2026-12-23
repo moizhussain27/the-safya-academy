@@ -1,3 +1,4 @@
+import { PromoAmount } from "./PromoFee";
 import { CAMP_DATES_LABEL, CAMP_EARLY_BIRD_LABEL, CAMP_ID, campFromPrice, formatPKR, getCourse, getPlanPricing } from "@/lib/courses";
 
 /** The fee of a course with a single plan. SiteEffects refreshes it in the browser, so it stays right
@@ -11,7 +12,7 @@ export default function CampPrice({ id, part = "active" }: { id: string; part?: 
 
 /** The lowest fee of one Winter Camp course, for "from Rs. ..." lines. Refreshed the same way. */
 export function CampFrom() {
-  return <span data-camp-from="" suppressHydrationWarning>{formatPKR(campFromPrice())}</span>;
+  return <PromoAmount usual={campFromPrice()}><span data-camp-from="" suppressHydrationWarning>{formatPKR(campFromPrice())}</span></PromoAmount>;
 }
 
 /** The camp in four short facts: who, when, how, and what one course costs. */
