@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import QuaidTicket from "@/components/camp/QuaidTicket";
+import { PromoNote, PromoPrice, PromoSum } from "@/components/camp/PromoFee";
 import { waLink } from "@/lib/config";
 import { SCRATCH_BATCH_START_LABEL } from "@/lib/courses";
 import "./computer-basics.css";
@@ -265,8 +266,10 @@ export default function ComputerBasicsPage() {
           <div className="price-grid">
             <article className="price-card reveal" aria-labelledby="cbMonthly">
               <h3 id="cbMonthly">Monthly Plan</h3>
+              <PromoPrice id="computer-basics" className="price" />
               <p className="price"><span className="cur">Rs.</span> <span data-price-course="computer-basics" data-price-plan="monthly" data-price-part="active-number">3,000</span> <span className="per">/ month</span></p>
-              <p className="price-note">2 payments, Rs. 6,000 in total</p>
+              <PromoNote id="computer-basics" />
+              <p className="price-note">2 payments, <PromoSum id="computer-basics" /><span>Rs. 6,000</span> in total</p>
               <ul className="price-list">
                 <li><svg><use href="#i-check"></use></svg>Flexible monthly payments across 2 months</li>
                 <li><svg><use href="#i-check"></use></svg>Includes Typing, MS Word, MS Excel &amp; Canva</li>

@@ -285,7 +285,6 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
 .er-receipt-total { margin-top: 4px; color: var(--ink) !important; font-weight: 800; }
 .er-receipt-total strong { font-family: var(--font-display); font-size: 1.9rem; letter-spacing: -.03em; color: var(--blue); }
 .er-receipt-per { color: var(--muted); font-size: .8rem; text-align: right; }
-.er-receipt-foot { margin-top: 14px; padding: 10px 12px; border-radius: 12px; background: var(--sky-50); color: var(--ink-2); font-size: .8rem; font-weight: 600; text-align: center; }
 
 /* ---------- Phone bottom bar ---------- */
 .er-mbar { display: none; }
@@ -350,3 +349,24 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
 .er-pay-amount s { margin-left: 10px; font-size: .5em; font-weight: 600; letter-spacing: 0; opacity: .75; }
 .er-promo-plan p { margin: 0 0 12px; color: var(--ink-2); }
 .er-promo-plan .er-promo-x { margin-left: 8px; color: var(--ink-2); }
+
+/* The chosen course's own options, right under its card. Dense packing lets the card beside it stay in its row. */
+.er-courses { grid-auto-flow: dense; overflow-anchor: none; }
+.er-options { --at: 25%; position: relative; grid-column: 1 / -1; min-width: 0; margin: 4px 0 8px; padding: 22px clamp(14px, 2.4vw, 24px) 2px; border-radius: 20px; background: #EEF3FF; box-shadow: inset 0 0 0 2.5px var(--blue); animation: erOpen .35s var(--ease); }
+.er-options.is-mid { --at: 50%; }
+.er-options.is-right { --at: 75%; }
+.er-options::before { content: ""; position: absolute; left: var(--at); top: -10px; width: 20px; height: 20px; margin-left: -10px; background: #EEF3FF; box-shadow: inset 2.5px 2.5px 0 var(--blue); rotate: 45deg; }
+.er-options .er-slot input:checked + .er-slot-card, .er-options .er-plan input:checked + .er-plan-card { background: #fff; }
+@keyframes erOpen { from { opacity: 0; transform: translateY(-10px); } }
+@media (max-width: 560px) { .er-options, .er-options.is-right { --at: 50%; } }
+@media (prefers-reduced-motion: reduce) { .er-options { animation: none; } }
+
+/* Nothing chosen yet: the button is pale and cannot be pressed. */
+.btn.is-waiting, .btn.is-waiting:hover { background: var(--sky-100, #E3ECFF); color: #5A6788; box-shadow: none; transform: none; cursor: not-allowed; }
+
+.er-progress button:disabled { cursor: not-allowed; }
+.er-slot-copy small span { white-space: nowrap; }
+
+/* The summary holds the step's button on wide screens (the summary itself is hidden on phones). */
+.er-receipt .er-next { width: 100%; margin-top: 16px; min-width: 0; justify-content: center; padding-inline: 14px; font-size: 1.05rem; white-space: nowrap; }
+@media (min-width: 901px) { .er-nav .er-next { display: none; } }

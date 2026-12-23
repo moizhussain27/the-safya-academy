@@ -1,6 +1,6 @@
-import Link from "next/link";
-import { getCourse, NEW_COURSES_START_LABEL, enrollHref } from "@/lib/courses";
+import { getCourse, NEW_COURSES_START_LABEL } from "@/lib/courses";
 import CampPrice from "./CampPrice";
+import { PromoEnroll, PromoFee } from "./PromoFee";
 import EarlyBirdTicket from "./EarlyBirdTicket";
 import QuaidTicket from "./QuaidTicket";
 
@@ -23,10 +23,11 @@ export default function CourseFacts({ id }: { id: string }) {
         </div>
         <div className="fx-fee">
           <dt>Fee</dt>
+          <PromoFee id={id} />
           <dd><CampPrice id={id} /> <s data-early-bird-only="" data-eb-course={id}><CampPrice id={id} part="regular" /></s> <small>a month</small></dd>
         </div>
       </dl>
-      <Link className="btn btn-lg" href={enrollHref(id)}>Enroll Now</Link>
+      <PromoEnroll id={id} />
     </div>
   );
 }

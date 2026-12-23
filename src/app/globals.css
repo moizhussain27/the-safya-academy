@@ -881,7 +881,7 @@ h2 { font-size: clamp(1.85rem, 3.4vw, 2.75rem); font-weight: 700; letter-spacing
 .submit-error { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #FDECEC; color: #A12121; font-size: .92rem; text-align: center; }
 .submit-error p { margin: 0 0 4px; }
 .submit-error .link-btn { color: #A12121; text-decoration: underline; }
-#enrollSubmit[disabled] { opacity: .8; cursor: progress; }
+.er-next[aria-busy="true"] { opacity: .8; cursor: progress; }
 .btn-spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.4); border-top-color: #fff; animation: btnSpin .8s linear infinite; }
 @keyframes btnSpin { to { transform: rotate(360deg); } }
 

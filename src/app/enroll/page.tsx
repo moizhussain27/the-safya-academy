@@ -7,7 +7,7 @@ import "./enroll.css";
 export const metadata: Metadata = pageMeta(
   "/enroll",
   "Enroll Now | The Safya Academy",
-  "Enroll in Scratch Programming (4 months) or Computer Basics (2 months) at The Safya Academy. Choose your course, preferred class time, and payment plan.",
+  "Enroll in the Winter Camp, Scratch, Python, Roblox, Young AI Creators or Computer Basics at The Safya Academy. Choose the course and class time, then pay with Easypaisa.",
 );
 
 export default function EnrollPage() {

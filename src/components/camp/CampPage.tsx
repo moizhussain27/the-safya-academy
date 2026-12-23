@@ -4,6 +4,7 @@ import { CAMPS, type CampId } from "@/lib/camps";
 import { NEW_COURSES_START_LABEL, NEW_COURSES_EARLY_BIRD_LABEL, formatPKR, getCourse, getPlanPricing, enrollHref } from "@/lib/courses";
 import { waLink } from "@/lib/config";
 import CampPrice from "./CampPrice";
+import { PromoNote, PromoPrice, PromoSum } from "./PromoFee";
 import CourseFacts from "./CourseFacts";
 import GameLevels from "./GameLevels";
 import GrowGame from "./GrowGame";
@@ -52,7 +53,7 @@ export default function CampPage({ id }: { id: CampId }) {
   const other = getCourse(otherId)!;
   const isGame = id === "game-creator";
   const isPy = id === "python";
-  const art = isGame ? "/assets/camp/roblox-wide" : isPy ? "/assets/camp/python-wide" : "/assets/camp/ai-wide";
+  const art = isGame ? "/assets/camp/roblox-team-wide" : isPy ? "/assets/camp/python-wide" : "/assets/camp/ai-wide";
   const startShort = (course.startsOn ?? NEW_COURSES_START_LABEL).replace(/ \d{4}$/, "");
   const enroll = enrollHref(id);
   const times = course.schedule.batches;
@@ -159,12 +160,14 @@ export default function CampPage({ id }: { id: CampId }) {
             <aside className="cp-fee" id="pricing" aria-labelledby="cpFeeTitle">
               <img className="cp-fee-art" src={isGame ? "/assets/camp/sheru-roblox-stand.webp" : isPy ? "/assets/camp/sheru-python-stand.webp" : "/assets/camp/robot.webp"} width={isGame ? 420 : isPy ? 339 : 603} height={isGame ? 620 : isPy ? 609 : 1000} alt="" loading="lazy" decoding="async" />
               <h2 id="cpFeeTitle">Monthly fee</h2>
+              <PromoPrice id={id} className="cp-fee-now" />
               <p className="cp-fee-now"><CampPrice id={id} /> <s data-early-bird-only="" data-eb-course={id}><CampPrice id={id} part="regular" /></s></p>
+              <PromoNote id={id} />
               <p data-early-bird-only="" data-eb-course={id}>Early Bird, until {NEW_COURSES_EARLY_BIRD_LABEL}, 11:59 PM (PKT).</p>
               <ul>
                 <li>2 live classes a week, 1 hour each</li>
                 {times.length > 1 ? null : <li>{times[0].days}, {times[0].time}</li>}
-                <li>{course.durationMonths} monthly payments, <span data-price-course={id} data-price-plan="monthly" data-price-part="course-total" suppressHydrationWarning>{formatPKR(getPlanPricing(id, "monthly")!.courseTotal)}</span> in total</li>
+                <li>{course.durationMonths} monthly payments, <PromoSum id={id} /><span data-price-course={id} data-price-plan="monthly" data-price-part="course-total" suppressHydrationWarning>{formatPKR(getPlanPricing(id, "monthly")!.courseTotal)}</span> in total</li>
               </ul>
               {times.length > 1 ? (
                 <div className="cp-times">
