@@ -2,7 +2,7 @@ import Link from "next/link";
 import { classTimes, courseKind, courseTitle, enrollHref, feeParts, getCourse, TEN_MONTHS_FEE, TEN_MONTHS_ID } from "@/lib/courses";
 import Seal from "./home/Seal";
 import Live from "./Live";
-import { PromoAmount, PromoPay, PromoTag } from "./camp/PromoFee";
+import { PromoAmount, PromoPay, PromoTag, PromoWas } from "./camp/PromoFee";
 import "./home/ten.css";
 import "./courselist.css";
 
@@ -73,7 +73,7 @@ function TenMonthCard() {
         </ol>
       </div>
       <div className="cx-pay">
-        <p className="cx-fee">{p.was ? <s>{p.was}</s> : null}<b><PromoAmount usual={TEN_MONTHS_FEE} /></b><span>{p.per}</span><PromoTag /></p>
+        <p className="cx-fee"><PromoWas usual={TEN_MONTHS_FEE} /><b><PromoAmount usual={TEN_MONTHS_FEE} /></b><span>{p.per}</span><PromoTag /></p>
         <dl>
           <div><dt>Ages</dt><dd>{c.enrollment.minAge}–{c.enrollment.maxAge}</dd></div>
           <div><dt>Starts</dt><dd><Live of={`start:${TEN_MONTHS_ID}`} /></dd></div>

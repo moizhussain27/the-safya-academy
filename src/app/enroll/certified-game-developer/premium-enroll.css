@@ -39,7 +39,8 @@
   .erp-facts { grid-template-columns: repeat(2, auto); }
 }
 @media (prefers-reduced-motion: reduce) { .erp-pass::before { animation: none; } }
-.erp-price s, .erp-save { white-space: nowrap; }
+.erp-price s { white-space: nowrap; }
+@media (max-width: 420px) { .erp-save { padding: 6px 10px; font-size: .94rem; } }
 .erp-gamer { display: block; width: fit-content; margin: 14px 0 0; padding: 8px 16px; border-radius: 12px; background: #FFD43B; color: var(--ink); font: 800 clamp(1.1rem, 1.8vw, 1.45rem)/1.1 var(--font-display); letter-spacing: -.02em; transform: rotate(-2deg); box-shadow: 5px 5px 0 #E0A100; }
 body:has(.erp) .site-footer { margin-top: 0; }
 /* 10-month roadmap: strip, floating button, dialog */

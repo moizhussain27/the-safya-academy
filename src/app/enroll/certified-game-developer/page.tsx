@@ -3,7 +3,7 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import EnrollForm from "@/components/enroll/EnrollForm";
-import { PromoAmount, PromoTag } from "@/components/camp/PromoFee";
+import { PromoAmount, PromoTag, PromoWas } from "@/components/camp/PromoFee";
 import TenSaves from "@/components/home/TenSaves";
 import Seal from "@/components/home/Seal";
 import RoadmapPeek from "./RoadmapPeek";
@@ -19,8 +19,6 @@ export const metadata: Metadata = pageMeta(
 );
 
 const plan = COURSES[TEN_MONTHS_ID];
-const SEPARATE = COURSES.scratch.pricing.onetime!.regular + COURSES["game-creator"].pricing.monthly!.regular * COURSES["game-creator"].durationMonths;
-const rs = (n: number) => `Rs. ${n.toLocaleString("en-PK")}`;
 const INCLUDED = [
   "First 4 months: Scratch coding",
   "Next 6 months: Roblox game development",
@@ -55,8 +53,8 @@ export default function PremiumEnrollPage() {
                   <p>10-month pass</p>
                   <Seal id="erp-seal" />
                 </div>
-                <p className="erp-price"><b><PromoAmount usual={TEN_MONTHS_FEE} /></b> <s>{rs(SEPARATE)}</s> <PromoTag /></p>
-                <p className="erp-save">You save <TenSaves /> · paid once</p>
+                <p className="erp-price"><b><PromoAmount usual={TEN_MONTHS_FEE} /></b> <PromoWas usual={TEN_MONTHS_FEE} /> <PromoTag /></p>
+                <p className="erp-save"><TenSaves /> less than paying monthly</p>
                 <ul>{INCLUDED.map((x) => <li key={x}>{x}</li>)}</ul>
               </div>
             </aside>

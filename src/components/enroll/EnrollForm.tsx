@@ -158,8 +158,8 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
       const p = qPlan.toLowerCase().replace(/[^a-z]/g, "");
       if (p === "monthly" || p === "onetime") setPlanId(p);
     }
-    // A course page shows the fee with the offer, so every link from there opens the form at that same fee.
-    const qCode = params.get("code") || ((lock || qCourse === c) && isPromoLive() ? PUBLIC_PROMO.code : "");
+    // Every fee on the site is shown with the offer, so the form always opens with the code applied while it is live.
+    const qCode = params.get("code") || (isPromoLive() ? PUBLIC_PROMO.code : "");
     if (qCode) { setPromoInput(qCode.slice(0, 30)); void applyPromo(qCode.slice(0, 30)); }
   }, []);
 
@@ -717,7 +717,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                       const from = getPlanPricing(c.id, c.pricing.monthly ? "monthly" : "onetime", pricingNow);
                       return (
                         <Fragment key={c.id}>
-                        <label className={`er-course${c.id === CAMP_ID || from?.compareAt ? " is-wide" : ""}`}>
+                        <label className={`er-course${c.id === CAMP_ID ? " is-wide" : ""}`}>
                           <input type="radio" name="courseId" value={c.id} checked={courseId === c.id} onChange={() => onCourseChange(c.id)} required />
                           <span className="er-course-card">
                             <span className="er-course-img">
@@ -734,17 +734,11 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                                 <span className="er-course-price"><strong>{formatPKR(less(from.activeAmount))}</strong><s>{from.formattedRegular}</s><em>{from.periodLabel}</em></span>
                               ) : from ? (
                                 <span className="er-course-price">
-                                  <strong>{from.formattedActive}</strong>{from.compareAt ? <s>{formatPKR(from.compareAt)}</s> : <em>{from.periodLabel}</em>}
-                                  {from.compareAt ? null : from.isEarlyBird ? <s>{from.formattedRegular}</s> : null}
+                                  <strong>{from.formattedActive}</strong><em>{from.periodLabel}</em>
+                                  {from.isEarlyBird ? <s>{from.formattedRegular}</s> : null}
                                 </span>
                               ) : null}
                               {applied ? <span className="er-course-off">{applied.percent}% off with {applied.code}</span> : null}
-                              {from?.compareAt ? (
-                                <>
-                                  <span className="er-course-save">You save {formatPKR(from.compareAt - from.activeAmount)}</span>
-                                  <small>Paid once. That is {formatPKR(from.activeAmount / c.durationMonths)} a month.</small>
-                                </>
-                              ) : null}
                             </span>
                             {check}
                           </span>
@@ -836,7 +830,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                   <div className="er-pay-due">
                     <div>
                       <h2 id="easypaisaHeading">Amount due now</h2>
-                      <p className="er-pay-amount">{dueNow}{promo && pricing ? <s>{pricing.formattedActive}</s> : pricing?.compareAt ? <s>{formatPKR(pricing.compareAt)}</s> : null}</p>
+                      <p className="er-pay-amount">{dueNow}{promo && pricing ? <s>{pricing.formattedActive}</s> : null}</p>
                       <p className="er-pay-for">
                         {pricing?.planId === "monthly"
                           ? `Month 1 of ${pricing.courseMonths} · Monthly plan`
@@ -957,12 +951,6 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                   <div className="er-receipt-eb"><span>Early Bird discount</span><b>− {formatPKR(pricing!.savingsFromEarlyBird)}</b></div>
                 </>
               ) : null}
-              {pricing?.compareAt ? (
-                <>
-                  <div><span>Both courses separately</span><s>{formatPKR(pricing.compareAt)}</s></div>
-                  <div className="er-receipt-eb"><span>You save</span><b>− {formatPKR(pricing.compareAt - pricing.activeAmount)}</b></div>
-                </>
-              ) : null}
               {promo && pricing ? (
                 <>
                   {!ebActive ? <div><span>Fee</span><span>{pricing.formattedActive}</span></div> : null}
@@ -984,7 +972,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
       {/* ---------- Phone: price + next step always in reach ---------- */}
       <div className={`er-mbar${barOn ? " is-on" : ""}`} role="region" aria-label="Fee and next step">
         <div className="er-mbar-price">
-          <small>{ebActive ? <s>{pricing!.formattedRegular}</s> : pricing?.compareAt ? <s>{formatPKR(pricing.compareAt)}</s> : "You pay"}</small>
+          <small>{ebActive ? <s>{pricing!.formattedRegular}</s> : "You pay"}</small>
           <b>{dueNow}<em>{pricing?.planId === "monthly" ? " /mo" : ""}</em></b>
         </div>
         <button type="button" className={`btn ${step === 3 ? "btn-accent" : "btn-primary"}${waiting ? " is-waiting" : ""}`} onClick={goNext} disabled={submitting || waiting}>

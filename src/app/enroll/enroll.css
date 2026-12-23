@@ -165,7 +165,6 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
 .er-course-price em { font-style: normal; font-size: .82rem; color: var(--muted); font-weight: 600; }
 .er-course-price s { font-size: .85rem; color: #6F7A94; }
 .er-course-off { justify-self: start; margin-top: 6px; padding: 3px 10px; border-radius: 8px; background: #0A5230; color: #FFD43B; font-size: .88rem; font-weight: 800; }
-.er-course-save { justify-self: start; margin: 6px 0 4px; padding: 4px 12px; border-radius: 8px; background: #FFD43B; color: var(--ink); font-size: .92rem; font-weight: 800; }
 @media (min-width: 561px) { /* the camp and the two-course plan take a full row, picture beside the text */
   .er-course.is-wide { grid-column: 1 / -1; }
   .is-wide .er-course-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: 100%; }

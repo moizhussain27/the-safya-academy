@@ -104,8 +104,6 @@ export interface Plan {
   shortName: string;
   regular: number;
   earlyBird: number;
-  /** What the same classes cost when the courses are bought separately. */
-  compareAt?: number;
   periodLabel: string;
   description: string;
 }
@@ -459,8 +457,8 @@ export const COURSES: Record<string, Course> = {
       parentRequiredUnderAge: 16,
     },
     pricing: {
-      // One fixed fee with no Early Bird. compareAt: Scratch 15,000 + Roblox 6 x 10,000.
-      onetime: { id: "onetime", name: "One-Time Payment", shortName: "One-Time", regular: TEN_MONTHS_FEE, earlyBird: TEN_MONTHS_FEE, compareAt: 75000, periodLabel: "/ 10 months", description: "All 10 months, Scratch and Roblox" },
+      // One fixed fee with no Early Bird.
+      onetime: { id: "onetime", name: "One-Time Payment", shortName: "One-Time", regular: TEN_MONTHS_FEE, earlyBird: TEN_MONTHS_FEE, periodLabel: "/ 10 months", description: "All 10 months, Scratch and Roblox" },
     },
     highlights: ["Scratch", "Roblox Studio", "Lua coding", "TSACGD certificate"],
   },
@@ -549,8 +547,6 @@ export interface PlanPricing {
   activeAmount: number;
   savingsFromEarlyBird: number;
   bundleSavings: number;
-  /** Price of the same courses bought separately, when the plan combines courses. */
-  compareAt?: number;
   /** What the whole course costs on this plan (monthly fee x months, or the one-time fee). */
   courseTotal: number;
   courseMonths: number;
@@ -600,7 +596,6 @@ export function getPlanPricing(courseId: string, planId: string, now: Date = new
     activeAmount,
     savingsFromEarlyBird,
     bundleSavings,
-    compareAt: plan.compareAt,
     courseTotal: plan.id === "monthly" ? activeAmount * course.durationMonths : activeAmount,
     courseMonths: course.durationMonths,
     wholeLabel: some ? `${some.length} camp course${some.length === 1 ? "" : "s"}: ${campPartsLabel(some)}` : course.wholeLabel ?? `full ${course.durationMonths}-month course`,
@@ -678,19 +673,28 @@ export function feeParts(courseId: string, now: Date = new Date(), campParts?: C
   return {
     fee: p.formattedActive,
     per: mo ? "/month" : "paid once",
-    was: till ? p.formattedRegular : p.compareAt ? formatPKR(p.compareAt) : "",
+    was: till ? p.formattedRegular : "",
     offer: till || (saves > 0 ? `Pay once: ${one!.formattedActive}. Save ${formatPKR(saves)}` : ""),
     total: mo ? `${formatPKR(mo.courseTotal)} for ${c.durationMonths} months` : "",
   };
 }
 
-/** Text for one data-live="kind:course" slot. */
+/** The two courses of the 10-month plan, each paid monthly at today's fee: one of them, both together, or what the plan saves. */
+function planVsMonthly(what: string, now: Date): number {
+  const total = (id: string) => getPlanPricing(id, "monthly", now)!.courseTotal;
+  if (what === "scratch" || what === "game-creator") return total(what);
+  const both = total("scratch") + total("game-creator");
+  return what === "saves" ? both - TEN_MONTHS_FEE : both;
+}
+
+/** Text for one data-live="kind:course" slot. "monthly:" slots may end with a percent to take off. */
 export function liveText(key: string, now: Date = new Date()): string {
-  const [kind, id] = key.split(":");
+  const [kind, id, percentOff] = key.split(":");
   switch (kind) {
     case "start": return startText(id, now);
     case "fee": case "was": case "offer": return feeParts(id, now)[kind];
     case "seats": return SEATS_LEFT[id] && isOpenToJoin(id, now) ? `${SEATS_LEFT[id]} seats left` : "";
+    case "monthly": return formatPKR(Math.round(planVsMonthly(id, now) * (1 - Number(percentOff ?? 0) / 100)));
     case "camp-min": return formatPKR(campMinTotal(now));
     default: return "";
   }
