@@ -281,7 +281,7 @@ export default function ComputerBasicsPage() {
               <h3 id="cbOnetime">One-Time Payment Plan</h3>
               <PromoPrice id="computer-basics" plan="onetime" per="for 2 months" className="price" />
               <p className="price"><span className="cur">Rs.</span> <span data-price-course="computer-basics" data-price-plan="onetime" data-price-part="active-number">6,000</span> <span className="per">/ 2 months</span></p>
-              <PromoNote once />
+              <PromoNote />
               <p className="price-note">One payment for both months</p>
               <ul className="price-list">
                 <li><svg><use href="#i-check"></use></svg>Complete 2-month Computer Basics course paid once</li>
