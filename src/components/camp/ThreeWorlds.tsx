@@ -70,10 +70,12 @@ export default function ThreeWorlds({ enroll }: { enroll: string }) {
     }, window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     game.current = g;
     const io = new IntersectionObserver(([e]) => g.setVisible(e.isIntersecting));
+    const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { g.loadArt(); near.disconnect(); } }, { rootMargin: "800px 0px" });
     const ro = new ResizeObserver(() => g.resize());
+    near.observe(stage.current!);
     io.observe(stage.current!);
     ro.observe(stage.current!);
-    return () => { io.disconnect(); ro.disconnect(); window.clearTimeout(timer); g.destroy(); };
+    return () => { io.disconnect(); near.disconnect(); ro.disconnect(); window.clearTimeout(timer); g.destroy(); };
   }, []);
 
   function pick(i: number) {

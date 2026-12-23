@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { CAMP_ID, CAMP_MIN_PARTS, CAMP_PARTS, campPartPrice, formatPKR, getPlanPricing, isEarlyBirdActive, parseCampParts, type CampPartId } from "@/lib/courses";
 import { isPromoLive, promoDiscount, PUBLIC_PROMO } from "@/lib/promo";
 import { useEarlyBird } from "@/lib/useEarlyBird";
+import LazyVideo from "@/components/LazyVideo";
 import "./tools.css";
 
 const A = "/assets/camp/";
@@ -12,7 +13,7 @@ const KEY = "safya-camp-parts";
 const ART: Record<CampPartId, { w: number; h: number; what: string; learn: string; make: string; world: string; hero: string; foe: string }> = {
   scratch: { w: 586, h: 638, what: "Coding with blocks", learn: "How a program works: steps, loops, conditions and scores. The right first step for a beginner.", make: "A 2D game with score and lives", world: "world-scratch.svg", hero: "sheru-scratch-run.svg", foe: "monster-scratch.svg" },
   python: { w: 480, h: 480, what: "Real written code", learn: "Variables, loops and if/else, in a language used by professional programmers.", make: "A space shooter game", world: "space-python.svg", hero: "", foe: "" },
-  roblox: { w: 480, h: 480, what: "3D game development", learn: "Building maps and coding in Lua, inside Roblox Studio, where Roblox games are made.", make: "Their own 3D Roblox game", world: "stage-8.webp", hero: "", foe: "" },
+  roblox: { w: 480, h: 480, what: "3D game development", learn: "Building maps and coding in Lua, inside Roblox Studio, where Roblox games are made.", make: "Their own 3D Roblox game", world: "stage-8-700.webp", hero: "", foe: "" },
 };
 
 /** The Winter Camp, course by course. Each card shows the game a child makes and its own fee; tapping a card
@@ -72,20 +73,20 @@ export default function ToolBoard() {
               <input className="tb-check" type="checkbox" checked={on} onChange={() => toggle(p.id)} aria-label={`${p.name}, ${p.dates}, ${formatPKR(campPartPrice(p.id, at))}`} />
               <div className="tb-game" aria-hidden="true">
                 {p.id === "roblox"
-                  ? <video className="tb-world" src={`${A}roblox-game.mp4`} poster={A + t.world} width={1280} height={720} autoPlay muted loop playsInline preload="metadata" />
-                  : <img className="tb-world" src={A + t.world} alt="" decoding="async" />}
+                  ? <LazyVideo className="tb-world" src={`${A}roblox-game.mp4`} poster={A + t.world} />
+                  : <img className="tb-world" src={A + t.world} alt="" loading="lazy" decoding="async" />}
                 {t.hero ? (
                   <>
-                    <img className="tb-hero" src={A + t.hero} alt="" decoding="async" />
-                    <img className="tb-foe" src={A + t.foe} alt="" decoding="async" />
+                    <img className="tb-hero" src={A + t.hero} alt="" loading="lazy" decoding="async" />
+                    <img className="tb-foe" src={A + t.foe} alt="" loading="lazy" decoding="async" />
                     <i /><i /><i />
                     <b className="tb-score">Score 3</b>
                   </>
                 ) : null}
-                {p.id === "python" ? <><img className="tb-lives" src={`${A}arcade-hearts.svg`} alt="" /><b className="tb-score">SCORE 120</b></> : null}
+                {p.id === "python" ? <><img className="tb-lives" src={`${A}arcade-hearts.svg`} alt="" loading="lazy" /><b className="tb-score">SCORE 120</b></> : null}
               </div>
               <div className="tb-body">
-                <img className="tb-logo" src={`/assets/tools/${p.id}.webp`} width={t.w} height={t.h} alt="" decoding="async" />
+                <img className="tb-logo" src={`/assets/tools/sm/${p.id}.webp`} width={t.w} height={t.h} alt="" loading="lazy" decoding="async" />
                 <span className="tb-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
                 <p className="tb-days">{p.days} · {p.dates}</p>
                 <h3>{p.name}</h3>
@@ -102,23 +103,23 @@ export default function ToolBoard() {
 
       <div className="tb-ai">
         <div className="tb-ai-copy">
-          <p className="tb-ai-tag"><img className="tb-ai-logo" src={`${A}robot.webp`} width={603} height={1000} alt="AI" decoding="async" /><span><b>AI</b>Included in every course</span></p>
+          <p className="tb-ai-tag"><img className="tb-ai-logo" src="/assets/tools/sm/ai.webp" width={200} height={200} alt="AI" loading="lazy" decoding="async" /><span><b>AI</b>Included in every course</span></p>
           <h3>They design their own characters with AI</h3>
           <p>Using AI image tools like ChatGPT and Gemini, your child creates the heroes and enemies for each game, then puts them into it.</p>
         </div>
         <div className="tb-ai-demo" aria-hidden="true">
           <p className="tb-ai-prompt"><span>a student, a hero and a teacher</span></p>
           <div className="tb-ai-out">
-            <img src={`${A}ai-lion-student.webp`} width={284} height={480} alt="" decoding="async" />
-            <img src={`${A}sheru-python-stand.webp`} alt="" decoding="async" />
-            <img src={`${A}ai-teacher.webp`} width={429} height={480} alt="" decoding="async" />
+            <img src={`${A}ai-lion-student.webp`} width={284} height={480} alt="" loading="lazy" decoding="async" />
+            <img src={`${A}sheru-python-stand.webp`} alt="" loading="lazy" decoding="async" />
+            <img src={`${A}ai-teacher.webp`} width={429} height={480} alt="" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
 
       <div className={`cb-bar${ok ? " is-ok" : ""}${full ? " is-full" : ""}`}>
         <div className="cb-dots" aria-hidden="true">
-          {CAMP_PARTS.map((p) => <i key={p.id} className={picked.includes(p.id) ? "is-on" : ""}><img src={`/assets/tools/${p.id}.webp`} width={48} height={48} alt="" decoding="async" /></i>)}
+          {CAMP_PARTS.map((p) => <i key={p.id} className={picked.includes(p.id) ? "is-on" : ""}><img src={`/assets/tools/sm/${p.id}.webp`} width={48} height={48} alt="" loading="lazy" decoding="async" /></i>)}
         </div>
         <p className="cb-msg" aria-live="polite"><b>{head}</b><span>{sub}</span></p>
         <p className="cb-total">

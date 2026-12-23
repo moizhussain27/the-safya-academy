@@ -30,7 +30,7 @@ export default function NewCourses() {
               <picture className="ncx-art"><source media="(max-width: 900px)" srcSet={`${art.replace("wide", "tall")}-1100.webp`} /><img src={`${art}-1400.webp`} srcSet={`${art}-1400.webp 1400w, ${art}-2400.webp 2400w`} sizes="100vw" width={2400} height={1200} alt="" loading="lazy" decoding="async" /></picture>
               <div className="container ncx-in">
                 <p className="ncx-num"><b>{String(i + 1).padStart(2, "0")}</b> / {String(ids.length).padStart(2, "0")}</p>
-                {LOGO[id] ? <img className="ncx-logo" src={`/assets/tools/${LOGO[id]}.webp`} width={480} height={480} alt="" loading="lazy" /> : null}
+                {LOGO[id] ? <img className="ncx-logo" src={`/assets/tools/sm/${LOGO[id]}.webp`} width={480} height={480} alt="" loading="lazy" /> : null}
                 <h3><Link href={c.pagePath}>{c.name}</Link></h3>
                 <p className="ncx-line">{LINE[id]}</p>
                 <ul className="ncx-facts">
@@ -66,7 +66,7 @@ export default function NewCourses() {
             <span className="ncv-tag">Winter Camp</span>
             <b className="ncv-big">7 days</b>
             <span className="ncv-what">A taste of all four</span>
-            <span className="ncv-logos">{["scratch", "python", "roblox"].map((t) => <img key={t} src={`/assets/tools/${t}.webp`} width={480} height={480} alt="" loading="lazy" />)}<img src="/assets/camp/robot.webp" width={603} height={1000} alt="" loading="lazy" /></span>
+            <span className="ncv-logos">{["scratch", "python", "roblox"].map((t) => <img key={t} src={`/assets/tools/sm/${t}.webp`} width={480} height={480} alt="" loading="lazy" />)}<img src="/assets/camp/robot-420.webp" width={603} height={1000} alt="" loading="lazy" /></span>
             <ul><li>One small game in each, with AI-made characters</li><li>{CAMP_DATES_LABEL}</li><li>From <CampFrom /> a course, paid once</li></ul>
           </Link>
           <span className="ncv-or" aria-hidden="true">or</span>
@@ -74,7 +74,7 @@ export default function NewCourses() {
             <span className="ncv-tag">Monthly course</span>
             <b className="ncv-big">4–6 months</b>
             <span className="ncv-what">One skill, learned in depth</span>
-            <span className="ncv-logos is-pick"><img src="/assets/tools/roblox.webp" width={480} height={480} alt="" loading="lazy" /><i>or</i><img src="/assets/tools/python.webp" width={480} height={480} alt="" loading="lazy" /><i>or</i><img src="/assets/camp/robot.webp" width={603} height={1000} alt="" loading="lazy" /></span>
+            <span className="ncv-logos is-pick"><img src="/assets/tools/sm/roblox.webp" width={480} height={480} alt="" loading="lazy" /><i>or</i><img src="/assets/tools/sm/python.webp" width={480} height={480} alt="" loading="lazy" /><i>or</i><img src="/assets/camp/robot-420.webp" width={603} height={1000} alt="" loading="lazy" /></span>
             <ul><li>A complete project of their own</li><li>From 11 January</li><li>Paid month by month</li></ul>
           </a>
         </div>

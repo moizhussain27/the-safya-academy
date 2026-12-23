@@ -206,7 +206,7 @@ export default function CampPage({ id }: { id: CampId }) {
                 <a className="cp-wa" href={waLink(`Hello The Safya Academy! I have a question about the ${course.name} course.`)} target="_blank" rel="noopener">Ask on WhatsApp</a>
               </div>
             </div>
-            <img src={isGame ? "/assets/camp/sheru-roblox-power.webp" : isPy ? "/assets/camp/sheru-python-run.webp" : "/assets/camp/robot.webp"} width={isGame ? 1049 : isPy ? 757 : 603} height={isGame ? 1300 : isPy ? 1057 : 1000} alt="" loading="lazy" decoding="async" />
+            <img src={isGame ? "/assets/camp/sheru-roblox-power-780.webp" : isPy ? "/assets/camp/sheru-python-run.webp" : "/assets/camp/robot.webp"} width={isGame ? 1049 : isPy ? 757 : 603} height={isGame ? 1300 : isPy ? 1057 : 1000} alt="" loading="lazy" decoding="async" />
           </div>
         </section>
       </div>

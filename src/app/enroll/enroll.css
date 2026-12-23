@@ -195,6 +195,8 @@ input:focus-visible + * { outline: 3px solid var(--orange); outline-offset: 3px;
 .er-part-fee { display: grid; justify-items: end; margin-left: auto; white-space: nowrap; }
 .er-part-fee strong { font: 800 1.15rem/1.1 var(--font-display); letter-spacing: -.02em; color: var(--blue); }
 .er-part-fee s { font-size: .8rem; color: var(--muted); }
+.er-part-ai { background: #E9F9EF; box-shadow: 0 0 0 1.5px #8FD3AB; }
+.er-part-ai .er-part-fee strong { font-size: 1.35rem; color: #14713A; }
 .er-parts-sum { margin: 12px 0 0; font-weight: 600; color: var(--ink); }
 
 /* plans */

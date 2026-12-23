@@ -19,7 +19,7 @@ export default function EarlyBirdTicket({ id }: { id: string }) {
     <Link className="ebt" href={enrollHref(id)} data-early-bird-only="" data-eb-course={id} aria-label={`Early Bird: Rs. ${getPlanPricing(id, "monthly")!.savingsFromEarlyBird.toLocaleString("en-PK")} off every month until ${ends}. Enroll now`}>
       <div className="ebt-main">
         <div className="ebt-paper" aria-hidden="true" />
-        <img className={`ebt-art is-${id}`} src={art.src} width={art.w} height={art.h} alt="" decoding="async" />
+        <img className={`ebt-art is-${id}`} src={art.src} width={art.w} height={art.h} alt="" loading="lazy" decoding="async" />
         <div className="ebt-text">
           <span className="ebt-tag">Early Bird</span>
           <strong><CampPrice id={id} part="savings" /></strong>

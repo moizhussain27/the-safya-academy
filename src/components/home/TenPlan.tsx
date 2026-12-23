@@ -46,7 +46,7 @@ export default function TenPlan() {
         {PHASES.map((ph) => (
           <div key={ph.tool} className={`rm-phase is-${ph.tool}`}>
             <header>
-              <img src={`/assets/tools/${ph.tool}.webp`} width={ph.w} height={ph.h} alt={`${ph.name} logo`} loading="lazy" decoding="async" />
+              <img src={`/assets/tools/sm/${ph.tool}.webp`} width={ph.w} height={ph.h} alt={`${ph.name} logo`} loading="lazy" decoding="async" />
               <div><p>{ph.span}</p><h3>{ph.name}</h3><p>{ph.text}</p></div>
             </header>
             <ol>{PLAN.filter((m) => m.tool === ph.tool).map((m) => <Month key={m.n} m={m} />)}</ol>
