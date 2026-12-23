@@ -16,8 +16,9 @@ const Box = ({ name }: { name: string }) => (
 /** The Quaid-e-Azam Day offer on the enrollment page: a tilting 3D card with a spinning
     gift box, a live countdown and a button. With `href` the button is a link
     to the form; without it, it applies the code in place. */
-export default function PromoTicket({ courseName, was, now, href, applied = false, busy = false, error = "", onApply, onEnd }: {
-  courseName: string; was: string; now: string; href?: string; applied?: boolean; busy?: boolean; error?: string;
+export default function PromoTicket({ what, note, was, now, href, applied = false, busy = false, error = "", onApply, onEnd }: {
+  /** What the discount is taken off, and a short condition for the last line. */
+  what: string; note: string; was: string; now: string; href?: string; applied?: boolean; busy?: boolean; error?: string;
   onApply?: () => void; onEnd: () => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -57,7 +58,7 @@ export default function PromoTicket({ courseName, was, now, href, applied = fals
 
         <p className="pk-tag">Quaid-e-Azam Day</p>
         <p className="pk-off">{PUBLIC_PROMO.percent}% OFF</p>
-        <p className="pk-for">your child&apos;s first month of {courseName}</p>
+        <p className="pk-for">{what}</p>
         <p className="pk-price"><s>{was}</s> <b>{now}</b></p>
 
         <div className="pk-foot">
@@ -66,11 +67,19 @@ export default function PromoTicket({ courseName, was, now, href, applied = fals
           </div>
           {href ? (
             <Link className="pk-btn" href={href} onClick={onApply}>Claim with {PUBLIC_PROMO.code}</Link>
-          ) : <button type="button" className="pk-btn" onClick={onApply} disabled={busy || applied}>
+          ) : <div className={`pk-act${applied || busy ? "" : " is-hint"}`}>
+            {applied || busy ? null : (
+              <span className="pk-hint" aria-hidden="true">
+                Tap for {PUBLIC_PROMO.percent}% off
+                <svg viewBox="0 0 48 56"><path d="M8 5c20 2 29 16 27 42M20 34l14.5 15 11.5-17" /></svg>
+              </span>
+            )}
+            <button type="button" className="pk-btn" onClick={onApply} disabled={busy || applied}>
             {applied ? <>✓ {PUBLIC_PROMO.code} applied</> : busy ? "Applying…" : <>Use code {PUBLIC_PROMO.code}</>}
-          </button>}
+            </button>
+          </div>}
         </div>
-        <p className="pk-end" aria-live="polite">{error || (applied ? "Now complete the form below to claim it." : "Expires 25 December, 11:59 PM. Monthly plan only.")}</p>
+        <p className="pk-end" aria-live="polite">{error || (applied ? "Now complete the form below to claim it." : `Expires 25 December, 11:59 PM. ${note}`)}</p>
       </section>
     </div>
   );

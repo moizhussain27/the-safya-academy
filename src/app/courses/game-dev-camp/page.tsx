@@ -4,6 +4,7 @@ import PageShell from "@/components/PageShell";
 import CampClock from "@/components/camp/CampClock";
 import CampFees from "@/components/camp/CampFees";
 import { CampFacts, CampFrom } from "@/components/camp/CampPrice";
+import QuaidTicket from "@/components/camp/QuaidTicket";
 import ReadyCheck from "@/components/camp/ReadyCheck";
 import ToolBoard from "@/components/camp/ToolBoard";
 import ThreeWorlds from "@/components/camp/ThreeWorlds";
@@ -81,6 +82,7 @@ export default function GameDevCampPage() {
                 <div className="gd-ends" data-early-bird-only="" data-eb-course={CAMP_ID}><span>Early Bird fees end in</span><CampClock /></div>
               </div>
             </div>
+            <QuaidTicket id={CAMP_ID} />
             <ToolBoard />
           </div>
         </section>

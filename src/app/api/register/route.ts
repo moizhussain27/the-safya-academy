@@ -107,8 +107,12 @@ export async function POST(request: Request) {
   const promoCode = str(body.promoCode, 40).trim();
   const promo = promoCode ? checkPromo(promoCode, now, SUBMIT_GRACE_MS) : null;
   if (promo && !promo.ok) return fail(422, "promo_" + promo.reason);
-  const discount = promo?.ok ? promoDiscount(promo.promo, pricing.planId, pricing.activeAmount) : 0;
+  const discount = promo?.ok ? promoDiscount(promo.promo, pricing) : 0;
   if (promo?.ok && !discount) return fail(422, "promo_plan");
+
+  const notes: string[] = [];
+  if (campParts.length) notes.push(`Camp courses: ${campParts.join(", ")} (${campParts.length} of 3)`);
+  if (promo?.ok) notes.push(`Promo ${promo.promo.code}: ${promo.promo.percent}% (Rs. ${discount}) off the ${campParts.length ? "camp fee" : "first month"} (fee without code: Rs. ${pricing.activeAmount})`);
 
   const row = {
     course_id: course.id,
@@ -124,8 +128,7 @@ export async function POST(request: Request) {
     whatsapp: input.whatsapp,
     email: input.email,
     receipt_url: receiptUrl,
-    ...(campParts.length ? { notes: `Camp courses: ${campParts.join(", ")} (${campParts.length} of 3)` } : {}),
-    ...(promo?.ok ? { notes: `Promo ${promo.promo.code}: ${promo.promo.percent}% (Rs. ${discount}) off the first month (fee without code: Rs. ${pricing.activeAmount})` } : {}),
+    ...(notes.length ? { notes: notes.join(". ") } : {}),
   };
 
   for (let attempt = 0; attempt < 3; attempt++) {

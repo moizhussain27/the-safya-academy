@@ -11,7 +11,7 @@ const CARDS = [
   { id: "computer-basics", tone: "cb", text: "Typing, Word, Excel and Canva.", art: "/assets/home/course-computer-basics-2k" },
   { id: "young-ai-creators", tone: "ai", text: "Stories, pictures and videos with AI.", art: "/assets/camp/young-ai-creators" },
   { id: "python", tone: "python", text: "Real code, from the first line.", art: "/assets/camp/python" },
-  { id: "game-creator", tone: "roblox", text: "Build a full 3D game.", art: "/assets/camp/game-creator" },
+  { id: "game-creator", tone: "roblox", text: "Build a full 3D game.", art: "/assets/camp/roblox-crew" },
 ];
 
 export default function CourseList() {

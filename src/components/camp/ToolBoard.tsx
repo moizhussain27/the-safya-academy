@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CAMP_ID, CAMP_MIN_PARTS, CAMP_PARTS, campPartPrice, formatPKR, getPlanPricing, isEarlyBirdActive, parseCampParts, type CampPartId } from "@/lib/courses";
+import { isPromoLive, promoDiscount, PUBLIC_PROMO } from "@/lib/promo";
 import { useEarlyBird } from "@/lib/useEarlyBird";
 import "./tools.css";
 
@@ -47,6 +48,8 @@ export default function ToolBoard() {
   const ok = n >= CAMP_MIN_PARTS;
   const full = n === CAMP_PARTS.length;
   const fee = n ? getPlanPricing(CAMP_ID, "onetime", at, picked)! : null;
+  const promo = now !== null && isPromoLive(now.getTime());
+  const off = fee && promo ? promoDiscount(PUBLIC_PROMO, fee) : 0;
   const days = CAMP_PARTS.filter((p) => picked.includes(p.id)).reduce((d, p) => d + p.dayCount, 0);
   const missing = CAMP_PARTS.find((p) => !picked.includes(p.id));
   const head = n === 0 ? "Pick any 2 courses, or all 3" : n === 1 ? "1 chosen. Add one more to enroll" : full ? "Full camp · 7 days" : `${n} courses · ${days} days`;
@@ -120,11 +123,11 @@ export default function ToolBoard() {
         <p className="cb-msg" aria-live="polite"><b>{head}</b><span>{sub}</span></p>
         <p className="cb-total">
           {fee
-            ? <><b>{fee.formattedActive}</b>{fee.isEarlyBird ? <s>{fee.formattedRegular}</s> : null}</>
+            ? <>{off ? <small>{PUBLIC_PROMO.percent}% off</small> : null}<b>{formatPKR(fee.activeAmount - off)}</b>{off ? <s>{fee.formattedActive}</s> : fee.isEarlyBird ? <s>{fee.formattedRegular}</s> : null}</>
             : <><small>from</small><b>{formatPKR(Math.min(...CAMP_PARTS.map((p) => campPartPrice(p.id, at))))}</b><small>a course</small></>}
         </p>
         {ok
-          ? <Link className="btn btn-lg cb-go" href={`/enroll?course=${CAMP_ID}&parts=${picked.join(",")}`}>Enroll now <span aria-hidden="true">→</span></Link>
+          ? <Link className="btn btn-lg cb-go" href={`/enroll?course=${CAMP_ID}&parts=${picked.join(",")}${promo ? `&code=${PUBLIC_PROMO.code}` : ""}`}>Enroll now <span aria-hidden="true">→</span></Link>
           : <button type="button" className="btn btn-lg cb-go" aria-disabled="true" onClick={() => { setNudge(true); box.current?.querySelector("li:not(.is-on)")?.scrollIntoView({ block: "center", behavior: "smooth" }); }}>{n === 1 ? "Add 1 more course" : "Choose 2 courses"}</button>}
       </div>
     </div>

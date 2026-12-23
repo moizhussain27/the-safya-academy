@@ -5,7 +5,7 @@ import CampPrice, { CampFrom } from "./CampPrice";
 import NcScroll from "./NcScroll";
 import "./nc.css";
 
-const ART: Record<CampId, string> = { "game-creator": "/assets/camp/roblox-wide", python: "/assets/camp/python-wide", "young-ai-creators": "/assets/camp/ai-wide" };
+const ART: Record<CampId, string> = { "game-creator": "/assets/camp/roblox-team-wide", python: "/assets/camp/python-wide", "young-ai-creators": "/assets/camp/ai-wide" };
 const LOGO: Partial<Record<CampId, string>> = { "game-creator": "roblox", python: "python" };
 const LINE: Record<CampId, string> = {
   "game-creator": "Build a complete 3D game in Roblox Studio.",

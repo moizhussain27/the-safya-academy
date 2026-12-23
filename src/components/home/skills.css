@@ -10,7 +10,7 @@
 .sk-door.is-python { background: #0B1238 url(/assets/camp/python-wide-1400.webp) 70% 50% / auto 100%; }
 .sk-door.is-python::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9, 14, 48, .96) 35%, rgba(9, 14, 48, .55)); }
 .sk-door.is-python > img { height: 74px; bottom: 26px; }
-.sk-door.is-roblox { background: #6A22C0 url(/assets/camp/roblox-wide-1400.webp) 12% 100% / auto 100%; }
+.sk-door.is-roblox { background: #6A22C0 url(/assets/camp/roblox-team-wide-1400.webp) 12% 100% / auto 100%; }
 .sk-door.is-roblox::before { content: ""; position: absolute; inset: 0; background: rgba(44, 8, 110, .62); }
 .sk-door.is-ai { --on: var(--ink); background: linear-gradient(#17D7A0 0 76%, #FFD43B 76%); }
 .sk-door.is-basics { background: linear-gradient(var(--blue) 0 78%, #123A9E 78%); }

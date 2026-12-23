@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMeta(
 
 const COURSES = [
   { id: "game-dev-camp", tone: "camp", name: "Game Dev Winter Camp", img: "/assets/camp/game-dev-camp-1200.webp", text: "Scratch, Python, Roblox and AI in seven days. Pick any two courses, or all three." },
-  { id: "game-creator", tone: "roblox", name: "Roblox Game Development", img: "/assets/camp/game-creator-1200.webp", text: "Real code in Lua, and one complete 3D game of their own." },
+  { id: "game-creator", tone: "roblox", name: "Roblox Game Development", img: "/assets/camp/roblox-crew-1200.webp", text: "Real code in Lua, and one complete 3D game of their own." },
   { id: "python", tone: "python", name: "Python Programming", img: "/assets/camp/python-1200.webp", text: "Python, a real programming language: problem solving, programs and a game of their own." },
   { id: "young-ai-creators", tone: "ai", name: "Young AI Creators", img: "/assets/camp/young-ai-creators-1200.webp", text: "Storytelling, image generation and video generation with AI, then building an app." },
   { id: "scratch", tone: "scratch", name: "Scratch Programming", img: "/assets/home/course-scratch-2k-1200.webp", text: "First games, animations and stories, built with code blocks." },

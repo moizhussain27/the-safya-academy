@@ -6,7 +6,7 @@
    validation rules, same Cloudinary receipt upload and the same
    WhatsApp registration message.
    ========================================================= */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { SAFYA_CONFIG } from "@/lib/config";
@@ -25,14 +25,19 @@ const COURSE_THUMBS: Record<string, string> = {
   scratch: "/assets/home/course-scratch-2k-700.webp",
   "computer-basics": "/assets/home/course-computer-basics-2k-700.webp",
   "game-dev-camp": "/assets/camp/game-dev-camp-700.webp",
-  "game-creator": "/assets/camp/game-creator-700.webp",
+  "game-creator": "/assets/camp/roblox-crew-700.webp",
   python: "/assets/camp/python-700.webp",
   "young-ai-creators": "/assets/camp/young-ai-creators-700.webp",
   "certified-game-developer": "/assets/camp/ten-months-700.webp",
 };
 
 /** The course that is already chosen when a parent opens the form with no course in the link. */
-const DEFAULT_COURSE = "game-creator";
+const DEFAULT_COURSE = CAMP_ID;
+
+/** The student details as the button names them while one is missing. */
+const FIELD_NAMES: Record<TextField, string> = {
+  studentName: "student name", studentAge: "age", parentName: "father’s name", whatsapp: "WhatsApp number", email: "email address",
+};
 
 /** The first class time is already picked; parents change it only if it does not suit them. */
 const firstBatch = (courseId: string) => getCourse(courseId)?.schedule.batches[0]?.id ?? "";
@@ -152,9 +157,28 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
       const p = qPlan.toLowerCase().replace(/[^a-z]/g, "");
       if (p === "monthly" || p === "onetime") setPlanId(p);
     }
-    const qCode = params.get("code");
+    // A course page shows the fee with the offer, so every link from there opens the form at that same fee.
+    const qCode = params.get("code") || (!lock && qCourse === c && qPlan !== "onetime" && isPromoLive() ? PUBLIC_PROMO.code : "");
     if (qCode) { setPromoInput(qCode.slice(0, 30)); void applyPromo(qCode.slice(0, 30)); }
   }, []);
+
+  /* The options move from one card to another, so the page would jump. Keep the clicked card where it was,
+     then bring the options into view if they start below the screen. */
+  const optionsRef = useRef<HTMLDivElement>(null);
+  const pickedAt = useRef<{ card: Element; top: number } | null>(null);
+  useLayoutEffect(() => {
+    const at = pickedAt.current;
+    pickedAt.current = null;
+    if (!at) return;
+    window.scrollBy({ top: at.card.getBoundingClientRect().top - at.top, behavior: "instant" });
+    const card = at.card.getBoundingClientRect();
+    const start = optionsRef.current?.getBoundingClientRect().top ?? 0;
+    if (start > window.innerHeight * 0.6) {
+      // As far as needed to see the options, but never past the top of the chosen card.
+      const by = Math.min(card.top - 96, start - window.innerHeight * 0.45);
+      if (by > 0) window.scrollBy({ top: by, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+  }, [courseId]);
 
   const course = getCourse(courseId)!;
   // Some courses have one plan only; the parent's choice comes back on the others.
@@ -164,13 +188,14 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
   const isCamp = courseId === CAMP_ID;
   // The camp has no fee until a course is chosen; then it is the sum of the chosen courses.
   const pricing = isCamp && !campParts.length ? null : getPlanPricing(courseId, planId, pricingNow, isCamp ? campParts : undefined);
-  // The promo code lowers the first month only, so it needs the monthly plan.
-  const promoOff = applied && pricing ? promoDiscount(applied, pricing.planId, pricing.activeAmount) : 0;
+  // The promo code lowers the first month of a monthly plan, or the whole Winter Camp fee.
+  const promoOff = applied && pricing ? promoDiscount(applied, pricing) : 0;
   const promo = applied && promoOff > 0 ? { ...applied, amount: promoOff } : null;
   const dueNow = pricing ? formatPKR(pricing.activeAmount - (promo?.amount ?? 0)) : "—";
   const promoLive = now !== null && !promoEnded && isPromoLive(now.getTime());
-  const monthlyPrice = getPlanPricing(courseId, "monthly", pricingNow);
-  const promoOpen = !!monthlyPrice && (!!applied || !!promoError || (now !== null && isPromoLive(now.getTime())));
+  // The fee the offer card shows: the first month, or the chosen camp courses (all three until some are chosen).
+  const offerPrice = isCamp ? getPlanPricing(CAMP_ID, "onetime", pricingNow, campParts) : getPlanPricing(courseId, "monthly", pricingNow);
+  const promoOpen = !!offerPrice && (!!applied || !!promoError || (now !== null && isPromoLive(now.getTime())));
 
   /* ---------- Validation (shared with the /api/register endpoint) ---------- */
   const validate = useCallback(
@@ -190,10 +215,13 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
   }
 
   function onCourseChange(id: string) {
+    const card = formRef.current?.querySelector(`input[name="courseId"][value="${id}"]`)?.closest(".er-course");
+    if (card) pickedAt.current = { card, top: card.getBoundingClientRect().top };
     setCourseId(id);
     setBatchId(firstBatch(id)); // Never carry over another course's batch
     setErrors((e) => {
-      const next = { ...e, courseId: validate("courseId", values, id), batchId: "" };
+      // The camp's own courses are chosen next: no error before the parent has had the chance.
+      const next = { ...e, courseId: id === CAMP_ID ? "" : validate("courseId", values, id), batchId: "" };
       if (values.studentAge.trim()) next.studentAge = validate("studentAge", values, id);
       if (e.parentName) next.parentName = validate("parentName", values, id);
       return next;
@@ -514,6 +542,119 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
   const nextLabel = step === 1 ? "Continue to student details" : step === 2 ? "Continue to payment" : "Confirm Registration";
   const check = <span className="er-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" /></svg></span>;
 
+  /* What a step still needs, as the words on its button. "" = the step is complete and the button works. */
+  const missing = (n: 1 | 2 | 3): string => {
+    if (n === 3) return receipt.status === "done" ? "" : receipt.status === "uploading" ? "Uploading screenshot…" : receipt.hasFile ? "Upload it again" : "Upload the screenshot";
+    const name = STEP_FIELDS[n].find((f) => validate(f));
+    if (!name) return "";
+    if (name === "courseId") return !isCamp ? "Choose a course" : campParts.length ? "Add one more course" : "Choose your courses";
+    if (name === "batchId") return "Pick a class time";
+    if (name === "paymentPlan") return "Choose a plan";
+    return `${values[name].trim() ? "Check" : "Enter"} ${FIELD_NAMES[name]}`;
+  };
+  const waitLabel = missing(step);
+  const waiting = !submitting && waitLabel !== "";
+  /** A step opens from the numbers on top only when every step before it is complete. */
+  const canOpen = (n: 1 | 2 | 3) => n <= step || ([1, 2] as const).every((k) => k >= n || !missing(k));
+
+  /* The step's one button. On wide screens it is in the summary, always in view; on phones at the end of the form. */
+  const nextButton = (id?: string) => (
+    <button
+      type="submit" form="enrollForm" className={`btn btn-lg ${step === 3 ? "btn-accent" : "btn-primary"} er-next${waiting ? " is-waiting" : ""}`} id={id}
+      disabled={submitting || waiting} aria-busy={submitting}
+    >
+      {submitting
+        ? <><span className="btn-spin" aria-hidden="true" /> Submitting…</>
+        : waiting ? waitLabel : step === 3 ? <><svg className="btn-ico"><use href="#i-check" /></svg> Confirm Registration</> : <>{nextLabel} →</>}
+    </button>
+  );
+
+  /* What still has to be chosen for the picked course. It opens right under that course's card. */
+  const options = (
+    <>
+      {/* Winter Camp: which of its three courses. */}
+      {isCamp ? <fieldset className={`er-group${errors.courseId ? " invalid" : ""}`} aria-describedby="courseId-err">
+        <legend>Choose your camp courses</legend>
+        <p className="er-hint">Pick <b>at least two</b>. All three is the full camp, with the Game Expo, an award and a certificate.</p>
+        <div className="er-slots er-parts" id="campPartChoices">
+          {CAMP_PARTS.map((p) => {
+            const on = campParts.includes(p.id);
+            return (
+              <label className="er-slot" key={p.id}>
+                <input type="checkbox" name="campPart" value={p.id} checked={on} onChange={() => toggleCampPart(p.id)} />
+                <span className="er-slot-card">
+                  <img className="er-part-logo" src={`/assets/tools/${p.id}.webp`} width={96} height={96} alt="" decoding="async" />
+                  <span className="er-slot-copy"><b>{p.name}</b><small>{p.shortDates} · <span>{p.dayCount} days</span></small></span>
+                  <span className="er-part-fee"><strong>{formatPKR(campPartPrice(p.id, pricingNow))}</strong>{pricing?.isEarlyBird || (!pricing && campPartPrice(p.id, pricingNow) < p.regular) ? <s>{formatPKR(p.regular)}</s> : null}</span>
+                  {check}
+                </span>
+              </label>
+            );
+          })}
+        </div>
+        <p className="er-parts-sum" aria-live="polite">
+          {campParts.length === 0 ? "No course chosen yet." : campParts.length < CAMP_MIN_PARTS ? "1 chosen. Add one more course." : <><b>{campPartsLabel(campParts)}</b> · {campPartsDates(campParts)} · {promo ? <><s>{pricing?.formattedActive}</s> <b>{dueNow}</b> with {promo.code}</> : <b>{pricing?.formattedActive}</b>}</>}
+        </p>
+        {err("courseId")}
+      </fieldset> : null}
+
+      <fieldset className={`er-group${errors.batchId ? " invalid" : ""}`} aria-describedby="batchId-err">
+        <legend id="batchLegend">{course.schedule.batches.length > 1 ? "Pick a class time" : "Class time"}</legend>
+        <p className="er-hint">{isCamp && campParts.length && campParts.length < CAMP_PARTS.length ? <>Classes on <b>{campPartsDates(campParts)}</b>, every evening</> : <>Classes on <b>{course.schedule.days}</b>{course.startsOn && !course.schedule.batches[0].startsOn ? <>, {course.lastClass ? "" : "from "}{course.startsOn}</> : null}</>} · Pakistan time</p>
+        <div className="er-slots" id="batchChoices">
+          {course.schedule.batches.map((b) => (
+            <label className="er-slot" key={b.id}>
+              <input
+                type="radio" name="batchId" value={b.id} checked={batchId === b.id} required
+                onChange={() => { setBatchId(b.id); setFieldError("batchId", ""); }}
+              />
+              <span className="er-slot-card">
+                <span className={`slot-ico ${b.icon}`} aria-hidden="true" />
+                <span className="er-slot-copy"><b>{shortTime(b.time)}</b><small>{b.startsOn ? `${b.days}, from ${b.startsOn}` : b.icon === "moon" ? "Evening class" : "Afternoon class"}</small></span>
+                {check}
+              </span>
+            </label>
+          ))}
+        </div>
+        {course.schedule.note ? <p className="er-hint er-note">{course.schedule.note}</p> : null}
+        {err("batchId")}
+      </fieldset>
+
+      {/* Asked only when there really are two ways to pay. */}
+      {course.pricing.monthly && course.pricing.onetime ? <fieldset className={`er-group${errors.paymentPlan ? " invalid" : ""}`} aria-describedby="paymentPlan-err">
+        <legend>How would you like to pay?</legend>
+        <div className="er-plans" id="planChoices">
+          {(["monthly", "onetime"] as PlanId[]).map((pid) => {
+            const p = getPlanPricing(courseId, pid, pricingNow);
+            if (!p) return null;
+            const off = applied ? promoDiscount(applied, p) : 0;
+            const monthly = getPlanPricing(courseId, "monthly", pricingNow);
+            const monthOff = applied && monthly ? promoDiscount(applied, monthly) : 0;
+            return (
+              <label className="er-plan" key={pid}>
+                <input
+                  type="radio" name="paymentPlan" value={pid} checked={planId === pid} required
+                  onChange={() => { setPlanId(pid); setFieldError("paymentPlan", ""); }}
+                />
+                <span className="er-plan-card">
+                  {p.bundleSavings > 0 ? <span className="er-plan-best">Best value · save {formatPKR(p.bundleSavings - monthOff)}</span> : null}
+                  <b>{pid === "monthly" ? "Pay monthly" : "Pay once"}</b>
+                  <span className="er-plan-price">
+                    <strong>{formatPKR(p.activeAmount - off)}</strong><em>{off ? "first month" : p.periodLabel}</em>
+                  </span>
+                  {p.isEarlyBird && p.regularAmount > p.activeAmount ? <s>{p.formattedRegular}</s> : null}
+                  <small>{pid === "monthly" ? `${off ? `Then ${p.formattedActive} a month · ` : ""}${p.courseMonths} payments · ${formatPKR(p.courseTotal - off)} total` : `Covers the ${p.wholeLabel}`}</small>
+                  {check}
+                </span>
+              </label>
+            );
+          })}
+        </div>
+        {err("paymentPlan")}
+      </fieldset> : null}
+    </>
+  );
+
   return (
     <>
       {/* ---------- Hero with the 3D Early Bird ticket ---------- */}
@@ -527,11 +668,12 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
             <h1 id="enrollTitle">Reserve your child&apos;s <span>seat</span></h1>
             <p className="er-lead">Three quick steps: pick a course and class time, add the student&apos;s details, then pay with Easypaisa. We confirm the seat on WhatsApp.</p>
           </div>
-          {now === null ? <div className="pk-wait" aria-hidden="true" /> : promoLive && monthlyPrice ? (
+          {now === null ? <div className="pk-wait" aria-hidden="true" /> : promoLive && offerPrice ? (
             <PromoTicket
-              courseName={course.shortName} was={monthlyPrice.formattedActive}
-              now={formatPKR(monthlyPrice.activeAmount - promoDiscount(PUBLIC_PROMO, "monthly", monthlyPrice.activeAmount))}
-              applied={!!promo} busy={promoBusy} error={step < 3 ? promoError : ""}
+              what={isCamp ? (campParts.length ? `Winter Camp: ${campPartsLabel(campParts)}` : "the full Winter Camp") : `your child’s first month of ${course.shortName}`}
+              note={isCamp ? "Off the whole camp fee." : "Monthly plan only."} was={offerPrice.formattedActive}
+              now={formatPKR(offerPrice.activeAmount - promoDiscount(PUBLIC_PROMO, offerPrice))}
+              applied={!!promo || (!!applied && !pricing)} busy={promoBusy} error={step < 3 ? promoError : ""}
               onApply={() => void claimPromo()} onEnd={() => setPromoEnded(true)}
             />
           ) : ebActive ? (
@@ -547,7 +689,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
             <ol className="er-progress" aria-label="Registration steps">
               {STEPS.map((s) => (
                 <li key={s.n} className={step === s.n ? "is-current" : step > s.n ? "is-done" : ""}>
-                  <button type="button" onClick={() => goTo(s.n)} aria-current={step === s.n ? "step" : undefined}>
+                  <button type="button" onClick={() => goTo(s.n)} disabled={!canOpen(s.n)} aria-current={step === s.n ? "step" : undefined}>
                     <span className="er-num">{step > s.n ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" /></svg> : s.n}</span>
                     <span className="er-step-label"><small>Step {s.n}</small>{s.label}</span>
                   </button>
@@ -565,13 +707,14 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                     <b>Certified Game Developer: Scratch + Roblox</b>
                     <small>{course.ageGroup} · {course.duration} · starts {course.startsOn}</small>
                   </div>
-                ) : <fieldset className={`er-group${errors.courseId ? " invalid" : ""}`} aria-describedby="courseId-err">
+                ) : <fieldset className={`er-group${errors.courseId && !isCamp ? " invalid" : ""}`} aria-describedby="courseId-err">
                   <legend>{onlyPicked ? "Your course" : "Choose a course"}</legend>
                   <div className="er-courses" id="courseChoices">
-                    {courses.filter((c) => !onlyPicked || c.id === courseId).map((c) => {
+                    {courses.filter((c) => !onlyPicked || c.id === courseId).map((c, i) => {
                       const from = getPlanPricing(c.id, c.pricing.monthly ? "monthly" : "onetime", pricingNow);
                       return (
-                        <label className={`er-course${c.id === CAMP_ID || from?.compareAt ? " is-wide" : ""}`} key={c.id}>
+                        <Fragment key={c.id}>
+                        <label className={`er-course${c.id === CAMP_ID || from?.compareAt ? " is-wide" : ""}`}>
                           <input type="radio" name="courseId" value={c.id} checked={courseId === c.id} onChange={() => onCourseChange(c.id)} required />
                           <span className="er-course-card">
                             <span className="er-course-img">
@@ -600,6 +743,8 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                             {check}
                           </span>
                         </label>
+                        {courseId === c.id ? <div className={`er-options${c.id === CAMP_ID ? " is-mid" : !onlyPicked && i % 2 === 0 ? " is-right" : ""}`} ref={optionsRef}>{options}</div> : null}
+                        </Fragment>
                       );
                     })}
                   </div>
@@ -607,83 +752,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                   {isCamp ? null : err("courseId")}
                 </fieldset>}
 
-                {/* Winter Camp: which of its three courses. */}
-                {isCamp ? <fieldset className={`er-group${errors.courseId ? " invalid" : ""}`} aria-describedby="courseId-err">
-                  <legend>Choose your camp courses</legend>
-                  <p className="er-hint">Pick <b>at least two</b>. All three is the full camp, with the Game Expo, an award and a certificate.</p>
-                  <div className="er-slots er-parts" id="campPartChoices">
-                    {CAMP_PARTS.map((p) => {
-                      const on = campParts.includes(p.id);
-                      return (
-                        <label className="er-slot" key={p.id}>
-                          <input type="checkbox" name="campPart" value={p.id} checked={on} onChange={() => toggleCampPart(p.id)} />
-                          <span className="er-slot-card">
-                            <img className="er-part-logo" src={`/assets/tools/${p.id}.webp`} width={96} height={96} alt="" decoding="async" />
-                            <span className="er-slot-copy"><b>{p.name}</b><small>{p.shortDates} · {p.dayCount} days</small></span>
-                            <span className="er-part-fee"><strong>{formatPKR(campPartPrice(p.id, pricingNow))}</strong>{pricing?.isEarlyBird || (!pricing && campPartPrice(p.id, pricingNow) < p.regular) ? <s>{formatPKR(p.regular)}</s> : null}</span>
-                            {check}
-                          </span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                  <p className="er-parts-sum" aria-live="polite">
-                    {campParts.length === 0 ? "No course chosen yet." : campParts.length < CAMP_MIN_PARTS ? "1 chosen. Add one more course." : <><b>{campPartsLabel(campParts)}</b> · {campPartsDates(campParts)} · <b>{pricing?.formattedActive}</b></>}
-                  </p>
-                  {err("courseId")}
-                </fieldset> : null}
-
-                <fieldset className={`er-group${errors.batchId ? " invalid" : ""}`} aria-describedby="batchId-err">
-                  <legend id="batchLegend">{course.schedule.batches.length > 1 ? "Pick a class time" : "Class time"}</legend>
-                  <p className="er-hint">{isCamp && campParts.length && campParts.length < CAMP_PARTS.length ? <>Classes on <b>{campPartsDates(campParts)}</b>, every evening</> : <>Classes on <b>{course.schedule.days}</b>{course.startsOn && !course.schedule.batches[0].startsOn ? <>, {course.lastClass ? "" : "from "}{course.startsOn}</> : null}</>} · Pakistan time</p>
-                  <div className="er-slots" id="batchChoices">
-                    {course.schedule.batches.map((b) => (
-                      <label className="er-slot" key={b.id}>
-                        <input
-                          type="radio" name="batchId" value={b.id} checked={batchId === b.id} required
-                          onChange={() => { setBatchId(b.id); setFieldError("batchId", ""); }}
-                        />
-                        <span className="er-slot-card">
-                          <span className={`slot-ico ${b.icon}`} aria-hidden="true" />
-                          <span className="er-slot-copy"><b>{shortTime(b.time)}</b><small>{b.startsOn ? `${b.days}, from ${b.startsOn}` : b.icon === "moon" ? "Evening class" : "Afternoon class"}</small></span>
-                          {check}
-                        </span>
-                      </label>
-                    ))}
-                  </div>
-                  {course.schedule.note ? <p className="er-hint er-note">{course.schedule.note}</p> : null}
-                  {err("batchId")}
-                </fieldset>
-
-                {/* Asked only when there really are two ways to pay. */}
-                {course.pricing.monthly && course.pricing.onetime ? <fieldset className={`er-group${errors.paymentPlan ? " invalid" : ""}`} aria-describedby="paymentPlan-err">
-                  <legend>How would you like to pay?</legend>
-                  <div className="er-plans" id="planChoices">
-                    {(["monthly", "onetime"] as PlanId[]).map((pid) => {
-                      const p = getPlanPricing(courseId, pid, pricingNow);
-                      if (!p) return null;
-                      return (
-                        <label className="er-plan" key={pid}>
-                          <input
-                            type="radio" name="paymentPlan" value={pid} checked={planId === pid} required
-                            onChange={() => { setPlanId(pid); setFieldError("paymentPlan", ""); }}
-                          />
-                          <span className="er-plan-card">
-                            {p.bundleSavings > 0 ? <span className="er-plan-best">Best value · save {formatPKR(p.bundleSavings)}</span> : null}
-                            <b>{pid === "monthly" ? "Pay monthly" : "Pay once"}</b>
-                            <span className="er-plan-price">
-                              <strong>{p.formattedActive}</strong><em>{p.periodLabel}</em>
-                            </span>
-                            {p.isEarlyBird && p.regularAmount > p.activeAmount ? <s>{p.formattedRegular}</s> : null}
-                            <small>{pid === "monthly" ? `${p.courseMonths} payments · ${formatPKR(p.courseTotal)} total` : `Covers the ${p.wholeLabel}`}</small>
-                            {check}
-                          </span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                  {err("paymentPlan")}
-                </fieldset> : null}
+                {lock ? options : null}
               </div>
 
               {/* ===== Step 2: student & parent ===== */}
@@ -731,7 +800,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                   <div className={`er-promo${promo ? " is-on" : ""}`}>
                     {promo ? (
                       <>
-                        <p role="status"><b>{promo.code}</b> applied: {promo.percent}% off your first month</p>
+                        <p role="status"><b>{promo.code}</b> applied: {promo.percent}% off your {isCamp ? "camp fee" : "first month"}</p>
                         <button type="button" className="er-promo-x" onClick={() => { setPromo(null); setPromoInput(""); }}>Remove</button>
                       </>
                     ) : applied ? (
@@ -860,14 +929,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                 {step > 1 ? (
                   <button type="button" className="er-back" onClick={() => showStep((step - 1) as 1 | 2)}>← Back</button>
                 ) : <span />}
-                <button
-                  type="submit" className={`btn btn-lg ${step === 3 ? "btn-accent" : "btn-primary"} er-next`} id="enrollSubmit"
-                  disabled={submitting} aria-busy={submitting}
-                >
-                  {submitting
-                    ? <><span className="btn-spin" aria-hidden="true" /> Submitting…</>
-                    : step === 3 ? <><svg className="btn-ico"><use href="#i-check" /></svg> Confirm Registration</> : <>{nextLabel} →</>}
-                </button>
+                {nextButton("enrollSubmit")}
               </div>
               {step === 3 ? <p className="form-foot">Your details go securely to The Safya Academy. After checking the payment, we send your seat confirmation on WhatsApp.</p> : null}
             </form>
@@ -884,8 +946,8 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
               </div>
             </div>
             <dl className="er-receipt-rows">
-              <div><dt>Class time</dt><dd id="sumBatch">{batch ? `${isCamp && campParts.length ? campPartsDates(campParts) : batch.shortDays} · ${batch.time}` : <em>Not chosen yet</em>}</dd></div>
-              <div><dt>Plan</dt><dd id="sumPlan">{pricing ? pricing.planName : <em>Not chosen yet</em>}</dd></div>
+              <div><dt>Class time</dt><dd id="sumBatch">{batch ? `${isCamp && campParts.length ? campPartsDates(campParts) : batch.shortDays} · ${shortTime(batch.time)}` : <em>Not chosen yet</em>}</dd></div>
+              <div><dt>Plan</dt><dd id="sumPlan">{pricing?.planName ?? "One-Time Payment"}</dd></div>
               {values.studentName.trim() ? <div><dt>Student</dt><dd>{values.studentName.trim()}</dd></div> : null}
             </dl>
             <div className="er-receipt-math">
@@ -911,9 +973,9 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                 <span>You pay</span>
                 <strong id="sumFee">{dueNow}</strong>
               </div>
-              {pricing ? <small className="er-receipt-per">{promo && pricing.planId === "monthly" ? `First month, then ${pricing.formattedActive} / month` : pricing.periodLabel} · {payLine}</small> : null}
+              {pricing ? <small className="er-receipt-per">{promo && pricing.planId === "monthly" ? `First month, then ${pricing.formattedActive} / month` : pricing.planId === "monthly" ? pricing.periodLabel : ""}{pricing.planId === "monthly" ? " · " : ""}{payLine}</small> : null}
             </div>
-            <p className="er-receipt-foot">🔒 Secure registration · Seat confirmation via WhatsApp</p>
+            {nextButton()}
           </aside>
         </div>
       </section>
@@ -924,8 +986,8 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
           <small>{ebActive ? <s>{pricing!.formattedRegular}</s> : pricing?.compareAt ? <s>{formatPKR(pricing.compareAt)}</s> : "You pay"}</small>
           <b>{dueNow}<em>{pricing?.planId === "monthly" ? (promo ? " first month" : " /mo") : ""}</em></b>
         </div>
-        <button type="button" className={`btn ${step === 3 ? "btn-accent" : "btn-primary"}`} onClick={goNext} disabled={submitting}>
-          {submitting ? "Submitting…" : step === 3 ? "Confirm" : "Next →"}
+        <button type="button" className={`btn ${step === 3 ? "btn-accent" : "btn-primary"}${waiting ? " is-waiting" : ""}`} onClick={goNext} disabled={submitting || waiting}>
+          {submitting ? "Submitting…" : waiting ? waitLabel : step === 3 ? "Confirm" : "Continue →"}
         </button>
       </div>
     </>
