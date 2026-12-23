@@ -3,6 +3,7 @@ import { CAMPS, type CampId } from "@/lib/camps";
 import { getCourse, enrollHref, CAMP_DATES_LABEL, CAMP_ID, NEW_COURSES_EARLY_BIRD_LABEL } from "@/lib/courses";
 import CampPrice, { CampFrom } from "./CampPrice";
 import NcScroll from "./NcScroll";
+import { PromoTile } from "./PromoFee";
 import "./nc.css";
 
 const ART: Record<CampId, string> = { "game-creator": "/assets/camp/roblox-team-wide", python: "/assets/camp/python-wide", "young-ai-creators": "/assets/camp/ai-wide" };
@@ -36,6 +37,7 @@ export default function NewCourses() {
                 <ul className="ncx-facts">
                   <li><small>Ages</small>{c.enrollment.minAge}–{c.enrollment.maxAge}</li>
                   <li><small>Length</small>{c.duration}</li>
+                  <PromoTile id={id} />
                   <li><small>Fee</small><CampPrice id={id} /><em>/mo</em></li>
                 </ul>
                 <p className="ncx-go">

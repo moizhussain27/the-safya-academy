@@ -36,6 +36,25 @@ export function PromoSum({ id, saves }: { id: string; saves?: boolean }) {
   return <span data-promo-only="">{formatPKR(saves ? total - getPlanPricing(id, "onetime")!.activeAmount : total)}</span>;
 }
 
+/** A course in a list: the fee row on the home page, the fee tile on its full-screen course, and the fee bar on
+    the Courses page. In each the usual one must be the next element. */
+export function PromoRow({ id }: { id: string }) {
+  const { p, pay } = firstMonth(id);
+  return <p className="fs-off" data-promo-only=""><em>{PUBLIC_PROMO.percent}% off</em><strong>{pay} <s>{p.formattedRegular}</s></strong><small>first month, then {p.formattedActive}</small></p>;
+}
+export function PromoTile({ id }: { id: string }) {
+  return <li data-promo-only=""><small>Fee · {PUBLIC_PROMO.percent}% off</small><span>{firstMonth(id).pay}<em> 1st month</em></span></li>;
+}
+export function PromoPay({ id }: { id: string }) {
+  const { p, pay } = firstMonth(id);
+  return (
+    <div className="cl-pay" data-promo-only="">
+      <p className="cl-fee"><b>{pay}</b><span>first month</span><s className="cl-was">{p.formattedRegular}</s></p>
+      <span className="cl-offer"><em>{PUBLIC_PROMO.percent}% off</em> then {p.formattedActive}/month</span>
+    </div>
+  );
+}
+
 /** Enroll Now, with the code already applied while it is live. */
 export function PromoEnroll({ id }: { id: string }) {
   return (

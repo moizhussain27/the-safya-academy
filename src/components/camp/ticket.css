@@ -144,7 +144,9 @@
 
 /* The fee and button that go with the ticket (PromoFee.tsx). The usual ones follow each and wait behind it. */
 [data-promo-only][hidden], .fx dd[data-promo-only]:not([hidden]) ~ dd, .btn[data-promo-only]:not([hidden]) + .btn,
-:is(.cp-fee-now, .sc-plan-now, .price)[data-promo-only]:not([hidden]) + p, span[data-promo-only]:not([hidden]) + span { display: none; }
+:is(.cp-fee-now, .sc-plan-now, .price)[data-promo-only]:not([hidden]) + p, :is(.fs-off, .cl-pay, li)[data-promo-only]:not([hidden]) + *,
+span[data-promo-only]:not([hidden]) + span { display: none; }
+:is(.fs-off, .cl-offer) em { display: inline-block; padding: 3px 9px; border-radius: 8px; background: #0A5230; color: #FFD43B; font-size: .95rem; font-style: normal; font-weight: 800; line-height: 1.25; white-space: nowrap; }
 .fx .fx-fee dd[data-promo-only] { color: #1D4FE0; }
 .fx .fx-fee dd[data-promo-only] :is(s, small) { color: var(--ink); }
 .promo-note { width: fit-content; margin: 10px 0 12px; padding: 8px 13px; border-radius: 10px; background: #0A5230; color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.3; }
