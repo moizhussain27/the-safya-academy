@@ -148,7 +148,8 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
     // Chosen on the camp page: carried in the link, or remembered from this visit.
     let parts = parseCampParts(params.get("parts") ?? "");
     if (!parts.length) { try { parts = parseCampParts(sessionStorage.getItem("safya-camp-parts") ?? ""); } catch { /* private mode */ } }
-    setCampParts(parts);
+    // Nothing chosen yet: Scratch and Python are picked, so the fee shows and the parent can go on.
+    setCampParts(parts.length ? parts : ["scratch", "python"]);
     if (qBatch) {
       const b = getBatch(c, qBatch);
       if (b) setBatchId(b.id);
@@ -672,8 +673,8 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
           </div>
           {now === null ? <div className="pk-wait" aria-hidden="true" /> : promoLive && offerPrice ? (
             <PromoTicket
-              what={isCamp ? (campParts.length ? `Winter Camp: ${campPartsLabel(campParts)}` : "the full Winter Camp") : `${planId === "monthly" ? "Every month" : "All"} of ${course.shortName}`}
-              note={isCamp ? "Off the whole camp fee." : planId === "monthly" ? "Off every month." : "Off the full course."} was={offerPrice.formattedActive}
+              what={isCamp ? (campParts.length ? `Winter Camp: ${campPartsLabel(campParts)}` : "the full Winter Camp") : course.shortName}
+              note={isCamp ? "Off the whole camp fee." : "Off the full course."} was={offerPrice.formattedActive}
               now={formatPKR(offerPrice.activeAmount - promoDiscount(PUBLIC_PROMO, offerPrice))}
               applied={!!applied} busy={promoBusy} error={step < 3 ? promoError : ""}
               onApply={() => void claimPromo()} onEnd={() => setPromoEnded(true)}
@@ -737,7 +738,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                                   {from.compareAt ? null : from.isEarlyBird ? <s>{from.formattedRegular}</s> : null}
                                 </span>
                               ) : null}
-                              {applied ? <span className="er-course-off">{applied.percent}% off{c.id === CAMP_ID ? "" : " every month"}</span> : null}
+                              {applied ? <span className="er-course-off">{applied.percent}% off with {applied.code}</span> : null}
                               {from?.compareAt ? (
                                 <>
                                   <span className="er-course-save">You save {formatPKR(from.compareAt - from.activeAmount)}</span>
@@ -805,7 +806,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                   <div className={`er-promo${promo ? " is-on" : ""}`}>
                     {promo ? (
                       <>
-                        <p role="status"><b>{promo.code}</b> applied: {promo.percent}% off {isCamp ? "your camp fee" : planId === "monthly" ? "every month" : "the full course"}</p>
+                        <p role="status"><b>{promo.code}</b> applied: {promo.percent}% off {isCamp ? "your camp fee" : "the full course"}</p>
                         <button type="button" className="er-promo-x" onClick={() => { setPromo(null); setPromoInput(""); }}>Remove</button>
                       </>
                     ) : (
@@ -965,7 +966,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
               {promo && pricing ? (
                 <>
                   {!ebActive ? <div><span>Fee</span><span>{pricing.formattedActive}</span></div> : null}
-                  <div className="er-receipt-eb"><span>{promo.code} · {promo.percent}% off{pricing.planId === "monthly" ? " every month" : ""}</span><b>− {formatPKR(promo.amount)}</b></div>
+                  <div className="er-receipt-eb"><span>{promo.code} · {promo.percent}% off</span><b>− {formatPKR(promo.amount)}</b></div>
                 </>
               ) : null}
               {isCamp && pricing ? <div className="er-receipt-eb"><span>Artificial Intelligence</span><b>FREE</b></div> : null}

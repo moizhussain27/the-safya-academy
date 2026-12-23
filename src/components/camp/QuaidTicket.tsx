@@ -30,7 +30,7 @@ export default function QuaidTicket({ id }: { id?: string }) {
         <div className="ebt-text">
           <span className="ebt-tag">{both ? <>Early Bird + Quaid Day <Moon /></> : "Quaid-e-Azam Day"}</span>
           <strong>{off}</strong>
-          <span className="ebt-off"><b>OFF</b> {camp ? "full camp" : ten ? "full plan" : id ? "every month" : <span>every course<br />+ Winter Camp</span>}</span>
+          <span className="ebt-off"><b>OFF</b> {camp ? "full camp" : ten ? "full plan" : id ? (both ? "every month" : "full course") : <span>every course<br />+ Winter Camp</span>}</span>
         </div>
         {both && p ? (
           <div className="ebt-sum">

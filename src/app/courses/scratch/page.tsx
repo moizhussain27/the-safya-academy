@@ -172,7 +172,7 @@ export default function ScratchCoursePage() {
                   <h3>Pay once</h3>
                   <PromoPrice id="scratch" plan="onetime" per="for all 4 months" className="sc-plan-now" />
                   <p className="sc-plan-now">{ONETIME_FEE} <small>for all 4 months</small></p>
-                  <PromoNote once />
+                  <PromoNote />
                   <p className="sc-plan-note is-save">You save <PromoAmount usual={MONTHLY_TOTAL_AMOUNT - SCRATCH_PLANS.onetime!.regular} /></p>
                   <Link className="btn btn-lg sc-plan-btn" href={`${ENROLL}&plan=onetime`}>Pay once</Link>
                 </article>

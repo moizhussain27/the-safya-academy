@@ -34,11 +34,10 @@ export function offerFeeParts(courseId: string, now: Date, campParts?: CampPartI
   const usual = feeParts(courseId, now, campParts);
   const p = getPlanPricing(courseId, courseId === CAMP_ID ? "onetime" : "monthly", now, campParts);
   if (!p || !isPromoLive(now.getTime())) return usual;
-  const monthly = p.planId === "monthly";
   return {
     ...usual,
     fee: formatPKR(promoFee(p.activeAmount)),
     was: p.formattedRegular,
-    offer: monthly ? `${PUBLIC_PROMO.percent}% off every month` : `${PUBLIC_PROMO.percent}% off with code ${PUBLIC_PROMO.code}`,
+    offer: `${PUBLIC_PROMO.percent}% off with code ${PUBLIC_PROMO.code}`,
   };
 }
