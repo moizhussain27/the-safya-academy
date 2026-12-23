@@ -3,6 +3,7 @@ import { PROMO_ENDS_AT, PUBLIC_PROMO, type AppliedPromo } from "./promo";
 
 const CODES: Record<string, { percent: number; endsAt: string }> = {
   [PUBLIC_PROMO.code]: { percent: PUBLIC_PROMO.percent, endsAt: PROMO_ENDS_AT },
+  "7KSTRONG": { percent: 70, endsAt: "2026-12-20T23:59:59+05:00" }, // ended: kept so parents see "expired"
 };
 
 /* A parent who applied the code in time may still be paying at midnight,

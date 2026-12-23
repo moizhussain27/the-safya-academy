@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { PROMO_ENDS_AT, promoEndDay, PUBLIC_PROMO } from "@/lib/promo";
+import { PROMO_ENDS_AT, PUBLIC_PROMO } from "@/lib/promo";
 import "./promo.css";
 
 const END = Date.parse(PROMO_ENDS_AT);
@@ -13,7 +13,7 @@ const Box = ({ name }: { name: string }) => (
   <span className={`pk-box ${name}`}>{["f", "b", "l", "r", "t", "u"].map((f) => <i className={f} key={f} />)}</span>
 );
 
-/** The 7K offer, on the enrollment page and in the site popup: a tilting 3D card with a spinning
+/** The Quaid-e-Azam Day offer on the enrollment page: a tilting 3D card with a spinning
     gift box, a live countdown and a button. With `href` the button is a link
     to the form; without it, it applies the code in place. */
 export default function PromoTicket({ courseName, was, now, href, applied = false, busy = false, error = "", onApply, onEnd }: {
@@ -50,18 +50,18 @@ export default function PromoTicket({ courseName, was, now, href, applied = fals
 
   return (
     <div className="pk-wrap" onPointerMove={onMove} onPointerLeave={onLeave}>
-      <section className="pk" ref={ref} aria-label="7K followers offer">
+      <section className="pk" ref={ref} aria-label="Quaid-e-Azam Day offer">
         <span className="pk-bg" aria-hidden="true" />
         <span className="pk-gift" aria-hidden="true"><span className="pk-spin"><Box name="is-body" /><Box name="is-lid" /></span></span>
         {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <i className={`pk-c c${n}`} key={n} aria-hidden="true" />)}
 
-        <p className="pk-tag">We hit 7,000 on Instagram!</p>
+        <p className="pk-tag">Quaid-e-Azam Day</p>
         <p className="pk-off">{PUBLIC_PROMO.percent}% OFF</p>
         <p className="pk-for">your child&apos;s first month of {courseName}</p>
         <p className="pk-price"><s>{was}</s> <b>{now}</b></p>
 
         <div className="pk-foot">
-          <div className="pk-clock" role="timer" aria-label={`Offer ends ${promoEndDay(left)} at 11:59 PM`}>
+          <div className="pk-clock" role="timer" aria-label="Offer expires 25 December at 11:59 PM">
             {clock.map(([label, v]) => <span key={label}><b>{two(v)}</b><small>{label}</small></span>)}
           </div>
           {href ? (
@@ -70,7 +70,7 @@ export default function PromoTicket({ courseName, was, now, href, applied = fals
             {applied ? <>✓ {PUBLIC_PROMO.code} applied</> : busy ? "Applying…" : <>Use code {PUBLIC_PROMO.code}</>}
           </button>}
         </div>
-        <p className="pk-end" aria-live="polite">{error || (applied ? "Now complete the form below to claim it." : `Ends ${promoEndDay(left)} at 11:59 PM. Monthly plan only.`)}</p>
+        <p className="pk-end" aria-live="polite">{error || (applied ? "Now complete the form below to claim it." : "Expires 25 December, 11:59 PM. Monthly plan only.")}</p>
       </section>
     </div>
   );
