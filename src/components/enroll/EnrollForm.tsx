@@ -17,7 +17,7 @@ import SeatsSticker from "@/components/SeatsSticker";
 import {
   CAMP_ID, CAMP_MIN_PARTS, CAMP_PARTS, COURSE_ORDER, TEN_MONTHS_ID, campFromPrice, courseKind, campPartPrice, campPartsDates, campPartsLabel, formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, isRegistrationClosed, parseCampParts, SEATS_LEFT, type CampPartId, type PlanId,
 } from "@/lib/courses";
-import { promoDiscount, PROMO_ENDS_AT, PUBLIC_PROMO, type AppliedPromo } from "@/lib/promo";
+import { isPromoLive, promoDiscount, PUBLIC_PROMO, type AppliedPromo } from "@/lib/promo";
 import { useEarlyBird } from "@/lib/useEarlyBird";
 import { FIELD_ORDER as ORDER, fieldError, type FieldName, type TextField } from "@/lib/registration";
 
@@ -168,9 +168,9 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
   const promoOff = applied && pricing ? promoDiscount(applied, pricing.planId, pricing.activeAmount) : 0;
   const promo = applied && promoOff > 0 ? { ...applied, amount: promoOff } : null;
   const dueNow = pricing ? formatPKR(pricing.activeAmount - (promo?.amount ?? 0)) : "—";
-  const promoLive = now !== null && !promoEnded && now.getTime() <= Date.parse(PROMO_ENDS_AT);
+  const promoLive = now !== null && !promoEnded && isPromoLive(now.getTime());
   const monthlyPrice = getPlanPricing(courseId, "monthly", pricingNow);
-  const promoOpen = !!monthlyPrice && (!!applied || !!promoError || (now !== null && now.getTime() <= Date.parse(PROMO_ENDS_AT)));
+  const promoOpen = !!monthlyPrice && (!!applied || !!promoError || (now !== null && isPromoLive(now.getTime())));
 
   /* ---------- Validation (shared with the /api/register endpoint) ---------- */
   const validate = useCallback(
@@ -233,7 +233,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
     }
   }
 
-  /** The 7K card's button: applies the code, picks the monthly plan and goes to the form. */
+  /** The offer card's button: applies the code, picks the monthly plan and goes to the form. */
   async function claimPromo() {
     if (!(await applyPromo(PUBLIC_PROMO.code))) return;
     setPlanId("monthly");

@@ -1,4 +1,4 @@
-/* ---------- 7K followers offer: 3D card with a spinning gift box ---------- */
+/* ---------- Quaid-e-Azam Day offer: 3D card with a spinning gift box ---------- */
 .pk-wait { min-height: 330px; }
 .pk-wrap { perspective: 1100px; display: flex; justify-content: center; padding: 14px 6px; }
 .pk {
@@ -10,14 +10,14 @@
 .pk > * { position: relative; }
 .pk-bg {
   position: absolute !important; inset: 0; border-radius: 28px; border: 6px solid #fff; overflow: hidden;
-  background: #1749C7; box-shadow: 0 34px 50px -22px rgba(11, 31, 92, .7), 0 10px 0 -2px #B9CDF8;
+  background: #0A5230; box-shadow: 0 34px 50px -22px rgba(4, 48, 27, .7), 0 10px 0 -2px #A9DDBF;
 }
 .pk-bg::before {
   content: ""; position: absolute; inset: -60%;
-  background: repeating-conic-gradient(#1D5BF0 0 10deg, #1749C7 10deg 20deg);
+  background: repeating-conic-gradient(#0E6B3F 0 10deg, #0A5230 10deg 20deg);
   animation: pkRays 60s linear infinite;
 }
-.pk-tag { display: table; margin: 0; padding: 6px 13px; border-radius: 99px; background: #fff; color: var(--blue-700); font-size: .86rem; font-weight: 800; transform: translateZ(30px); }
+.pk-tag { display: table; margin: 0; padding: 6px 13px; border-radius: 99px; background: #fff; color: #0A5230; font-size: .86rem; font-weight: 800; transform: translateZ(30px); }
 .pk-off {
   margin: 10px 0 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(3.3rem, 8.4vw, 5rem); line-height: 1; letter-spacing: -.05em; white-space: nowrap;
   color: #FFD43B; transform: translateZ(60px);
@@ -25,11 +25,11 @@
 }
 .pk-for { margin: 12px 0 0; max-width: 19em; font-weight: 700; line-height: 1.35; transform: translateZ(34px); }
 .pk-price { margin: 8px 0 0; display: flex; align-items: baseline; gap: 10px; transform: translateZ(40px); }
-.pk-price s { font-weight: 600; color: #D5E0FF; }
+.pk-price s { font-weight: 600; color: #D3F0DF; }
 .pk-price b { font-family: var(--font-display); font-size: 1.9rem; letter-spacing: -.03em; }
 .pk-foot { display: flex; gap: 12px; align-items: stretch; margin-top: 14px; transform: translateZ(46px); }
 .pk-clock { display: flex; gap: 6px; }
-.pk-clock span { display: grid; place-content: center; justify-items: center; width: 50px; height: 54px; border-radius: 12px; background: linear-gradient(#fff 50%, #E6EEFF 50%); color: var(--ink); box-shadow: 0 4px 0 #0B2A8A; }
+.pk-clock span { display: grid; place-content: center; justify-items: center; width: 50px; height: 54px; border-radius: 12px; background: linear-gradient(#fff 50%, #E4F5EB 50%); color: var(--ink); box-shadow: 0 4px 0 #053A20; }
 .pk-clock b { font-family: var(--font-display); font-size: 1.35rem; line-height: 1; font-variant-numeric: tabular-nums; }
 .pk-clock small { font-size: .68rem; font-weight: 700; color: var(--ink-2); }
 .pk-btn {
@@ -41,7 +41,7 @@
 .pk-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #B4530A; }
 .pk-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .pk-btn:disabled { cursor: default; background: #D9F5E3; color: #14562C; box-shadow: 0 5px 0 #6FBF8B; transform: none; }
-.pk-end { margin: 14px 0 0; font-size: .88rem; font-weight: 600; color: #E3EBFF; transform: translateZ(20px); }
+.pk-end { margin: 14px 0 0; font-size: .88rem; font-weight: 600; color: #E0F5E8; transform: translateZ(20px); }
 
 /* gift box */
 .pk-gift { position: absolute !important; right: 58px; top: 34px; scale: .86; width: 0; height: 0; transform-style: preserve-3d; transform: translateZ(70px) rotateX(-20deg); animation: pkBob 3.2s ease-in-out infinite; }

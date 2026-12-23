@@ -8,6 +8,7 @@ import ProjectShowcase from "@/components/scratch/ProjectShowcase";
 import LiveClasses from "@/components/scratch/LiveClasses";
 import Certification from "@/components/scratch/Certification";
 import StickyRegister from "@/components/scratch/StickyRegister";
+import QuaidTicket from "@/components/camp/QuaidTicket";
 import MotionRoot from "@/components/scratch/MotionRoot";
 import { PROJECT_RANGE } from "@/lib/scratchProgram";
 import { COURSES, SCRATCH_BATCH_START_LABEL, formatPKR } from "@/lib/courses";
@@ -118,6 +119,7 @@ export default function ScratchCoursePage() {
         <div className="fx-bar">
           <div className="container">
             <div className="fx">
+              <QuaidTicket id="scratch" />
               <dl>
                 <div><dt>Age</dt><dd>7 to 15 <small>years old</small></dd></div>
                 <div><dt>Course length</dt><dd>4 months <small>starts {SCRATCH_BATCH_START_LABEL}</small></dd></div>
