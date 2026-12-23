@@ -26,7 +26,7 @@ export function PromoPrice({ id, plan, per = "a month", className }: { id: strin
 
 /** What the offer is, under that large price. */
 export function PromoNote() {
-  return <p className="promo-note" data-promo-only="">{PUBLIC_PROMO.percent}% off with code <b>{PUBLIC_PROMO.code}</b></p>;
+  return <p className="promo-note" data-promo-only="">{PUBLIC_PROMO.percent}% off with promo code <b>{PUBLIC_PROMO.code}</b></p>;
 }
 
 /** A sum of money inside a sentence or a price: with the code taken off, then the usual one. */
@@ -58,7 +58,7 @@ export function PromoPay({ id }: { id: string }) {
   return (
     <div className="cl-pay" data-promo-only="">
       <p className="cl-fee"><b>{pay}</b><span>/month</span><s className="cl-was">{p.formattedRegular}</s></p>
-      <span className="cl-offer"><em>{PUBLIC_PROMO.percent}% off</em> with code {PUBLIC_PROMO.code}</span>
+      <span className="cl-offer"><em>{PUBLIC_PROMO.percent}% off</em> with promo code {PUBLIC_PROMO.code}</span>
     </div>
   );
 }

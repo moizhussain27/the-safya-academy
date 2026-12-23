@@ -35,6 +35,7 @@
 .cl-fee > span { font-weight: 700; }
 .cl-fee .cl-was { margin-left: 5px; color: #56607C; font-weight: 600; text-decoration: line-through; }
 .cl-offer { font-size: .92rem; font-weight: 700; }
+@media (max-width: 420px) { .cl-offer { font-size: .87rem; white-space: nowrap; } }
 .cl-btns { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 10px; width: 100%; margin: 14px 0 0; }
 .cl-btns .btn { justify-content: center; padding-inline: 12px; }
 

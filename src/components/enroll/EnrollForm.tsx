@@ -738,7 +738,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                                   {from.isEarlyBird ? <s>{from.formattedRegular}</s> : null}
                                 </span>
                               ) : null}
-                              {applied ? <span className="er-course-off">{applied.percent}% off with {applied.code}</span> : null}
+                              {applied ? <span className="er-course-off">{applied.percent}% off with promo code {applied.code}</span> : null}
                             </span>
                             {check}
                           </span>

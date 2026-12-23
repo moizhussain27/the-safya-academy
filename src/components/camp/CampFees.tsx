@@ -26,7 +26,7 @@ export default function CampFees() {
           <span><strong>{pay(full.activeAmount)}</strong>{early || promo ? <s>{full.formattedRegular}</s> : null}</span>
         </li>
       </ul>
-      <p className="gd-fees-note">Choose at least two courses. You pay once, for the courses you choose.{promo ? ` ${PUBLIC_PROMO.percent}% off with code ${PUBLIC_PROMO.code} until 25 December.` : early ? ` Early Bird fees until ${full.deadlineLabel}.` : ""}</p>
+      <p className="gd-fees-note">Choose at least two courses. You pay once, for the courses you choose.{promo ? ` ${PUBLIC_PROMO.percent}% off with promo code ${PUBLIC_PROMO.code} until 25 December.` : early ? ` Early Bird fees until ${full.deadlineLabel}.` : ""}</p>
     </>
   );
 }

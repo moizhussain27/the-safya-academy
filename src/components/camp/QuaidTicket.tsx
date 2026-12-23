@@ -23,7 +23,7 @@ export default function QuaidTicket({ id }: { id?: string }) {
   const both = early > 0;
   const off = both ? rs(early + promo) : `${PUBLIC_PROMO.percent}%`;
   return (
-    <Link className={`ebt is-quaid${id ? "" : " is-slim"}${both ? " is-both" : ""}`} href={camp ? "#choose-courses" : promoLink(id)} data-promo-only="" aria-label={`Quaid-e-Azam Day${both ? " and Early Bird together" : ""}: ${off} off ${camp ? "the full Winter Camp" : !id ? "every course and the Winter Camp" : ten ? "the full 10-month plan" : `every month of ${getCourse(id)!.name}`} with code ${PUBLIC_PROMO.code}, until 25 December, 11:59 PM. ${camp ? "Choose your courses" : "Enroll now"}`}>
+    <Link className={`ebt is-quaid${id ? "" : " is-slim"}${both ? " is-both" : ""}`} href={camp ? "#choose-courses" : promoLink(id)} data-promo-only="" aria-label={`Quaid-e-Azam Day${both ? " and Early Bird together" : ""}: ${off} off ${camp ? "the full Winter Camp" : !id ? "every course and the Winter Camp" : ten ? "the full 10-month plan" : `every month of ${getCourse(id)!.name}`} with promo code ${PUBLIC_PROMO.code}, until 25 December, 11:59 PM. ${camp ? "Choose your courses" : "Enroll now"}`}>
       <div className="ebt-main">
         <div className="ebt-paper" aria-hidden="true" />
         {both ? null : <Moon />}
