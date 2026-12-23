@@ -4,7 +4,7 @@ import { CAMPS, type CampId } from "@/lib/camps";
 import { NEW_COURSES_START_LABEL, NEW_COURSES_EARLY_BIRD_LABEL, formatPKR, getCourse, getPlanPricing, enrollHref } from "@/lib/courses";
 import { waLink } from "@/lib/config";
 import CampPrice from "./CampPrice";
-import { PromoNote, PromoPrice, PromoSum } from "./PromoFee";
+import { PromoAmount, PromoNote, PromoPrice } from "./PromoFee";
 import CourseFacts from "./CourseFacts";
 import GameLevels from "./GameLevels";
 import GrowGame from "./GrowGame";
@@ -162,12 +162,12 @@ export default function CampPage({ id }: { id: CampId }) {
               <h2 id="cpFeeTitle">Monthly fee</h2>
               <PromoPrice id={id} className="cp-fee-now" />
               <p className="cp-fee-now"><CampPrice id={id} /> <s data-early-bird-only="" data-eb-course={id}><CampPrice id={id} part="regular" /></s></p>
-              <PromoNote id={id} />
+              <PromoNote />
               <p data-early-bird-only="" data-eb-course={id}>Early Bird, until {NEW_COURSES_EARLY_BIRD_LABEL}, 11:59 PM (PKT).</p>
               <ul>
                 <li>2 live classes a week, 1 hour each</li>
                 {times.length > 1 ? null : <li>{times[0].days}, {times[0].time}</li>}
-                <li>{course.durationMonths} monthly payments, <PromoSum id={id} /><span data-price-course={id} data-price-plan="monthly" data-price-part="course-total" suppressHydrationWarning>{formatPKR(getPlanPricing(id, "monthly")!.courseTotal)}</span> in total</li>
+                <li>{course.durationMonths} monthly payments, <PromoAmount usual={getPlanPricing(id, "monthly")!.courseTotal}><span data-price-course={id} data-price-plan="monthly" data-price-part="course-total" suppressHydrationWarning>{formatPKR(getPlanPricing(id, "monthly")!.courseTotal)}</span></PromoAmount> in total</li>
               </ul>
               {times.length > 1 ? (
                 <div className="cp-times">

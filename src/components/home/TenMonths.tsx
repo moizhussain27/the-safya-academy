@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { COURSES, formatPKR, TEN_MONTHS_FEE, TEN_MONTHS_ID } from "@/lib/courses";
+import { PromoAmount, PromoTag } from "@/components/camp/PromoFee";
+import QuaidTicket from "@/components/camp/QuaidTicket";
 import NameOnIt from "./NameOnIt";
 import TenPlan from "./TenPlan";
+import TenSaves from "./TenSaves";
 import "./ten.css";
 
 /** Scratch (months 1-4) then Roblox Game Development (months 5-10). Each step is taken from the two course plans. */
@@ -33,6 +36,7 @@ export default function TenMonths() {
           <img className="tm-start" src="/assets/camp/sheru-scratch-run.svg" width={346} height={440} alt="" loading="lazy" decoding="async" />
           <img className="tm-end" src="/assets/camp/sheru-trophy.webp" width={900} height={1086} alt="Sheru Bhai on the last step with a trophy and a certificate" loading="lazy" decoding="async" />
         </div>
+        <QuaidTicket id={TEN_MONTHS_ID} />
       </div>
       <TenPlan />
       <div className="tm-deal">
@@ -57,9 +61,10 @@ export default function TenMonths() {
             </dl>
             <div className="tm-price">
               <h3>The full 10-month plan, with all 10 extra steps</h3>
-              <p className="tm-now"><s><span className="sr-only">Regular fees </span>{formatPKR(SCRATCH + ROBLOX)}</s> <b><span className="sr-only">Plan fee </span>{formatPKR(TEN_MONTHS_FEE)}</b></p>
+              <p className="tm-now"><s><span className="sr-only">Regular fees </span>{formatPKR(SCRATCH + ROBLOX)}</s> <b><span className="sr-only">Plan fee </span><PromoAmount usual={TEN_MONTHS_FEE} /></b></p>
               <div className="tm-ctas">
-                <p className="tm-cut">You save {formatPKR(SCRATCH + ROBLOX - TEN_MONTHS_FEE)}</p>
+                <PromoTag />
+                <p className="tm-cut">You save <TenSaves /></p>
                 <Link className="btn btn-lg" href="/enroll/certified-game-developer">Enroll now</Link>
               </div>
             </div>

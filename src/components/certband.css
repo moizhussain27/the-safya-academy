@@ -10,7 +10,7 @@
 .cb2-sub { margin: 12px 0 0; color: #fff; font: 700 clamp(1.15rem, 1.7vw, 1.4rem)/1.3 var(--font-display); letter-spacing: -.02em; }
 .cb2-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 10px 0 0; color: #D7DEF5; font-size: 1.1rem; }
 .cb2-price b { color: #FFD43B; font: 800 1.6rem/1 var(--font-display); letter-spacing: -.03em; }
-.cb2-price span { padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #fff; font-weight: 700; font-size: .98rem; }
+.cb2-price > span { padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #fff; font-weight: 700; font-size: .98rem; }
 .cb2-text s { color: #9AA6CF; }
 .cb2-text b { color: #FFD43B; }
 .cb2-go { display: grid; justify-items: stretch; gap: 12px; }

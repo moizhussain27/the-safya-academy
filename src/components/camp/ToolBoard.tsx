@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CAMP_ID, CAMP_MIN_PARTS, CAMP_PARTS, campPartPrice, formatPKR, getPlanPricing, isEarlyBirdActive, parseCampParts, type CampPartId } from "@/lib/courses";
-import { isPromoLive, promoDiscount, PUBLIC_PROMO } from "@/lib/promo";
+import { isPromoLive, promoFee, PUBLIC_PROMO } from "@/lib/promo";
 import { useEarlyBird } from "@/lib/useEarlyBird";
 import LazyVideo from "@/components/LazyVideo";
 import "./tools.css";
@@ -50,7 +50,7 @@ export default function ToolBoard() {
   const full = n === CAMP_PARTS.length;
   const fee = n ? getPlanPricing(CAMP_ID, "onetime", at, picked)! : null;
   const promo = now !== null && isPromoLive(now.getTime());
-  const off = fee && promo ? promoDiscount(PUBLIC_PROMO, fee) : 0;
+  const pay = (rupees: number) => formatPKR(promo ? promoFee(rupees) : rupees);
   const days = CAMP_PARTS.filter((p) => picked.includes(p.id)).reduce((d, p) => d + p.dayCount, 0);
   const missing = CAMP_PARTS.find((p) => !picked.includes(p.id));
   const head = n === 0 ? "Pick any 2 courses, or all 3" : n === 1 ? "1 chosen. Add one more to enroll" : full ? "Full camp · 7 days" : `${n} courses · ${days} days`;
@@ -70,7 +70,7 @@ export default function ToolBoard() {
           const on = picked.includes(p.id);
           return (
             <li key={p.id} className={`is-${p.id}${on ? " is-on" : ""}`}>
-              <input className="tb-check" type="checkbox" checked={on} onChange={() => toggle(p.id)} aria-label={`${p.name}, ${p.dates}, ${formatPKR(campPartPrice(p.id, at))}`} />
+              <input className="tb-check" type="checkbox" checked={on} onChange={() => toggle(p.id)} aria-label={`${p.name}, ${p.dates}, ${pay(campPartPrice(p.id, at))}`} />
               <div className="tb-game" aria-hidden="true">
                 {p.id === "roblox"
                   ? <LazyVideo className="tb-world" src={`${A}roblox-game.mp4`} poster={A + t.world} />
@@ -93,7 +93,7 @@ export default function ToolBoard() {
                 <p className="tb-what">{t.what}</p>
                 <p>{t.learn}</p>
                 <p className="tb-make">Your child makes <b>{t.make}</b></p>
-                <p className="tb-fee"><b>{formatPKR(campPartPrice(p.id, at))}</b>{early ? <s>{formatPKR(p.regular)}</s> : null}<span>{p.dayCount} days · {p.hours} hours live</span></p>
+                <p className="tb-fee"><b>{pay(campPartPrice(p.id, at))}</b>{early || promo ? <s>{formatPKR(p.regular)}</s> : null}<span>{p.dayCount} days · {p.hours} hours live</span></p>
                 <span className="tb-add" aria-hidden="true">{on ? "Added" : "Add this course"}</span>
               </div>
             </li>
@@ -124,8 +124,8 @@ export default function ToolBoard() {
         <p className="cb-msg" aria-live="polite"><b>{head}</b><span>{sub}</span></p>
         <p className="cb-total">
           {fee
-            ? <>{off ? <small>{PUBLIC_PROMO.percent}% off</small> : null}<b>{formatPKR(fee.activeAmount - off)}</b>{off ? <s>{fee.formattedActive}</s> : fee.isEarlyBird ? <s>{fee.formattedRegular}</s> : null}</>
-            : <><small>from</small><b>{formatPKR(Math.min(...CAMP_PARTS.map((p) => campPartPrice(p.id, at))))}</b><small>a course</small></>}
+            ? <>{promo ? <small>{PUBLIC_PROMO.percent}% off</small> : null}<b>{pay(fee.activeAmount)}</b>{promo || fee.isEarlyBird ? <s>{fee.formattedRegular}</s> : null}</>
+            : <><small>from</small><b>{pay(Math.min(...CAMP_PARTS.map((p) => campPartPrice(p.id, at))))}</b><small>a course</small></>}
         </p>
         {ok
           ? <Link className="btn btn-lg cb-go" href={`/enroll?course=${CAMP_ID}&parts=${picked.join(",")}${promo ? `&code=${PUBLIC_PROMO.code}` : ""}`}>Enroll now <span aria-hidden="true">→</span></Link>

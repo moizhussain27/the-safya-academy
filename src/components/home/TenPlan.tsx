@@ -1,10 +1,11 @@
 import { PLAN, PLAN_MODULES, type PlanMonth } from "@/lib/tenMonthPlan";
 import { COURSES, TEN_MONTHS_FEE } from "@/lib/courses";
+import { PromoAmount } from "@/components/camp/PromoFee";
+import TenSaves from "./TenSaves";
 import "./tenplan.css";
 
 const SCRATCH = COURSES.scratch.pricing.onetime!.regular;
 const ROBLOX = COURSES["game-creator"].pricing.monthly!.regular * COURSES["game-creator"].durationMonths;
-const SAVE = SCRATCH + ROBLOX - TEN_MONTHS_FEE;
 const rs = (n: number) => `Rs. ${n.toLocaleString("en-PK")}`;
 
 const PHASES = [
@@ -56,13 +57,13 @@ export default function TenPlan() {
 
         <div className="rm-vs-head">
           <h3 className="rm-vs-title">Two separate courses, or the 10-month plan?</h3>
-          <p className="rm-save"><small>With the 10-month plan you save</small><b>{rs(SAVE)}</b><span>That is {rs(Math.round(SAVE / 10))} off every month, for the same 10 months of classes.</span></p>
+          <p className="rm-save"><small>With the 10-month plan you save</small><b><TenSaves /></b><span>That is <TenSaves perMonth /> off every month, for the same 10 months of classes.</span></p>
         </div>
         <table className="rm-vs">
           <thead><tr><th scope="col"><span className="sr-only">Compare</span></th><th scope="col">Scratch, then Roblox, bought separately</th><th scope="col" className="is-plan">The 10-month plan</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Fee</th><td>{rs(SCRATCH)} + {rs(ROBLOX)} = <b>{rs(SCRATCH + ROBLOX)}</b></td><td className="is-plan"><s>{rs(SCRATCH + ROBLOX)}</s> <b className="rm-big">{rs(TEN_MONTHS_FEE)}</b></td></tr>
-            <tr className="is-save"><th scope="row">You save</th><td>Nothing</td><td className="is-plan"><b className="rm-big">{rs(SAVE)}</b></td></tr>
+            <tr><th scope="row">Fee</th><td>Regular fees: {rs(SCRATCH)} + {rs(ROBLOX)} = <b>{rs(SCRATCH + ROBLOX)}</b></td><td className="is-plan"><s>{rs(SCRATCH + ROBLOX)}</s> <b className="rm-big"><PromoAmount usual={TEN_MONTHS_FEE} /></b></td></tr>
+            <tr className="is-save"><th scope="row">You save</th><td>Nothing</td><td className="is-plan"><b className="rm-big"><TenSaves /></b></td></tr>
             <tr><th scope="row">Certificate</th><td>A Scratch certificate and a Roblox certificate</td><td className="is-plan"><b>Both certificates, plus the title Safya Academy Certified Game Developer (TSACGD)</b></td></tr>
             <tr><th scope="row">Payments</th><td>7 payments: Scratch once, then Roblox every month for 6 months</td><td className="is-plan"><b>1 payment. Nothing more to pay for 10 months</b></td></tr>
             <tr><th scope="row">Extra steps</th><td>None</td><td className="is-plan"><b>One every month, 10 in total</b></td></tr>

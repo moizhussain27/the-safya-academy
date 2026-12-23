@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
 import QuaidTicket from "@/components/camp/QuaidTicket";
-import { PromoNote, PromoPrice, PromoSum } from "@/components/camp/PromoFee";
+import { PromoAmount, PromoNote, PromoPrice } from "@/components/camp/PromoFee";
 import { waLink } from "@/lib/config";
 import { SCRATCH_BATCH_START_LABEL } from "@/lib/courses";
 import "./computer-basics.css";
@@ -268,8 +268,8 @@ export default function ComputerBasicsPage() {
               <h3 id="cbMonthly">Monthly Plan</h3>
               <PromoPrice id="computer-basics" className="price" />
               <p className="price"><span className="cur">Rs.</span> <span data-price-course="computer-basics" data-price-plan="monthly" data-price-part="active-number">3,000</span> <span className="per">/ month</span></p>
-              <PromoNote id="computer-basics" />
-              <p className="price-note">2 payments, <PromoSum id="computer-basics" /><span>Rs. 6,000</span> in total</p>
+              <PromoNote />
+              <p className="price-note">2 payments, <PromoAmount usual={6000} /> in total</p>
               <ul className="price-list">
                 <li><svg><use href="#i-check"></use></svg>Flexible monthly payments across 2 months</li>
                 <li><svg><use href="#i-check"></use></svg>Includes Typing, MS Word, MS Excel &amp; Canva</li>
@@ -279,7 +279,9 @@ export default function ComputerBasicsPage() {
             </article>
             <article className="price-card featured reveal" aria-labelledby="cbOnetime">
               <h3 id="cbOnetime">One-Time Payment Plan</h3>
+              <PromoPrice id="computer-basics" plan="onetime" per="for 2 months" className="price" />
               <p className="price"><span className="cur">Rs.</span> <span data-price-course="computer-basics" data-price-plan="onetime" data-price-part="active-number">6,000</span> <span className="per">/ 2 months</span></p>
+              <PromoNote once />
               <p className="price-note">One payment for both months</p>
               <ul className="price-list">
                 <li><svg><use href="#i-check"></use></svg>Complete 2-month Computer Basics course paid once</li>

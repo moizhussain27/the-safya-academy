@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CAMP_ID, getCourse, getPlanPricing } from "@/lib/courses";
+import { CAMP_ID, getCourse, getPlanPricing, TEN_MONTHS_ID } from "@/lib/courses";
 import { PROMO_ENDS_AT, promoDiscount, promoLink, PUBLIC_PROMO } from "@/lib/promo";
 import CampClock from "./CampClock";
 import "./ticket.css";
@@ -12,24 +12,25 @@ const Moon = () => (
 /** The Quaid-e-Azam Day offer. On a course page it takes the Early Bird ticket's place while it shows;
     SiteEffects hides it after PROMO_ENDS_AT and the Early Bird ticket returns.
     Where the Early Bird fee is on too, it adds both savings up, with the sum on a paper slip.
-    Without an id it is the slim ticket for the home hero, good for any monthly course and the Winter Camp.
+    Without an id it is the slim ticket for the home hero, good for every course and the Winter Camp.
     On the camp page the sum is for the full camp, and the ticket leads to the course choice. */
 export default function QuaidTicket({ id }: { id?: string }) {
   const camp = id === CAMP_ID;
-  const p = id ? getPlanPricing(id, camp ? "onetime" : "monthly") : null;
+  const ten = id === TEN_MONTHS_ID;
+  const p = id ? getPlanPricing(id, camp || ten ? "onetime" : "monthly") : null;
   const early = p?.savingsFromEarlyBird ?? 0;
   const promo = p ? promoDiscount(PUBLIC_PROMO, p) : 0;
   const both = early > 0;
   const off = both ? rs(early + promo) : `${PUBLIC_PROMO.percent}%`;
   return (
-    <Link className={`ebt is-quaid${id ? "" : " is-slim"}${both ? " is-both" : ""}`} href={camp ? "#choose-courses" : promoLink(id)} data-promo-only="" aria-label={`Quaid-e-Azam Day${both ? " and Early Bird together" : ""}: ${off} off ${camp ? "the full Winter Camp" : `the first month of ${id ? getCourse(id)!.name : "any monthly course, or 25% off the Winter Camp,"}`} with code ${PUBLIC_PROMO.code}, until 25 December, 11:59 PM. ${camp ? "Choose your courses" : "Enroll now"}`}>
+    <Link className={`ebt is-quaid${id ? "" : " is-slim"}${both ? " is-both" : ""}`} href={camp ? "#choose-courses" : promoLink(id)} data-promo-only="" aria-label={`Quaid-e-Azam Day${both ? " and Early Bird together" : ""}: ${off} off ${camp ? "the full Winter Camp" : !id ? "every course and the Winter Camp" : ten ? "the full 10-month plan" : `every month of ${getCourse(id)!.name}`} with code ${PUBLIC_PROMO.code}, until 25 December, 11:59 PM. ${camp ? "Choose your courses" : "Enroll now"}`}>
       <div className="ebt-main">
         <div className="ebt-paper" aria-hidden="true" />
         {both ? null : <Moon />}
         <div className="ebt-text">
           <span className="ebt-tag">{both ? <>Early Bird + Quaid Day <Moon /></> : "Quaid-e-Azam Day"}</span>
           <strong>{off}</strong>
-          <span className="ebt-off"><b>OFF</b> {camp ? "full camp" : id ? "first month" : <span>first month<br />or Winter Camp</span>}</span>
+          <span className="ebt-off"><b>OFF</b> {camp ? "full camp" : ten ? "full plan" : id ? "every month" : <span>every course<br />+ Winter Camp</span>}</span>
         </div>
         {both && p ? (
           <div className="ebt-sum">

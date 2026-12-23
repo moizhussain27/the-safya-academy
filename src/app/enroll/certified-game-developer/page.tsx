@@ -3,6 +3,8 @@ import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import PageShell from "@/components/PageShell";
 import EnrollForm from "@/components/enroll/EnrollForm";
+import { PromoAmount, PromoTag } from "@/components/camp/PromoFee";
+import TenSaves from "@/components/home/TenSaves";
 import Seal from "@/components/home/Seal";
 import RoadmapPeek from "./RoadmapPeek";
 import { COURSES, TEN_MONTHS_FEE, TEN_MONTHS_ID } from "@/lib/courses";
@@ -53,8 +55,8 @@ export default function PremiumEnrollPage() {
                   <p>10-month pass</p>
                   <Seal id="erp-seal" />
                 </div>
-                <p className="erp-price"><b>{rs(TEN_MONTHS_FEE)}</b> <s>{rs(SEPARATE)}</s></p>
-                <p className="erp-save">You save {rs(SEPARATE - TEN_MONTHS_FEE)} · paid once</p>
+                <p className="erp-price"><b><PromoAmount usual={TEN_MONTHS_FEE} /></b> <s>{rs(SEPARATE)}</s> <PromoTag /></p>
+                <p className="erp-save">You save <TenSaves /> · paid once</p>
                 <ul>{INCLUDED.map((x) => <li key={x}>{x}</li>)}</ul>
               </div>
             </aside>
