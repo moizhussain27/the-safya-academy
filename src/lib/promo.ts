@@ -12,8 +12,8 @@ export const promoEndDay = (msLeft: number) => (msLeft >= 86_400_000 ? "tomorrow
 
 export const isPromoLive = (now = Date.now()) => now <= Date.parse(PROMO_ENDS_AT);
 
-/** Opens the enrollment form with the advertised code already applied. */
-export const promoLink = (courseId: string) => `/enroll?course=${courseId}&plan=monthly&code=${PUBLIC_PROMO.code}`;
+/** Opens the enrollment form with the advertised code already applied. Without a course, the parent picks one there. */
+export const promoLink = (courseId?: string) => `/enroll?${courseId ? `course=${courseId}&` : ""}plan=monthly&code=${PUBLIC_PROMO.code}`;
 
 export interface AppliedPromo {
   code: string;
