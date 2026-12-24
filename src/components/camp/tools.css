@@ -22,8 +22,7 @@
 
 .tb-body { position: relative; display: flex; flex: 1; flex-direction: column; padding: 0 clamp(20px, 2.2vw, 34px) clamp(26px, 2.6vw, 38px); }
 .tb-logo { display: block; width: clamp(104px, 9vw, 132px); height: clamp(104px, 9vw, 132px); margin-top: -62px; padding: 14px; border-radius: 26px; background: #fff; object-fit: contain; }
-.tb .tb-days { margin-top: 14px; font-weight: 700; }
-.tb h3 { margin-top: 0; color: inherit; font-size: clamp(2.5rem, 4.2vw, 4rem); line-height: .95; letter-spacing: -.055em; }
+.tb h3 { margin-top: 14px; color: inherit; font-size: clamp(2.5rem, 4.2vw, 4rem); line-height: .95; letter-spacing: -.055em; }
 .tb p { font-size: 1.06rem; font-weight: 500; line-height: 1.45; }
 .tb .tb-what { margin: 12px 0 6px; font: 800 1.35rem/1.15 var(--font-display); letter-spacing: -.03em; }
 .tb .tb-make { margin-top: 0; padding-top: 16px; }

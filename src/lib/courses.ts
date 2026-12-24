@@ -61,19 +61,6 @@ export function campPartsLabel(ids: CampPartId[]): string {
   return ids.length === CAMP_PARTS.length ? `Full camp: ${names}` : names;
 }
 
-/** The chosen camp days in words: "28 December to 31 December", or "28–29 December and 1–3 January" with a gap. */
-export function campSpan(ids: CampPartId[]): string {
-  const p = CAMP_PARTS.filter((x) => ids.includes(x.id));
-  if (!p.length) return CAMP_DATES_LABEL;
-  const gap = p.length === 2 && !ids.includes("python");
-  return gap ? p.map((x) => x.dates).join(" and ") : `${p[0].dates.replace(/–\d+/, "")} to ${p[p.length - 1].dates.replace(/\d+–/, "")}`;
-}
-
-/** Class dates of the chosen camp courses: "28–29 Dec, 1–3 Jan". */
-export function campPartsDates(ids: CampPartId[]): string {
-  return ids.length === CAMP_PARTS.length ? CAMP_DATES_LABEL : CAMP_PARTS.filter((p) => ids.includes(p.id)).map((p) => p.shortDates).join(", ");
-}
-
 /* Roblox Game Development and Young AI Creators: first classes after the camp. */
 export const NEW_COURSES_START_LABEL = "11 January 2027";
 const NEW_COURSES_EARLY_BIRD_DEADLINE = "2027-01-08";

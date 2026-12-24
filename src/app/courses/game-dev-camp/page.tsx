@@ -21,7 +21,7 @@ export const metadata: Metadata = pageMeta(
 const EXPO = [
   { title: "Show", text: "Each child shares their screen, plays all three games and explains how they were made." },
   { title: "Challenge", text: "A teacher or friend picks one of the games and tries to beat it live." },
-  { title: "Awards", text: "Best Hero, Hardest Level, Funniest Game, Best Code. Every child at the Expo receives an award and a certificate." },
+  { title: "Awards", text: "Best Character Design, Best Level Design, Most Creative Game, Best Programming. Every child at the Expo receives an award and a printed certificate." },
 ];
 
 const NEEDS = [
@@ -35,7 +35,7 @@ const FAQS = [
   { q: "Can my child take just one course?", a: "No. Enrollment opens with two courses. Pick the two that suit your child, or take all three." },
   { q: "My child has never coded. Which courses should we pick?", a: "Include Scratch. It uses colourful blocks and is the easiest place to start. Python and Roblox are taught from the beginning too, so no experience is needed for any of them." },
   { q: "My child already knows Scratch. Is it still useful?", a: "Then choose Python and Roblox. Both will be new." },
-  { q: "What is the Game Expo?", a: "It is the last day of camp, 3 January, for children who take all three courses. Families join the online class, each child presents their games, and receives an award and a certificate." },
+  { q: "What is the Game Expo?", a: "It is the last day of camp, 3 January, for children who take all three courses. Families join the online class, each child presents their games, and receives an award and a printed certificate." },
   { q: "Will a few days make my child an expert?", a: "No. Each course gives a real start in one tool and one finished small game. After the camp you will both know which one to continue." },
   { q: "How is AI used in the camp?", a: "In every course, children use AI image tools such as ChatGPT and Gemini to design the heroes and enemies for their game, then put those characters into the game they are building." },
   { q: "Does my child need their own ChatGPT or Gemini account?", a: "No. Children use a parent’s ChatGPT or Gemini account during class. Please sign in to it on the computer before the class starts." },
