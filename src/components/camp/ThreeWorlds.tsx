@@ -8,9 +8,9 @@ type Line = { text: string; kind?: "event" | "move" | "if" | "score"; on?: GameE
 
 /* What the game does, written in each language. `on` marks the line that runs
    when Sheru Bhai jumps, takes a coin or meets the homework monster. */
-const WORLDS: { id: string; name: string; days: string; note: string; code: Line[] }[] = [
+const WORLDS: { id: string; name: string; note: string; code: Line[] }[] = [
   {
-    id: "scratch", name: "Scratch", days: "28–29 Dec", note: "Code made by joining blocks.",
+    id: "scratch", name: "Scratch", note: "Code made by joining blocks.",
     code: [
       { text: "when space key pressed", kind: "event" },
       { text: "jump", kind: "move", on: "jump" },
@@ -21,7 +21,7 @@ const WORLDS: { id: string; name: string; days: string; note: string; code: Line
     ],
   },
   {
-    id: "python", name: "Python", days: "30–31 Dec", note: "Real code, written line by line.",
+    id: "python", name: "Python", note: "Real code, written line by line.",
     code: [
       { text: "if keyboard.space:" },
       { text: "    sheru.jump()", on: "jump" },
@@ -32,7 +32,7 @@ const WORLDS: { id: string; name: string; days: string; note: string; code: Line
     ],
   },
   {
-    id: "roblox", name: "Roblox", days: "1–3 Jan", note: "A 3D world, coded with Lua in Roblox Studio.",
+    id: "roblox", name: "Roblox", note: "A 3D world, coded with Lua in Roblox Studio.",
     code: [
       { text: "button.Activated:Connect(function()" },
       { text: "    humanoid.Jump = true", on: "jump" },
@@ -101,7 +101,7 @@ export default function ThreeWorlds({ enroll }: { enroll: string }) {
     <div className="gd-worlds">
       <div className="gd-tabs" role="group" aria-label="Choose a world">
         {WORLDS.map((x, i) => (
-          <button key={x.id} type="button" aria-pressed={i === on} onClick={() => pick(i)}><b>{x.name}</b> <span>{x.days}</span></button>
+          <button key={x.id} type="button" aria-pressed={i === on} onClick={() => pick(i)}><b>{x.name}</b></button>
         ))}
       </div>
       <div className={`gd-play is-${w.id}`}>

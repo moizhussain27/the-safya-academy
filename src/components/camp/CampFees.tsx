@@ -21,7 +21,7 @@ export default function CampFees() {
         </li>
         {CAMP_PARTS.map((p) => (
           <li key={p.id}>
-            <span><b>{p.name}</b><small>{p.dates}</small></span>
+            <span><b>{p.name}</b></span>
             <span><strong>{pay(campPartPrice(p.id, at))}</strong>{early || promo ? <s>{formatPKR(p.regular)}</s> : null}</span>
           </li>
         ))}

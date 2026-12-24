@@ -69,7 +69,7 @@ export default function ToolBoard() {
           const on = picked.includes(p.id);
           return (
             <li key={p.id} className={`is-${p.id}${on ? " is-on" : ""}`}>
-              <input className="tb-check" type="checkbox" checked={on} onChange={() => toggle(p.id)} aria-label={`${p.name}, ${p.dates}, ${pay(campPartPrice(p.id, at))}`} />
+              <input className="tb-check" type="checkbox" checked={on} onChange={() => toggle(p.id)} aria-label={`${p.name}, ${pay(campPartPrice(p.id, at))}`} />
               <div className="tb-game" aria-hidden="true">
                 {p.id === "roblox"
                   ? <LazyVideo className="tb-world" src={`${A}roblox-game.mp4`} poster={A + t.world} />
@@ -87,7 +87,6 @@ export default function ToolBoard() {
               <div className="tb-body">
                 <img className="tb-logo" src={`/assets/tools/sm/${p.id}.webp`} width={t.w} height={t.h} alt="" loading="lazy" decoding="async" />
                 <span className="tb-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
-                <p className="tb-days">{p.dates}</p>
                 <h3>{p.name}</h3>
                 <p className="tb-what">{t.what}</p>
                 <p>{t.learn}</p>

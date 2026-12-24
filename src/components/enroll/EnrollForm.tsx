@@ -584,7 +584,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                 <input type="checkbox" name="campPart" value={p.id} checked={on} onChange={() => toggleCampPart(p.id)} />
                 <span className="er-slot-card">
                   <img className="er-part-logo" src={`/assets/tools/sm/${p.id}.webp`} width={96} height={96} alt="" decoding="async" />
-                  <span className="er-slot-copy"><b>{p.name}</b><small>{p.shortDates}</small></span>
+                  <span className="er-slot-copy"><b>{p.name}</b></span>
                   <span className="er-part-fee"><strong>{formatPKR(less(campPartPrice(p.id, pricingNow)))}</strong>{applied || pricing?.isEarlyBird || (!pricing && campPartPrice(p.id, pricingNow) < p.regular) ? <s>{formatPKR(p.regular)}</s> : null}</span>
                   {check}
                 </span>
