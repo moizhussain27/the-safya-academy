@@ -15,7 +15,7 @@ import EbTicket from "./EbTicket";
 import PromoTicket from "@/components/PromoTicket";
 import SeatsSticker from "@/components/SeatsSticker";
 import {
-  CAMP_ID, CAMP_MIN_PARTS, CAMP_PARTS, COURSE_ORDER, TEN_MONTHS_ID, campFromPrice, courseKind, campPartPrice, campPartsDates, campPartsLabel, formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, isRegistrationClosed, parseCampParts, SEATS_LEFT, type CampPartId, type PlanId,
+  CAMP_ID, CAMP_MIN_PARTS, CAMP_PARTS, COURSE_ORDER, TEN_MONTHS_ID, campFromPrice, courseKind, campPartPrice, CAMP_DATES_LABEL, campPartsLabel, formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, isRegistrationClosed, parseCampParts, SEATS_LEFT, type CampPartId, type PlanId,
 } from "@/lib/courses";
 import { isPromoLive, promoDiscount, PUBLIC_PROMO, type AppliedPromo } from "@/lib/promo";
 import { useEarlyBird } from "@/lib/useEarlyBird";
@@ -575,7 +575,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
       {/* Winter Camp: which of its three courses. */}
       {isCamp ? <fieldset className={`er-group${errors.courseId ? " invalid" : ""}`} aria-describedby="courseId-err">
         <legend>Choose your camp courses</legend>
-        <p className="er-hint">Pick <b>at least two</b>. All three is the full camp and the <b>best value</b>, with the Game Expo, an award and a certificate.</p>
+        <p className="er-hint">Pick <b>at least two</b>. All three is the full camp and the <b>best value</b>, with the Game Expo, an award and a printed certificate.</p>
         <div className="er-slots er-parts" id="campPartChoices">
           {CAMP_PARTS.map((p) => {
             const on = campParts.includes(p.id);
@@ -599,14 +599,14 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
           </div>
         </div>
         <p className="er-parts-sum" aria-live="polite">
-          {campParts.length === 0 ? "No course chosen yet." : campParts.length < CAMP_MIN_PARTS ? "1 chosen. Add one more course." : <><b>{campPartsLabel(campParts)}</b> · {campPartsDates(campParts)} · {promo ? <><s>{pricing?.formattedActive}</s> <b>{dueNow}</b> with {promo.code}</> : <b>{pricing?.formattedActive}</b>}</>}
+          {campParts.length === 0 ? "No course chosen yet." : campParts.length < CAMP_MIN_PARTS ? "1 chosen. Add one more course." : <><b>{campPartsLabel(campParts)}</b> · {promo ? <><s>{pricing?.formattedActive}</s> <b>{dueNow}</b> with {promo.code}</> : <b>{pricing?.formattedActive}</b>}</>}
         </p>
         {err("courseId")}
       </fieldset> : null}
 
       <fieldset className={`er-group${errors.batchId ? " invalid" : ""}`} aria-describedby="batchId-err">
         <legend id="batchLegend">{course.schedule.batches.length > 1 ? "Pick a class time" : "Class time"}</legend>
-        <p className="er-hint">{isCamp && campParts.length && campParts.length < CAMP_PARTS.length ? <>Classes on <b>{campPartsDates(campParts)}</b>, every evening</> : <>Classes on <b>{course.schedule.days}</b>{course.startsOn && !course.schedule.batches[0].startsOn ? <>, {course.lastClass ? "" : "from "}{course.startsOn}</> : null}</>} · Pakistan time</p>
+        <p className="er-hint">{isCamp && campParts.length && campParts.length < CAMP_PARTS.length ? <>Camp: <b>{CAMP_DATES_LABEL}</b></> : <>Classes on <b>{course.schedule.days}</b>{course.startsOn && !course.schedule.batches[0].startsOn ? <>, {course.lastClass ? "" : "from "}{course.startsOn}</> : null}</>} · Pakistan time</p>
         <div className="er-slots" id="batchChoices">
           {course.schedule.batches.map((b) => (
             <label className="er-slot" key={b.id}>
@@ -940,7 +940,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
               </div>
             </div>
             <dl className="er-receipt-rows">
-              <div><dt>Class time</dt><dd id="sumBatch">{batch ? `${isCamp && campParts.length ? campPartsDates(campParts) : batch.shortDays} · ${shortTime(batch.time)}` : <em>Not chosen yet</em>}</dd></div>
+              <div><dt>Class time</dt><dd id="sumBatch">{batch ? `${isCamp && campParts.length ? CAMP_DATES_LABEL : batch.shortDays} · ${shortTime(batch.time)}` : <em>Not chosen yet</em>}</dd></div>
               <div><dt>Plan</dt><dd id="sumPlan">{pricing?.planName ?? "One-Time Payment"}</dd></div>
               {values.studentName.trim() ? <div><dt>Student</dt><dd>{values.studentName.trim()}</dd></div> : null}
             </dl>

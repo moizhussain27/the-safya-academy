@@ -16,7 +16,7 @@ export default function CampFees() {
     <>
       <ul className="gd-fees">
         <li className="is-full">
-          <span><b>All three <em>Best value</em></b><small>Full camp, with the Game Expo, an award and a certificate</small></span>
+          <span><b>All three <em>Best value</em></b><small>Full camp, with the Game Expo, an award and a printed certificate</small></span>
           <span><strong>{pay(full.activeAmount)}</strong>{early || promo ? <s>{full.formattedRegular}</s> : null}</span>
         </li>
         {CAMP_PARTS.map((p) => (

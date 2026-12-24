@@ -4,7 +4,7 @@
    here (the browser can be bypassed) and the fee is worked out on the
    server, so nobody can register at a price they made up. */
 import { randomInt } from "node:crypto";
-import { CAMP_ID, campPartsDates, campPartsLabel, getBatch, getCourse, getPlanPricing, parseCampParts } from "@/lib/courses";
+import { CAMP_ID, CAMP_DATES_LABEL, campPartsLabel, getBatch, getCourse, getPlanPricing, parseCampParts } from "@/lib/courses";
 import { promoDiscount } from "@/lib/promo";
 import { checkPromo, SUBMIT_GRACE_MS } from "@/lib/promoCodes";
 import { FIELD_ORDER, fieldError, isValidReceiptUrl, type RegistrationInput } from "@/lib/registration";
@@ -117,7 +117,7 @@ export async function POST(request: Request) {
     course_id: course.id,
     course_name: campParts.length ? `${course.name}: ${campPartsLabel(campParts)}` : course.name,
     batch_id: batch.id,
-    batch_label: campParts.length ? `${batch.label} · ${batch.time} · ${campPartsDates(campParts)}` : `${batch.label} · ${batch.time} · ${batch.days}`,
+    batch_label: campParts.length ? `${batch.label} · ${batch.time} · ${CAMP_DATES_LABEL}` : `${batch.label} · ${batch.time} · ${batch.days}`,
     plan_id: pricing.planId,
     fee_pkr: pricing.activeAmount - discount,
     pricing_tier: pricing.pricingTier,

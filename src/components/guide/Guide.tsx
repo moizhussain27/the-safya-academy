@@ -8,7 +8,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { WA_NUMBER, waLink } from "@/lib/config";
-import { CAMP_ID, CAMP_PARTS, campPartsLabel, classTimes, courseKind, courseTitle, enrollHref, getCourse, startText } from "@/lib/courses";
+import { CAMP_DATES_LABEL, CAMP_ID, CAMP_PARTS, campPartsLabel, classTimes, courseKind, courseTitle, enrollHref, getCourse, startText } from "@/lib/courses";
 import { offerFeeParts } from "@/lib/promo";
 import { EXPERIENCE, GUIDE_AGES, suggest, type Experience, type Suggestion } from "@/lib/guide";
 import "./guide.css";
@@ -33,9 +33,9 @@ function facts(s: Suggestion, now: Date) {
     name: courseTitle(s.courseId),
     with: parts ? campPartsLabel(parts) : "",
     kind: courseKind(s.courseId),
-    // In the camp a child starts on the first day of the first course chosen.
-    starts: parts ? CAMP_PARTS.find((p) => parts.includes(p.id))!.dates.replace(/–\d+/, "") : startText(s.courseId, now),
-    times: parts ? classTimes(CAMP_ID).map((t) => ({ days: "Every day", time: t.time })) : classTimes(s.courseId),
+    // The camp card gives the first day of the camp, whichever courses are chosen.
+    starts: parts ? CAMP_DATES_LABEL.split(" – ")[0] : startText(s.courseId, now),
+    times: parts ? classTimes(CAMP_ID).map((t) => ({ days: parts && parts.length < CAMP_PARTS.length ? "Camp week" : "Every day", time: t.time })) : classTimes(s.courseId),
     pay: offerFeeParts(s.courseId, now, parts),
     tone: LOOK[s.courseId].tone,
     art: parts ? parts.map((p) => `/assets/tools/sm/${p}.webp`) : LOOK[s.courseId].art,

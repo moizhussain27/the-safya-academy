@@ -53,7 +53,7 @@ export default function ToolBoard() {
   const pay = (rupees: number) => formatPKR(promo ? promoFee(rupees) : rupees);
   const missing = CAMP_PARTS.find((p) => !picked.includes(p.id));
   const head = n === 0 ? "Pick any 2 courses, or all 3" : n === 1 ? "1 chosen. Add one more to enroll" : full ? "Full camp · 7 days" : `${n} courses`;
-  const sub = n === 0 ? "Tap a card to add it." : n === 1 ? "Enrollment opens with two courses." : full ? "Game Expo, award and certificate included." : `Add ${missing!.name} to finish with the Game Expo, an award and a certificate.`;
+  const sub = n === 0 ? "Tap a card to add it." : n === 1 ? "Enrollment opens with two courses." : full ? "Game Expo, award and printed certificate included." : `Add ${missing!.name} to finish with the Game Expo, an award and a printed certificate.`;
 
   return (
     <div className="cb" id="choose-courses" ref={box}>
