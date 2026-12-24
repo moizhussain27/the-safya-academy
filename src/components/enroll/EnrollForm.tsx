@@ -575,7 +575,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
       {/* Winter Camp: which of its three courses. */}
       {isCamp ? <fieldset className={`er-group${errors.courseId ? " invalid" : ""}`} aria-describedby="courseId-err">
         <legend>Choose your camp courses</legend>
-        <p className="er-hint">Pick <b>at least two</b>. All three is the full camp, with the Game Expo, an award and a certificate.</p>
+        <p className="er-hint">Pick <b>at least two</b>. All three is the full camp and the <b>best value</b>, with the Game Expo, an award and a certificate.</p>
         <div className="er-slots er-parts" id="campPartChoices">
           {CAMP_PARTS.map((p) => {
             const on = campParts.includes(p.id);
@@ -584,7 +584,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                 <input type="checkbox" name="campPart" value={p.id} checked={on} onChange={() => toggleCampPart(p.id)} />
                 <span className="er-slot-card">
                   <img className="er-part-logo" src={`/assets/tools/sm/${p.id}.webp`} width={96} height={96} alt="" decoding="async" />
-                  <span className="er-slot-copy"><b>{p.name}</b><small>{p.shortDates} · <span>{p.dayCount} days</span></small></span>
+                  <span className="er-slot-copy"><b>{p.name}</b><small>{p.shortDates}</small></span>
                   <span className="er-part-fee"><strong>{formatPKR(less(campPartPrice(p.id, pricingNow)))}</strong>{applied || pricing?.isEarlyBird || (!pricing && campPartPrice(p.id, pricingNow) < p.regular) ? <s>{formatPKR(p.regular)}</s> : null}</span>
                   {check}
                 </span>

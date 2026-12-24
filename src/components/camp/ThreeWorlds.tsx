@@ -10,7 +10,7 @@ type Line = { text: string; kind?: "event" | "move" | "if" | "score"; on?: GameE
    when Sheru Bhai jumps, takes a coin or meets the homework monster. */
 const WORLDS: { id: string; name: string; days: string; note: string; code: Line[] }[] = [
   {
-    id: "scratch", name: "Scratch", days: "Days 1–2", note: "Code made by joining blocks.",
+    id: "scratch", name: "Scratch", days: "28–29 Dec", note: "Code made by joining blocks.",
     code: [
       { text: "when space key pressed", kind: "event" },
       { text: "jump", kind: "move", on: "jump" },
@@ -21,7 +21,7 @@ const WORLDS: { id: string; name: string; days: string; note: string; code: Line
     ],
   },
   {
-    id: "python", name: "Python", days: "Days 3–4", note: "Real code, written line by line.",
+    id: "python", name: "Python", days: "30–31 Dec", note: "Real code, written line by line.",
     code: [
       { text: "if keyboard.space:" },
       { text: "    sheru.jump()", on: "jump" },
@@ -32,7 +32,7 @@ const WORLDS: { id: string; name: string; days: string; note: string; code: Line
     ],
   },
   {
-    id: "roblox", name: "Roblox", days: "Days 5–7", note: "A 3D world, coded with Lua in Roblox Studio.",
+    id: "roblox", name: "Roblox", days: "1–3 Jan", note: "A 3D world, coded with Lua in Roblox Studio.",
     code: [
       { text: "button.Activated:Connect(function()" },
       { text: "    humanoid.Jump = true", on: "jump" },
