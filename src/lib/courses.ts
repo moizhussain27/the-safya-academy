@@ -22,7 +22,7 @@ export const CAMP_EARLY_BIRD_DEADLINE = "2026-12-25";
 export const CAMP_EARLY_BIRD_LABEL = "25 December 2026";
 export const CAMP_DATES_LABEL = "28 December – 3 January";
 const CAMP_LAST_CLASS = "2027-01-03";
-const CAMP_REGISTRATION_CLOSES = "2026-12-28"; // day one
+const CAMP_REGISTRATION_CLOSES = "2026-12-27"; // the day before the first class
 export const CAMP_ID = "game-dev-camp";
 
 /* The camp is sold course by course. A parent picks at least two of the three; all three is the full camp,
@@ -497,7 +497,7 @@ export function getEarlyBirdDaysRemaining(now: Date = new Date(), courseId = "")
   return Math.round((t2 - t1) / 86400000);
 }
 
-/** The camp stops taking registrations after its first day. */
+/** The camp stops taking registrations after CAMP_REGISTRATION_CLOSES. */
 export function isRegistrationClosed(courseId: string, now: Date = new Date()): boolean {
   const last = COURSES[courseId]?.registrationCloses;
   return !!last && getKarachiDateString(now) > last;
