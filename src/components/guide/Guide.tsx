@@ -32,7 +32,7 @@ function facts(s: Suggestion, now: Date) {
   return {
     name: courseTitle(s.courseId),
     with: parts ? campPartsLabel(parts) : "",
-    kind: courseKind(s.courseId, parts),
+    kind: courseKind(s.courseId),
     // In the camp a child starts on the first day of the first course chosen.
     starts: parts ? CAMP_PARTS.find((p) => parts.includes(p.id))!.dates.replace(/–\d+/, "") : startText(s.courseId, now),
     times: parts ? classTimes(CAMP_ID).map((t) => ({ days: "Every day", time: t.time })) : classTimes(s.courseId),

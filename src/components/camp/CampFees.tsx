@@ -15,16 +15,16 @@ export default function CampFees() {
   return (
     <>
       <ul className="gd-fees">
+        <li className="is-full">
+          <span><b>All three <em>Best value</em></b><small>Full camp, with the Game Expo, an award and a certificate</small></span>
+          <span><strong>{pay(full.activeAmount)}</strong>{early || promo ? <s>{full.formattedRegular}</s> : null}</span>
+        </li>
         {CAMP_PARTS.map((p) => (
           <li key={p.id}>
-            <span><b>{p.name}</b><small>{p.dates} · {p.dayCount} days</small></span>
+            <span><b>{p.name}</b><small>{p.dates}</small></span>
             <span><strong>{pay(campPartPrice(p.id, at))}</strong>{early || promo ? <s>{formatPKR(p.regular)}</s> : null}</span>
           </li>
         ))}
-        <li className="is-full">
-          <span><b>All three</b><small>Full camp, with the Game Expo, an award and a certificate</small></span>
-          <span><strong>{pay(full.activeAmount)}</strong>{early || promo ? <s>{full.formattedRegular}</s> : null}</span>
-        </li>
       </ul>
       <p className="gd-fees-note">Choose at least two courses. You pay once, for the courses you choose.{promo ? ` ${PUBLIC_PROMO.percent}% off with promo code ${PUBLIC_PROMO.code} until 25 December.` : early ? ` Early Bird fees until ${full.deadlineLabel}.` : ""}</p>
     </>

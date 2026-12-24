@@ -622,16 +622,10 @@ export function isOpenToJoin(courseId: string, now: Date = new Date()): boolean 
   return !by || getKarachiDateString(now) <= by;
 }
 
-/** "Monthly course · 4 months", "10-month plan", or for the camp its number of days.
-    Two camp courses are 4 or 5 days; only all three are 7. */
-export function courseKind(courseId: string, campParts?: CampPartId[]): string {
+/** "Monthly course · 4 months", "10-month plan", or "Holiday camp". */
+export function courseKind(courseId: string): string {
   const c = COURSES[courseId];
-  if (courseId === CAMP_ID) {
-    const sum = (n: number[]) => n.reduce((a, b) => a + b, 0);
-    if (campParts?.length) return `Holiday camp · ${sum(CAMP_PARTS.filter((p) => campParts.includes(p.id)).map((p) => p.dayCount))} days`;
-    const days = CAMP_PARTS.map((p) => p.dayCount).sort((a, b) => a - b);
-    return `Holiday camp · ${sum(days.slice(0, CAMP_MIN_PARTS))} to ${sum(days)} days`;
-  }
+  if (courseId === CAMP_ID) return "Holiday camp";
   return c.pricing.monthly ? `Monthly course · ${c.durationMonths} months` : `${c.durationMonths}-month plan`;
 }
 

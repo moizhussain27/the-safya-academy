@@ -13,7 +13,7 @@ export default function CampOrCourse() {
         <div className="ncv-pair">
           <Link className="ncv-card is-camp" href={getCourse(CAMP_ID)!.pagePath}>
             <span className="ncv-tag">Winter Camp</span>
-            <b className="ncv-big">4–7 days</b>
+            <b className="ncv-big">Holidays</b>
             <span className="ncv-what">A short try, ages 10–15</span>
             <span className="ncv-logos">{["scratch", "python", "roblox"].map((t) => <img key={t} src={`/assets/tools/sm/${t}.webp`} width={480} height={480} alt="" loading="lazy" />)}</span>
             <ul><li>{CAMP_DATES_LABEL}</li><li>Choose 2 or 3 small courses</li><li>From <PromoAmount usual={campMinTotal()}><Live of="camp-min:camp" /></PromoAmount>, paid once</li></ul>

@@ -51,9 +51,8 @@ export default function ToolBoard() {
   const fee = n ? getPlanPricing(CAMP_ID, "onetime", at, picked)! : null;
   const promo = now !== null && isPromoLive(now.getTime());
   const pay = (rupees: number) => formatPKR(promo ? promoFee(rupees) : rupees);
-  const days = CAMP_PARTS.filter((p) => picked.includes(p.id)).reduce((d, p) => d + p.dayCount, 0);
   const missing = CAMP_PARTS.find((p) => !picked.includes(p.id));
-  const head = n === 0 ? "Pick any 2 courses, or all 3" : n === 1 ? "1 chosen. Add one more to enroll" : full ? "Full camp · 7 days" : `${n} courses · ${days} days`;
+  const head = n === 0 ? "Pick any 2 courses, or all 3" : n === 1 ? "1 chosen. Add one more to enroll" : full ? "Full camp · 7 days" : `${n} courses`;
   const sub = n === 0 ? "Tap a card to add it." : n === 1 ? "Enrollment opens with two courses." : full ? "Game Expo, award and certificate included." : `Add ${missing!.name} to finish with the Game Expo, an award and a certificate.`;
 
   return (
@@ -61,7 +60,7 @@ export default function ToolBoard() {
       <div className="cb-head">
         <p className="cb-title">Choose your courses</p>
         <p className="cb-how">Pick any two, or take all three. Each course has its own fee, and your child finishes each one with a game they built.</p>
-        <button type="button" className="cb-all" aria-pressed={full} onClick={() => save(full ? [] : CAMP_PARTS.map((p) => p.id))}>{full ? "Full camp selected" : "Select all three"}</button>
+        <button type="button" className="cb-all" aria-pressed={full} onClick={() => save(full ? [] : CAMP_PARTS.map((p) => p.id))}>{full ? "Full camp selected" : "Select all three · Best value"}</button>
       </div>
 
       <ol className={`tb${nudge ? " is-nudge" : ""}`} onAnimationEnd={(e) => { if (e.animationName === "tb-nudge") setNudge(false); }}>
@@ -88,12 +87,12 @@ export default function ToolBoard() {
               <div className="tb-body">
                 <img className="tb-logo" src={`/assets/tools/sm/${p.id}.webp`} width={t.w} height={t.h} alt="" loading="lazy" decoding="async" />
                 <span className="tb-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
-                <p className="tb-days">{p.days} · {p.dates}</p>
+                <p className="tb-days">{p.dates}</p>
                 <h3>{p.name}</h3>
                 <p className="tb-what">{t.what}</p>
                 <p>{t.learn}</p>
                 <p className="tb-make">Your child makes <b>{t.make}</b></p>
-                <p className="tb-fee"><b>{pay(campPartPrice(p.id, at))}</b>{early || promo ? <s>{formatPKR(p.regular)}</s> : null}<span>{p.dayCount} days · {p.hours} hours live</span></p>
+                <p className="tb-fee"><b>{pay(campPartPrice(p.id, at))}</b>{early || promo ? <s>{formatPKR(p.regular)}</s> : null}</p>
                 <span className="tb-add" aria-hidden="true">{on ? "Added" : "Add this course"}</span>
               </div>
             </li>
