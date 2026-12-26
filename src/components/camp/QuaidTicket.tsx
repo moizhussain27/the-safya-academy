@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CAMP_ID, getCourse, getPlanPricing, TEN_MONTHS_ID } from "@/lib/courses";
-import { PROMO_ENDS_AT, promoDiscount, promoLink, PUBLIC_PROMO } from "@/lib/promo";
+import { isPromoLive, PROMO_ENDS_AT, promoDiscount, promoLink, PUBLIC_PROMO } from "@/lib/promo";
 import CampClock from "./CampClock";
 import "./ticket.css";
 
@@ -15,6 +15,7 @@ const Moon = () => (
     Without an id it is the slim ticket for the home hero, good for every course and the Winter Camp.
     On the camp page the sum is for the full camp, and the ticket leads to the course choice. */
 export default function QuaidTicket({ id }: { id?: string }) {
+  if (!isPromoLive()) return null;
   const camp = id === CAMP_ID;
   const ten = id === TEN_MONTHS_ID;
   const p = id ? getPlanPricing(id, camp || ten ? "onetime" : "monthly") : null;

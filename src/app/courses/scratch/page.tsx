@@ -8,12 +8,13 @@ import ProjectShowcase from "@/components/scratch/ProjectShowcase";
 import LiveClasses from "@/components/scratch/LiveClasses";
 import Certification from "@/components/scratch/Certification";
 import StickyRegister from "@/components/scratch/StickyRegister";
+import { FirstMonth, FirstMonthAmount, NewYearTicket } from "@/components/camp/FirstMonth";
 import QuaidTicket from "@/components/camp/QuaidTicket";
 import { PromoAmount, PromoEnroll, PromoFee, PromoNote, PromoPrice } from "@/components/camp/PromoFee";
 import MotionRoot from "@/components/scratch/MotionRoot";
 import { PROJECT_RANGE } from "@/lib/scratchProgram";
 import { COURSES, SCRATCH_BATCH_START_LABEL, formatPKR } from "@/lib/courses";
-import { SAFYA_CONFIG, waLink } from "@/lib/config";
+import { DEMO_LINK, SAFYA_CONFIG, waLink } from "@/lib/config";
 import "./scratch.css";
 import "@/components/camp/camp.css";
 import "./scratch-page.css";
@@ -101,6 +102,7 @@ export default function ScratchCoursePage() {
               <p className="cp-lead">Your child snaps code blocks together and builds real games, animations and stories, live with an instructor. The first step into coding for ages 7 to 15.</p>
               <div className="cp-cta" id="heroCtas">
                 <Link className="btn btn-lg cp-btn cp-go" href={ENROLL}>Enroll Now <svg className="btn-ico" aria-hidden="true"><use href="#i-arrow" /></svg></Link>
+                <a className="cp-plan" href={DEMO_LINK} target="_blank" rel="noopener">Book a free demo class</a>
                 <a className="cp-plan" href="#curriculum">See the 4-month plan</a>
               </div>
             </div>
@@ -119,11 +121,12 @@ export default function ScratchCoursePage() {
           <div className="container">
             <div className="fx">
               <QuaidTicket id="scratch" />
+              <NewYearTicket id="scratch" />
               <dl>
                 <div><dt>Age</dt><dd>7 to 15 <small>years old</small></dd></div>
                 <div><dt>Course length</dt><dd>4 months <small>starts {SCRATCH_BATCH_START_LABEL}</small></dd></div>
                 <div className="fx-time"><dt>Live classes, pick one</dt><dd>Sat &amp; Sun, 3–4 PM</dd><dd>Sat &amp; Sun, 8–9 PM</dd></div>
-                <div className="fx-fee"><dt>Fee</dt><PromoFee id="scratch" /><dd>{MONTHLY_FEE} <small>a month</small></dd></div>
+                <div className="fx-fee"><dt>Fee</dt><PromoFee id="scratch" /><dd>{MONTHLY_FEE} <small>a month</small><FirstMonth id="scratch" /></dd></div>
               </dl>
               <PromoEnroll id="scratch" />
             </div>
@@ -163,8 +166,9 @@ export default function ScratchCoursePage() {
                   <h3>Pay monthly</h3>
                   <PromoPrice id="scratch" className="sc-plan-now" />
                   <p className="sc-plan-now">{MONTHLY_FEE} <small>a month</small></p>
+                  <FirstMonth id="scratch" />
                   <PromoNote />
-                  <p className="sc-plan-note"><PromoAmount usual={MONTHLY_TOTAL_AMOUNT} /> in total</p>
+                  <p className="sc-plan-note"><PromoAmount usual={MONTHLY_TOTAL_AMOUNT}><FirstMonthAmount id="scratch" usual={MONTHLY_TOTAL_AMOUNT} /></PromoAmount> in total</p>
                   <Link className="btn btn-lg sc-plan-btn" href={`${ENROLL}&plan=monthly`}>Pay monthly</Link>
                 </article>
                 <article className="sc-plan is-best">
@@ -173,7 +177,7 @@ export default function ScratchCoursePage() {
                   <PromoPrice id="scratch" plan="onetime" per="for all 4 months" className="sc-plan-now" />
                   <p className="sc-plan-now">{ONETIME_FEE} <small>for all 4 months</small></p>
                   <PromoNote />
-                  <p className="sc-plan-note is-save">You save <PromoAmount usual={MONTHLY_TOTAL_AMOUNT - SCRATCH_PLANS.onetime!.regular} /></p>
+                  <p className="sc-plan-note is-save">You save <PromoAmount usual={MONTHLY_TOTAL_AMOUNT - SCRATCH_PLANS.onetime!.regular}><FirstMonthAmount id="scratch" usual={MONTHLY_TOTAL_AMOUNT - SCRATCH_PLANS.onetime!.regular} /></PromoAmount></p>
                   <Link className="btn btn-lg sc-plan-btn" href={`${ENROLL}&plan=onetime`}>Pay once</Link>
                 </article>
               </div>
