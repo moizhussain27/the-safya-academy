@@ -400,7 +400,7 @@ export const COURSES: Record<string, Course> = {
       parentRequiredUnderAge: 16,
     },
     pricing: {
-      monthly: { id: "monthly", name: "Monthly Plan", shortName: "Monthly", regular: 5000, earlyBird: 4000, periodLabel: "/ month", description: "Pay month by month across the 4-month course" },
+      monthly: { id: "monthly", name: "Monthly Plan", shortName: "Monthly", regular: 7500, earlyBird: 4000, periodLabel: "/ month", description: "Pay month by month across the 4-month course" },
       // Paying once gives one month free.
       onetime: { id: "onetime", name: "One-Time Payment Plan", shortName: "One-Time", regular: 15000, earlyBird: 12000, periodLabel: "/ 4 months", description: "Complete 4-month course paid upfront" },
     },
@@ -500,6 +500,16 @@ export function campFromPrice(now: Date = new Date()): number {
 export function campPartPrice(id: CampPartId, now: Date = new Date()): number {
   const p = CAMP_PARTS.find((x) => x.id === id)!;
   return isEarlyBirdActive(now, CAMP_ID) ? p.earlyBird : p.regular;
+}
+
+/** New Year offer: half price for the first month of the monthly plan, for the courses that have no Early Bird fee.
+    Applied by itself, without a code. The other months, and paying once, stay at the usual fee. */
+export const FIRST_MONTH = { courses: ["scratch", "computer-basics"], percent: 50, endsAt: "2027-01-03T23:59:59+05:00", label: "3 January", shortLabel: "3 Jan" };
+
+/** Rupees off the first month: 0 for another plan or course, or once the offer is over (plus `graceMs`). */
+export function firstMonthOff(courseId: string, planId = "monthly", now: Date = new Date(), graceMs = 0): number {
+  if (planId !== "monthly" || !FIRST_MONTH.courses.includes(courseId) || now.getTime() > Date.parse(FIRST_MONTH.endsAt) + 999 + graceMs) return 0;
+  return Math.round((getPlanPricing(courseId, "monthly", now)!.activeAmount * FIRST_MONTH.percent) / 100);
 }
 
 export function formatPKR(amount: number): string {
@@ -651,12 +661,13 @@ export function feeParts(courseId: string, now: Date = new Date(), campParts?: C
   const p = mo ?? one!;
   const till = p.isEarlyBird && p.activeAmount < p.regularAmount ? `Offer till ${noYear(p.deadlineLabel)}` : "";
   const saves = mo && one ? mo.courseTotal - one.activeAmount : 0;
+  const first = firstMonthOff(courseId, "monthly", now);
   return {
     fee: p.formattedActive,
     per: mo ? "/month" : "paid once",
     was: till ? p.formattedRegular : "",
-    offer: till || (saves > 0 ? `Pay once: ${one!.formattedActive}. Save ${formatPKR(saves)}` : ""),
-    total: mo ? `${formatPKR(mo.courseTotal)} for ${c.durationMonths} months` : "",
+    offer: till || (first ? `First month ${formatPKR(p.activeAmount - first)}, till ${FIRST_MONTH.label}` : saves > 0 ? `Pay once: ${one!.formattedActive}. Save ${formatPKR(saves)}` : ""),
+    total: mo ? `${formatPKR(mo.courseTotal - first)} for ${c.durationMonths} months` : "",
   };
 }
 

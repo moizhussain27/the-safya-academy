@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PageShell from "@/components/PageShell";
+import { FirstMonth, FirstMonthAmount, NewYearTicket } from "@/components/camp/FirstMonth";
 import QuaidTicket from "@/components/camp/QuaidTicket";
 import { PromoAmount, PromoNote, PromoPrice } from "@/components/camp/PromoFee";
 import { waLink } from "@/lib/config";
@@ -87,7 +88,7 @@ export default function ComputerBasicsPage() {
           </figure>
         </div>
       </section>
-      <div className="container"><QuaidTicket id="computer-basics" /></div>
+      <div className="container"><QuaidTicket id="computer-basics" /><NewYearTicket id="computer-basics" /></div>
       {/* ============ COMPLETE CURRICULUM ============ */}
       <section className="section section-tint" id="curriculum" aria-labelledby="currTitle">
         <div className="container">
@@ -269,7 +270,8 @@ export default function ComputerBasicsPage() {
               <PromoPrice id="computer-basics" className="price" />
               <p className="price"><span className="cur">Rs.</span> <span data-price-course="computer-basics" data-price-plan="monthly" data-price-part="active-number">3,000</span> <span className="per">/ month</span></p>
               <PromoNote />
-              <p className="price-note">2 payments, <PromoAmount usual={6000} /> in total</p>
+              <FirstMonth id="computer-basics" />
+              <p className="price-note">2 payments, <PromoAmount usual={6000}><FirstMonthAmount id="computer-basics" usual={6000} /></PromoAmount> in total</p>
               <ul className="price-list">
                 <li><svg><use href="#i-check"></use></svg>Flexible monthly payments across 2 months</li>
                 <li><svg><use href="#i-check"></use></svg>Includes Typing, MS Word, MS Excel &amp; Canva</li>

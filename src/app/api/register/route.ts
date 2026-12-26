@@ -4,7 +4,7 @@
    here (the browser can be bypassed) and the fee is worked out on the
    server, so nobody can register at a price they made up. */
 import { randomInt } from "node:crypto";
-import { CAMP_ID, CAMP_DATES_LABEL, campPartsLabel, getBatch, getCourse, getPlanPricing, parseCampParts } from "@/lib/courses";
+import { CAMP_ID, CAMP_DATES_LABEL, campPartsLabel, firstMonthOff, getBatch, getCourse, getPlanPricing, parseCampParts } from "@/lib/courses";
 import { promoDiscount } from "@/lib/promo";
 import { checkPromo, SUBMIT_GRACE_MS } from "@/lib/promoCodes";
 import { FIELD_ORDER, fieldError, isValidReceiptUrl, type RegistrationInput } from "@/lib/registration";
@@ -107,11 +107,17 @@ export async function POST(request: Request) {
   const promoCode = str(body.promoCode, 40).trim();
   const promo = promoCode ? checkPromo(promoCode, now, SUBMIT_GRACE_MS) : null;
   if (promo && !promo.ok) return fail(422, "promo_" + promo.reason);
-  const discount = promo?.ok ? promoDiscount(promo.promo, pricing) : 0;
+  // The New Year offer, when the form showed it. Never on top of a code.
+  const wantsFirstMonth = body.firstMonth === true && !promo;
+  const firstOff = wantsFirstMonth ? firstMonthOff(course.id, pricing.planId, now, SUBMIT_GRACE_MS) : 0;
+  if (wantsFirstMonth && !firstOff) return fail(422, "first_month_ended");
+  const discount = promo?.ok ? promoDiscount(promo.promo, pricing) : firstOff;
 
   const notes: string[] = [];
   if (campParts.length) notes.push(`Camp courses: ${campParts.join(", ")} (${campParts.length} of 3)`);
   if (promo?.ok) notes.push(`Promo ${promo.promo.code}: ${promo.promo.percent}% (Rs. ${discount}) off ${campParts.length ? "the camp fee" : pricing.planId === "monthly" ? `every month, all ${pricing.courseMonths} months` : "the full course"} (fee without code: Rs. ${pricing.activeAmount})`);
+
+  if (firstOff) notes.push(`New Year offer: Rs. ${firstOff} off month 1 only (every other month: Rs. ${pricing.activeAmount})`);
 
   const row = {
     course_id: course.id,

@@ -33,3 +33,6 @@ export const WA_NUMBER = String(SAFYA_CONFIG.whatsappNumber || "").replace(/\D/g
 export function waLink(message: string): string {
   return WA_NUMBER ? `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}` : "/contact";
 }
+
+/** Books the free Scratch demo class: opens WhatsApp with the message ready to send. */
+export const DEMO_LINK = waLink("Hello The Safya Academy! I want to book the free Scratch demo class (8:00 to 9:00 PM) for my child.");

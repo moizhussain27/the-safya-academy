@@ -8,10 +8,12 @@ import PageShell from "@/components/PageShell";
 import WinterCamps, { NewCourses } from "@/components/camp/WinterCamps";
 import { waLink } from "@/lib/config";
 import LiveClass from "@/components/home/LiveClass";
+import DemoBar from "@/components/home/DemoBar";
 import GuideStart from "@/components/guide/GuideStart";
 import SkillPanels from "@/components/home/SkillPanels";
 import CampPrice from "@/components/camp/CampPrice";
 import { PromoRow } from "@/components/camp/PromoFee";
+import { FirstMonth, NewYearTicket } from "@/components/camp/FirstMonth";
 import QuaidTicket from "@/components/camp/QuaidTicket";
 import "./home.css";
 
@@ -86,7 +88,7 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       {/* ============ ACADEMY HERO ============ */}
       <section className="hm" aria-labelledby="heroTitle">
-        <div className="container"><QuaidTicket /></div>
+        <div className="container"><QuaidTicket /><NewYearTicket /></div>
         <div className="container hm-top">
           <div>
             <h1 id="heroTitle">{["Practical", "Digital Skills,"].map((w, i) => <Fragment key={w}>{i ? " " : ""}<span className="hm-w" style={{ "--d": i } as React.CSSProperties}>{w}</span></Fragment>)}<br /><span className="hm-w hm-care" style={{ "--d": 2 } as React.CSSProperties}>Taught With Care.</span></h1>
@@ -108,13 +110,14 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
+      <DemoBar />
       <GuideStart />
 
       <WinterCamps />
 
       <div id="courses"><NewCourses /></div>
       {/* ============ SCRATCH AND COMPUTER BASICS ============ */}
-      <section className="fs" aria-labelledby="fsTitle">
+      <section className="fs" id="start-here" aria-labelledby="fsTitle">
         <div className="container">
           <h2 id="fsTitle" className="reveal">New to computers or coding? Start here.</h2>
           <ul className="fs-list">
@@ -128,7 +131,7 @@ export default function HomePage() {
                 </div>
                 <div className="fs-buy">
                   <PromoRow id={c.id} />
-                  <p><strong><CampPrice id={c.id} /></strong> a month <s data-early-bird-only=""><CampPrice id={c.id} part="regular" /></s></p>
+                  <p><strong><CampPrice id={c.id} /></strong> a month <s data-early-bird-only=""><CampPrice id={c.id} part="regular" /></s><FirstMonth id={c.id} /></p>
                   <Link className="btn btn-primary" href={enrollHref(c.id)}>Enroll<span className="sr-only"> in {c.name}</span></Link>
                 </div>
               </li>

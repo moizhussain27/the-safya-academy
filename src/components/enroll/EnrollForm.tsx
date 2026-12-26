@@ -12,10 +12,11 @@ import Link from "next/link";
 import { SAFYA_CONFIG } from "@/lib/config";
 import { DONE_KEY } from "./RegistrationDone";
 import EbTicket from "./EbTicket";
+import "@/components/camp/firstmonth.css";
 import PromoTicket from "@/components/PromoTicket";
 import SeatsSticker from "@/components/SeatsSticker";
 import {
-  CAMP_ID, CAMP_MIN_PARTS, CAMP_PARTS, COURSE_ORDER, TEN_MONTHS_ID, campFromPrice, courseKind, campPartPrice, CAMP_DATES_LABEL, campPartsLabel, formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, isRegistrationClosed, parseCampParts, SEATS_LEFT, type CampPartId, type PlanId,
+  CAMP_ID, CAMP_MIN_PARTS, CAMP_PARTS, COURSE_ORDER, TEN_MONTHS_ID, campFromPrice, courseKind, firstMonthOff, campPartPrice, CAMP_DATES_LABEL, campPartsLabel, formatPKR, getAllCourses, getBatch, getCourse, getPlanPricing, isRegistrationClosed, parseCampParts, SEATS_LEFT, type CampPartId, type PlanId,
 } from "@/lib/courses";
 import { isPromoLive, promoDiscount, PUBLIC_PROMO, type AppliedPromo } from "@/lib/promo";
 import { useEarlyBird } from "@/lib/useEarlyBird";
@@ -132,6 +133,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
   const [promoError, setPromoError] = useState("");
   const [promoBusy, setPromoBusy] = useState(false);
   const [promoEnded, setPromoEnded] = useState(false);
+  const [firstEnded, setFirstEnded] = useState(false);
   const [epCopyLabel, setEpCopyLabel] = useState("Copy number");
 
   /* ---------- Initialize from URL query (?course=&batch=&plan=) ---------- */
@@ -191,7 +193,10 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
   const pricing = isCamp && !campParts.length ? null : getPlanPricing(courseId, planId, pricingNow, isCamp ? campParts : undefined);
   // The promo code lowers every payment: each month of a monthly plan, or the whole one-time fee.
   const promo = applied && pricing ? { ...applied, amount: promoDiscount(applied, pricing) } : null;
-  const dueNow = pricing ? formatPKR(pricing.activeAmount - (promo?.amount ?? 0)) : "—";
+  // New Year offer: only the first month costs less, and never together with a code.
+  const firstOffOf = (cId: string) => (now && !firstEnded && !applied ? firstMonthOff(cId, "monthly", now) : 0);
+  const firstOff = planId === "monthly" ? firstOffOf(courseId) : 0;
+  const dueNow = pricing ? formatPKR(pricing.activeAmount - (promo?.amount ?? 0) - firstOff) : "—";
   // The same code on the course cards, so a card and the summary show one fee.
   const less = (rupees: number) => rupees - (applied ? promoDiscount(applied, { activeAmount: rupees }) : 0);
   const promoLive = now !== null && !promoEnded && isPromoLive(now.getTime());
@@ -468,6 +473,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
           courseId, batchId, planId, ...values, receiptUrl: receipt.url, website: honeypot,
           campParts: isCamp ? campParts.join(",") : "",
           promoCode: promo?.code ?? "",
+          firstMonth: firstOff > 0,
         }),
         signal: AbortSignal.timeout(20000),
       });
@@ -490,6 +496,11 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
         setPromo(null);
         setPromoError("This promo code has expired, so the fee has changed.");
         setSubmitError("Your promo code has expired and was removed. If you have already paid the discounted fee, please message us on WhatsApp before submitting.");
+        return;
+      }
+      if (res.status === 422 && data.error === "first_month_ended") {
+        setFirstEnded(true);
+        setSubmitError("The New Year offer has ended, so the first month is now the usual fee. If you have already paid the offer fee, please message us on WhatsApp before submitting.");
         return;
       }
       if (res.status === 422 && data.fields) {
@@ -516,7 +527,9 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
   // Early Bird saving over the whole course (per month x months, or the one-time difference).
   const ebTotal = ebActive ? pricing!.savingsFromEarlyBird * (pricing!.planId === "monthly" ? pricing!.courseMonths : 1) : 0;
   const payLine = pricing
-    ? pricing.planId === "monthly"
+    ? firstOff
+      ? `Then ${pricing.formattedActive} a month · ${formatPKR(pricing.courseTotal - firstOff)} in total`
+      : pricing.planId === "monthly"
       ? `${pricing.courseMonths} monthly payments · ${formatPKR(pricing.courseTotal - (promo?.amount ?? 0) * pricing.courseMonths)} in total`
       : `One payment for the ${pricing.wholeLabel}`
     : "";
@@ -642,13 +655,14 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                   onChange={() => { setPlanId(pid); setFieldError("paymentPlan", ""); }}
                 />
                 <span className="er-plan-card">
-                  {p.bundleSavings > 0 ? <span className="er-plan-best">Best value · save {formatPKR(less(p.bundleSavings))}</span> : null}
+                  {p.bundleSavings > 0 ? <span className="er-plan-best">Best value · save {formatPKR(less(p.bundleSavings) - firstOffOf(courseId))}</span> : null}
                   <b>{pid === "monthly" ? "Pay monthly" : "Pay once"}</b>
                   <span className="er-plan-price">
                     <strong>{formatPKR(less(p.activeAmount))}</strong><em>{p.periodLabel}</em>
                   </span>
                   {applied || (p.isEarlyBird && p.regularAmount > p.activeAmount) ? <s>{p.formattedRegular}</s> : null}
-                  <small>{pid === "monthly" ? `${p.courseMonths} payments · ${formatPKR(less(p.courseTotal))} total` : `Covers the ${p.wholeLabel}`}</small>
+                  {pid === "monthly" && firstOffOf(courseId) ? <span className="fm-note">First month <b>{formatPKR(p.activeAmount - firstOffOf(courseId))}</b></span> : null}
+                  <small>{pid === "monthly" ? `${p.courseMonths} payments · ${formatPKR(less(p.courseTotal) - firstOffOf(courseId))} total` : `Covers the ${p.wholeLabel}`}</small>
                   {check}
                 </span>
               </label>
@@ -740,6 +754,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                                   {from.isEarlyBird ? <s>{from.formattedRegular}</s> : null}
                                 </span>
                               ) : null}
+                              {from && firstOffOf(c.id) ? <span className="fm-note">First month <b>{formatPKR(from.activeAmount - firstOffOf(c.id))}</b></span> : null}
                               {applied ? <span className="er-course-off">{applied.percent}% off with promo code {applied.code}</span> : null}
                             </span>
                             {check}
@@ -832,7 +847,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                   <div className="er-pay-due">
                     <div>
                       <h2 id="easypaisaHeading">Amount due now</h2>
-                      <p className="er-pay-amount">{dueNow}{promo && pricing ? <s>{pricing.formattedActive}</s> : null}</p>
+                      <p className="er-pay-amount">{dueNow}{(promo || firstOff) && pricing ? <s>{pricing.formattedActive}</s> : null}</p>
                       <p className="er-pay-for">
                         {pricing?.planId === "monthly"
                           ? `Month 1 of ${pricing.courseMonths} · Monthly plan`
@@ -840,6 +855,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                       </p>
                     </div>
                     {pricing?.isEarlyBird && <span className="er-pay-eb">Early Bird price applied</span>}
+                    {firstOff ? <span className="er-pay-eb">New Year offer applied</span> : null}
                   </div>
                   <div className="er-pay-acc">
                     <div><span>Account title</span><b id="easypaisaTitle">{EASYPAISA.title}</b></div>
@@ -959,12 +975,18 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
                   <div className="er-receipt-eb"><span>{promo.code} · {promo.percent}% off</span><b>− {formatPKR(promo.amount)}</b></div>
                 </>
               ) : null}
+              {firstOff && pricing ? (
+                <>
+                  <div><span>Monthly fee</span><span>{pricing.formattedActive}</span></div>
+                  <div className="er-receipt-eb"><span>New Year offer, first month</span><b>− {formatPKR(firstOff)}</b></div>
+                </>
+              ) : null}
               {isCamp && pricing ? <div className="er-receipt-eb"><span>Artificial Intelligence</span><b>FREE</b></div> : null}
               <div className="er-receipt-total">
                 <span>You pay</span>
                 <strong id="sumFee">{dueNow}</strong>
               </div>
-              {pricing ? <small className="er-receipt-per">{pricing.planId === "monthly" ? `${pricing.periodLabel} · ` : ""}{payLine}</small> : null}
+              {pricing ? <small className="er-receipt-per">{pricing.planId === "monthly" && !firstOff ? `${pricing.periodLabel} · ` : ""}{payLine}</small> : null}
             </div>
             {nextButton()}
           </aside>
@@ -975,7 +997,7 @@ export default function EnrollForm({ lock }: { lock?: string } = {}) {
       <div className={`er-mbar${barOn ? " is-on" : ""}`} role="region" aria-label="Fee and next step">
         <div className="er-mbar-price">
           <small>{ebActive ? <s>{pricing!.formattedRegular}</s> : "You pay"}</small>
-          <b>{dueNow}<em>{pricing?.planId === "monthly" ? " /mo" : ""}</em></b>
+          <b>{dueNow}<em>{firstOff ? " 1st month" : pricing?.planId === "monthly" ? " /mo" : ""}</em></b>
         </div>
         <button type="button" className={`btn ${step === 3 ? "btn-accent" : "btn-primary"}${waiting ? " is-waiting" : ""}`} onClick={goNext} disabled={submitting || waiting}>
           {submitting ? "Submitting…" : waiting ? waitLabel : step === 3 ? "Confirm" : "Continue →"}

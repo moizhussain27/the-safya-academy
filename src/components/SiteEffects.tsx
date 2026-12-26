@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 import { SAFYA_CONFIG, waLink, WA_NUMBER } from "@/lib/config";
 import {
-  CAMP_ID, EARLY_BIRD_LABEL, campFromPrice, formatPKR, getEarlyBirdDaysRemaining, getPlanPricing, isEarlyBirdActive, isOpenToJoin, liveText,
+  CAMP_ID, EARLY_BIRD_LABEL, FIRST_MONTH, firstMonthOff, campFromPrice, formatPKR, getEarlyBirdDaysRemaining, getPlanPricing, isEarlyBirdActive, isOpenToJoin, liveText,
 } from "@/lib/courses";
 import { isPromoLive } from "@/lib/promo";
 
@@ -61,6 +61,8 @@ export default function SiteEffects() {
     // data-eb-course: this offer follows one course's own deadline (the camps).
     $$("[data-early-bird-only]").forEach((el) => { el.hidden = !isEarlyBirdActive(now, el.dataset.ebCourse); });
     $$("[data-promo-only]").forEach((el) => { el.hidden = !isPromoLive(); });
+    const firstMonth = firstMonthOff(FIRST_MONTH.courses[0], "monthly", now) > 0;
+    $$("[data-first-month]").forEach((el) => { el.hidden = !firstMonth; });
     $$("[data-regular-only]").forEach((el) => { el.hidden = earlyBird; });
 
     $$("[data-eb-countdown]").forEach((el) => {
